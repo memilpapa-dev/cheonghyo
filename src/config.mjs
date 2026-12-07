@@ -1,9 +1,28 @@
 // 사이트 설정. 섹션(=목록 화면)은 "게시판"이 아니라 데이터 유형별 묶음이다.
 export const SITE = {
   name: '청효 한우곰탕',
-  tagline: '곰탕부터 한식 한 끼까지, 근거 있는 답',
+  tagline: '곰탕 만드는 사람의 국물·한우 자료실',
   lang: 'ko',
   shopUrl: 'https://mkt.shopping.naver.com/link/6ae5aab7948a054a699bdf99', // 기존 index.html 의 쇼핑몰 링크
+};
+
+// 브랜드 층: 여기 값은 대표가 확인한 것만. null = 아직 확인 안 됨 → 검수용 화면엔 '자료 필요' 자리, 운영 화면엔 안 보임.
+export const BRAND = {
+  hanja: '淸孝',
+  line: '곰탕을 만드는 사람이 정리한 국물·한우 자료실',
+  maker: '곰탕을 직접 끓이는 청효가 공공데이터를 근거로 정리했습니다',
+  product: {
+    name: '청효 한우곰탕',
+    photo: null,        // 실제 제품 사진 (대표 제공)
+    label: null,        // 최신 라벨 사진 → 중량·원재료·보관·조리법
+    composition: null,  // 구성(국물·고기 양) — 옛 글의 550g·양지 60g은 라벨 확인 전 사용 안 함
+    process: null,      // 가마솥·장작 작업 사진/영상 — 옛 글의 21시간·사골 40%는 확인 전 사용 안 함
+  },
+  store: {
+    name: '지월리 메밀향',
+    address: '경기 광주시 초월읍 설월길36번길 12',   // 대표 제공 (2026-12-07)
+    hours: null, menu: null, phone: null, parking: null, photo: null,
+  },
 };
 
 export const SECTIONS = {
