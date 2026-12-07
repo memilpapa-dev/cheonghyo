@@ -29,6 +29,9 @@ function parseCsv(text) {
 const [head, ...body] = parseCsv(fs.readFileSync(path.join(DATA, 'mfds-food-nutrition.csv'), 'utf8').replace(/^﻿/, ''));
 const H = Object.fromEntries(head.map((h, i) => [h, i]));
 const SOUP = new Set(['국 및 탕류', '찌개 및 전골류', '죽 및 스프류']);
+// 국물 밖 한식(밥·볶음·면·구이)도 같은 방식으로 다룬다. 변형이 4건 이상인 이름만(국물류는 3건).
+const MEAL = new Set((process.env.MEAL_CATS || '밥류,볶음류,면 및 만두류,구이류').split(','));
+const LABEL = { '국 및 탕류': '국·찌개·죽', '찌개 및 전골류': '국·찌개·죽', '죽 및 스프류': '국·찌개·죽', '밥류': '밥', '볶음류': '볶음', '면 및 만두류': '면·만두', '구이류': '구이' };
 const ORIGIN = { '2': '', '3': '', '4': '', };
 const originShort = s => s.replace(/\(.*\)/, m => m).replace('초등학교급식(재료량 기반 산출 함량)', '초등 급식').replace('중고등학교급식(재료량 기반 산출함량)', '중고등 급식').replace('산업체급식(재료량 기반 산출 함량)', '산업체 급식').replace('가정식(분석 함량)', '가정식 분석').replace('외식(분석함량)', '외식 분석').replace('외식(재료량 기반 산출함량)', '외식 산출');
 const num = s => (s === '' || s == null || isNaN(+s) ? null : +s);
@@ -37,7 +40,7 @@ const fmt = (n, d = 1) => n == null ? '-' : (Math.round(n * 10 ** d) / 10 ** d).
 const groups = new Map();
 for (const r of body) {
   if (r.length < head.length - 2) continue;
-  if (!SOUP.has(r[H['식품대분류명']])) continue;
+  if (!SOUP.has(r[H['식품대분류명']]) && !MEAL.has(r[H['식품대분류명']])) continue;
   if (r[H['식품기원명']].startsWith('외식(프랜차이즈')) continue;
   if (r[H['출처명']] === '농촌진흥청(국가표준식품성분표)') continue;
   const full = r[H['식품명']].trim();
@@ -49,6 +52,7 @@ for (const r of body) {
 }
 
 const records = [];
+const riceRows = [];
 for (const g of groups.values()) {
   // 같은 변형·같은 값이면 한 줄로 합친다 (급식 3종 등)
   const merged = new Map();
@@ -61,7 +65,8 @@ for (const g of groups.values()) {
   const rows = [...merged.values()];
   const unit = (() => { const c = {}; rows.forEach(r => (c[r.unit] = (c[r.unit] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0]; })();
   const use = rows.filter(r => r.unit === unit).sort((a, b) => a.na - b.na);
-  if (use.length < MIN_VARIANTS) continue;
+  if (use.length < (SOUP.has(g.cat) ? MIN_VARIANTS : MIN_VARIANTS + 1)) continue;
+  if (Math.max(...use.map(r => r.na)) <= 5 && g.cat === '밥류') { riceRows.push({ name: g.name, use }); continue; }
   const lo = use[0], hi = use[use.length - 1];
   const naVals = use.map(r => r.na), kcalVals = use.map(r => r.kcal);
   const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -84,7 +89,7 @@ for (const g of groups.values()) {
   const lowNa = fmt(lo.na, 0), hiNa = fmt(hi.na, 0);
   records.push({
     id: `dish-nut-${slug}`, type: 'dish', section: 'food', slug,
-    title: `${g.name} 영양, 자료 ${use.length}건을 견주면`, title_key: ["순두부찌개", "열무 된장국"].includes(g.name) ? `${g.name} 열량 비교표` : `${g.name} 영양`,
+    title: `${g.name} 영양, 자료 ${use.length}건을 견주면`, title_key: ["순두부찌개", "열무 된장국", "멸치볶음"].includes(g.name) ? `${g.name} 열량 비교표` : `${g.name} 영양`,
     question: `${g.name}은 자료마다 열량과 나트륨이 얼마나 다른가요?`,
     answer: `${g.name}은 식약처 영양 자료에 ${use.length}건이 있고 ${unit} 기준 나트륨이 ${lowNa}mg에서 ${hiNa}mg까지 벌어집니다. 열량은 ${fmt(Math.min(...kcalVals))}~${fmt(Math.max(...kcalVals))}kcal입니다.`,
     keywords: [`${g.name} 영양`, `${g.name} 나트륨`, `${g.name} 칼로리`], unique_keys: [`mfds:nut:${g.name}`],
@@ -92,13 +97,24 @@ for (const g of groups.values()) {
     category: g.cat, status: 'draft', generated_from: `${SRC}:derived`, _variants: use.length,
   });
 }
+// 간이 거의 없는 곡물밥(보리·현미·흑미·팥·수수 등)은 쪽마다 값이 같아 한 쪽으로 합쳐 비교한다
+if (riceRows.length >= 3) {
+  const avg2 = (a, k) => { const v = a.map(x => x[k]).filter(x => x != null); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; };
+  const rr = riceRows.map(x => ({ name: x.name, n: x.use.length, kcal: avg2(x.use, 'kcal'), prot: avg2(x.use, 'prot'), carb: avg2(x.use, 'carb'), na: avg2(x.use, 'na') })).sort((a, b) => b.kcal - a.kcal);
+  records.push({ id: 'dish-nut-japgokbap-bigyo-yeongyang', type: 'dish', section: 'food', slug: 'japgokbap-bigyo-yeongyang', title: '곡물밥 영양 비교 — 보리·현미·흑미·팥·수수·기장', title_key: '곡물밥 종류별 열량 비교',
+    question: '보리밥, 현미밥, 흑미밥은 열량과 나트륨이 얼마나 다른가요?',
+    answer: `곡물밥 ${rr.length}가지는 100ml 기준 열량이 ${fmt(Math.min(...rr.map(x => x.kcal)))}~${fmt(Math.max(...rr.map(x => x.kcal)))}kcal이고 나트륨은 평균 5mg 이하로, 간을 하지 않는 밥의 값입니다.`,
+    keywords: ['보리밥 열량', '현미밥 열량', '잡곡밥 영양'], unique_keys: ['mfds:nut:grain-rice'], related: [], brand_relation: 'none', category: '밥류', status: 'draft', generated_from: `${SRC}:derived`,
+    blocks: [{ kind: 'table', heading: '곡물밥 종류별 평균 (100ml 기준)', caption: '같은 종류의 급식·외식 산출 값을 평균했습니다', source: `${SRC}:derived`, origin: 'derived', columns: ['종류', '자료 건수', '열량(kcal)', '탄수화물(g)', '단백질(g)', '나트륨(mg)'], rows: rr.map(x => [x.name, `${x.n}건`, fmt(x.kcal), fmt(x.carb), fmt(x.prot), fmt(x.na, 1)]) },
+      { kind: 'table', heading: '열량 순위', caption: '가장 높은 밥과 가장 낮은 밥', source: `${SRC}:derived`, origin: 'derived', columns: ['구분', '종류', '열량(kcal)'], rows: [['가장 높은 쪽', rr[0].name, fmt(rr[0].kcal)], ['가장 낮은 쪽', rr[rr.length - 1].name, fmt(rr[rr.length - 1].kcal)], ['차이', '', `${(rr[0].kcal - rr[rr.length - 1].kcal).toFixed(1)}kcal`]] }] });
+}
 // 순위: 단위(100g/100ml)가 같은 음식끼리 나트륨 중앙값 순위·가장 가까운 음식
-for (const u of new Set(records.map(r => r._unit))) {
-  const grp = records.filter(r => r._unit === u).sort((a, b) => b._med - a._med);
+for (const [u, lab] of new Set(records.map(r => `${r._unit}|${LABEL[r.category]}`)).values().map(x => x.split('|'))) {
+  const grp = records.filter(r => r._unit === u && LABEL[r.category] === lab).sort((a, b) => b._med - a._med);
   const kr = [...grp].sort((a, b) => b._kcal - a._kcal);
   grp.forEach((r, i) => {
     const near = [grp[i - 1], grp[i + 1]].filter(Boolean);
-    r.blocks.push({ kind: 'table', heading: `${u} 기준 국·찌개 ${grp.length}가지 중 위치`, caption: '변형별 중앙값으로 순위를 매겼습니다 (1위가 가장 높음)', source: `${SRC}:derived`, origin: 'derived', columns: ['항목', '이 음식', '순위'],
+    r.blocks.push({ kind: 'table', heading: `${u} 기준 ${lab} ${grp.length}가지 중 위치`, caption: '변형별 중앙값으로 순위를 매겼습니다 (1위가 가장 높음)', source: `${SRC}:derived`, origin: 'derived', columns: ['항목', '이 음식', '순위'],
       rows: [['나트륨 중앙값(mg)', fmt(r._med, 0), `${i + 1}위`], ['열량 중앙값(kcal)', fmt(r._kcal), `${kr.indexOf(r) + 1}위`], ...near.map(n => [`나트륨이 가까운 ${n.title_key.replace(' 영양', '')}`, fmt(n._med, 0), `${grp.indexOf(n) + 1}위`])] });
   });
 }
