@@ -10,7 +10,7 @@ const DATA_KINDS = new Set(['table', 'steps', 'compare']);
 const REQUIRED = ['id', 'type', 'section', 'slug', 'title', 'question', 'answer', 'blocks', 'status'];
 
 export function contentHash(r) {
-  const { _file, status, reviewer, checked_at, ...rest } = r;
+  const { _file, status, reviewer, checked_at, published_at, updated_at, ...rest } = r; // 예약일을 바꿔도 검수 판정이 무효가 되지 않게
   return hash(rest);
 }
 
@@ -25,6 +25,8 @@ export function runGates(records, { sources, evidence, verdictDir }) {
   const order = [...records].sort((a, b) => rank(b) - rank(a) || (a.published_at || '9').localeCompare(b.published_at || '9') || a.id.localeCompare(b.id));
   const priority = new Map(order.map((r, i) => [r.id, i]));
   const keyOwner = new Map();
+  const urlOwner = new Map();
+  for (const r of order) { const u = `/${r.section}/${r.slug}/`; if (!urlOwner.has(u)) urlOwner.set(u, r.id); }
   for (const r of order) for (const k of r.unique_keys || []) if (!keyOwner.has(k)) keyOwner.set(k, r.id);
 
   for (const r of records) {
@@ -37,6 +39,8 @@ export function runGates(records, { sources, evidence, verdictDir }) {
     if (!sec) err('G1', `없는 섹션: ${r.section}`);
     else if (!sec.types.includes(r.type)) err('G1', `${r.section} 섹션에 ${r.type} 유형은 못 들어감`);
     if (r.slug && !/^[a-z0-9-]+$/.test(r.slug)) err('G1', `slug 형식 오류: ${r.slug}`);
+    const url = `/${r.section}/${r.slug}/`;
+    if (urlOwner.get(url) !== r.id) err('G1', `주소 ${url} 를 ${urlOwner.get(url)} 가 이미 씀`);
     const al = (r.answer || '').length;
     if (al < GATE.answerMin || al > GATE.answerMax) err('G1', `첫 답 길이 ${al}자 (기준 ${GATE.answerMin}~${GATE.answerMax})`);
 
