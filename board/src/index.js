@@ -215,8 +215,28 @@ async function liveJson(env) {
   return new Response(JSON.stringify({ posts }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
 }
 
+// 공개 주소(SITE_URL)가 정해지기 전에는 어떤 화면도 검색에 잡히지 않게 한다 (임시 workers.dev 주소 보호).
+// 대표가 공개 주소를 정하고 SITE_URL 을 넣으면 이 막음이 풀린다. 그 전엔 robots.txt 도 전부 막음.
+const preLaunch = (env) => !env.SITE_URL;
+function guard(env, res) {
+  if (!preLaunch(env)) return res;
+  const r = new Response(res.body, res);
+  r.headers.set('x-robots-tag', 'noindex, nofollow');
+  return r;
+}
+
 export default {
   async fetch(req, env, ctx) {
+    if (preLaunch(env) && new URL(req.url).pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' } });
+    return guard(env, await handle(req, env, ctx));
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(collect(env));
+  },
+};
+
+async function handle(req, env, ctx) {
+  {
     const url = new URL(req.url);
     const path = url.pathname;
     try {
@@ -248,8 +268,5 @@ export default {
       console.log('error', path, e && e.message);
       return html(page({ title: '잠시 오류', noindex: true, body: '<h1>잠시 문제가 생겼습니다</h1><p>조금 뒤 다시 열어 주세요.</p>' }), 500);
     }
-  },
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(collect(env));
-  },
-};
+  }
+}
