@@ -36,3 +36,21 @@
     run();
   });
 })();
+// 3) 곰탕 영상 탭: 고른 영상만 불러와 재생. 움직임 줄이기 설정이면 자동 재생 안 함(눌러서 재생).
+(function(){
+  var box=document.querySelector('.clips'); if(!box) return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tabs=box.querySelectorAll('[role=tab]');
+  function show(t){
+    tabs.forEach(function(x){
+      var on=x===t, p=document.getElementById(x.getAttribute('aria-controls')), v=p.querySelector('video');
+      x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; p.hidden=!on;
+      if(on){ if(still){v.controls=true}else{v.preload='auto'; var r=v.play(); if(r&&r.catch) r.catch(function(){v.controls=true})} } else v.pause();
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(k){var n=tabs[(i+k+tabs.length)%tabs.length]; n.focus(); show(n)}});
+  });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ show(box.querySelector('[aria-selected=true]')); o.disconnect() } }).observe(box) } else show(tabs[0]);
+})();

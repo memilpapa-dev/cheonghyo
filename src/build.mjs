@@ -56,7 +56,7 @@ page('/404.html', notFound(ctx));
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['tokens.css', 'site.css']) fs.copyFileSync(path.join(ROOT, 'theme', f), path.join(OUT, 'assets', f));
 fs.copyFileSync(path.join(ROOT, 'static/site.js'), path.join(OUT, 'assets/site.js'));
-fs.cpSync(path.join(ROOT, 'static/photos'), path.join(OUT, 'assets/photos'), { recursive: true });
+for (const d of ['photos', 'media']) fs.cpSync(path.join(ROOT, 'static', d), path.join(OUT, 'assets', d), { recursive: true });
 write(path.join(OUT, 'assets/search-index.json'), JSON.stringify(pubList.map(r => ({ u: base + urlOf(r), t: r.title, q: r.question, a: r.answer, k: (r.keywords || []).join(' '), s: SECTIONS[r.section].label }))));
 
 // robots / sitemap
