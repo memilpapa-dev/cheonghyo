@@ -12,6 +12,7 @@ export function layout(ctx, { title, description, path, body, jsonld = [], noind
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${robots}
@@ -21,11 +22,12 @@ ${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ''}
 ${ld}
 </head><body>
 ${stageBanner}
-<header class="top"><div class="wrap"><a class="logo" href="${ctx.base}/">${esc(SITE.name)}</a><a class="s" href="${ctx.base}/search/" aria-label="검색">검색</a></div></header>
-<main class="wrap">${body}
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="logo" href="${ctx.base}/">${esc(SITE.name)}</a><a class="ib" href="${ctx.base}/search/" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div></header>
+<main class="wrap" id="main">${body}
 <footer><p>${esc(SITE.name)} · 공공데이터는 출처와 확인일을 각 글 아래에 적습니다. 청효 상품 정보는 최신 표시사항 기준입니다.</p><p><a href="${ctx.base}/about/">운영자·출처 기준</a></p></footer>
 </main>
-<nav class="botnav" aria-label="주요 메뉴"><a href="${ctx.base}/"${cur('find')}>찾기</a><a href="${ctx.base}/cheonghyo/"${cur('brand')}>청효 곰탕</a><a href="${ctx.base}/cheonghyo/store/"${cur('store')}>매장</a></nav>
+<nav class="botnav" aria-label="주요 메뉴"><a href="${ctx.base}/"${cur('find')}><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>찾기</a><a href="${ctx.base}/cheonghyo/"${cur('brand')}><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/></svg></span>청효 곰탕</a><a href="${ctx.base}/cheonghyo/store/"${cur('store')}><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>매장</a></nav>
 <script src="${ctx.base}/assets/site.js" defer></script>
 </body></html>`;
 }
