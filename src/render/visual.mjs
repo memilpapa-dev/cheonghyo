@@ -108,14 +108,14 @@ export function coMap(ctx, b, me) {
     const x1 = cx + rx * Math.cos(a), y1 = cy + ry * Math.sin(a);
     const w = Math.max(64, short(x.k).length * 14 + 22);
     lines += `<line class="ln" x1="${cx}" y1="${cy}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke-width="${(2 + 8 * x.v / max).toFixed(1)}"/>`;
-    const inner = `<rect class="n" x="${(x1 - w / 2).toFixed(1)}" y="${(y1 - 21).toFixed(1)}" width="${w}" height="42" rx="21"/><text class="nt" x="${x1.toFixed(1)}" y="${(y1 - 2).toFixed(1)}" text-anchor="middle">${esc(short(x.k))}</text><text class="nv" x="${x1.toFixed(1)}" y="${(y1 + 13).toFixed(1)}" text-anchor="middle">${x.v}개 요리</text>`;
+    const inner = `<rect class="n" x="${(x1 - w / 2).toFixed(1)}" y="${(y1 - 25).toFixed(1)}" width="${w}" height="50" rx="25"/><text class="nt" x="${x1.toFixed(1)}" y="${(y1 - 2).toFixed(1)}" text-anchor="middle">${esc(short(x.k))}</text><text class="nv" x="${x1.toFixed(1)}" y="${(y1 + 13).toFixed(1)}" text-anchor="middle">${x.v}개 요리</text>`;
     const t = ing.get(x.k);
     nodes += t ? `<a href="${ctx.base}/${t.section}/${t.slug}/" aria-label="${esc(x.k)} 재료 보기">${inner}</a>` : `<g>${inner}</g>`;
   });
   const cw = Math.max(80, short(me).length * 16 + 28);
   const center = `<rect class="c" x="${cx - cw / 2}" y="${cy - 24}" width="${cw}" height="48" rx="24"/><text class="ct" x="${cx}" y="${cy + 5}" text-anchor="middle">${esc(short(me))}</text>`;
   const desc = `${me}와 함께 자주 쓰는 재료: ` + rows.map(x => `${x.k} ${x.v}개 요리`).join(', ');
-  return `<div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}"><title>${esc(desc)}</title>${lines}${center}${nodes}</svg></div><p class="note">${esc(b.caption || '')} · 선이 굵을수록 함께 나온 요리가 많습니다.</p>${tv(b, [1])}`;
+  return `<div class="map"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(desc)}"><title>${esc(desc)}</title>${lines}${center}${nodes}</svg></div><p class="note">${esc(b.caption || '')} · 선이 굵을수록 함께 나온 요리가 많습니다.</p>${tv(b, [1])}`;
 }
 
 // 관계 흐름: [묶음] ↓ 요리 ↓ 종류

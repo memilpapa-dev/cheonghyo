@@ -1,3 +1,4 @@
+import { fillText } from './numbers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -75,6 +76,13 @@ export function loadRecords(root) {
     const add = (p.blocks || []).map(b => ({ origin: 'written', ...b }));
     let at = -1; blocks.forEach((b, i) => { if (b.kind === (p.after || 'steps')) at = i; });
     blocks.splice(at < 0 ? blocks.length : at + 1, 0, ...add);
+    // 직접 쓴 글의 {0} 자리표시를 지금 자료 값으로 채운다(범이 규약 §2.2). 원래 틀(tmpl)은 관문 G11 이 본다
+    const filled = blocks.map(b => {
+      if (b.origin !== 'written' || !b.binds) return b;
+      let missing = 0; const fill = x => { const o = fillText(r, x, b.binds); missing += o.missing; return o.t; };
+      return { ...b, tmpl: { heading: b.heading, paras: b.paras }, heading: b.heading ? fill(b.heading) : b.heading, paras: (b.paras || []).map(fill), bind_missing: missing };
+    });
+    blocks.splice(0, blocks.length, ...filled);
     const out = { ...r, blocks, drafted_by: p.drafted_by, draft_status: p.draft_status };
     for (const k of ['title', 'question', 'answer', 'next_question', 'related', 'keywords']) if (p[k]) out[k] = p[k];
     return out;

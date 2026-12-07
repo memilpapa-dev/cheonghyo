@@ -14,7 +14,7 @@ a{color:var(--fg);text-underline-offset:3px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.04em;color:var(--brand);text-decoration:none;font-size:17px;min-height:var(--tap)}
 .logo::before{content:"청";display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--fg);color:var(--accfg);font-size:15px}
-.ib{width:44px;height:44px;border-radius:var(--r-ctl);display:grid;place-items:center;color:var(--fg)}
+.ib{width:48px;height:48px;flex:none;border-radius:var(--r-ctl);display:grid;place-items:center;color:var(--fg)}
 .ib:hover{background:var(--card)}
 .ib svg,.botnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .banner{background:var(--fg);color:var(--accfg);font-size:var(--fs-min);padding:6px var(--pad);text-align:center}
@@ -74,7 +74,7 @@ a.pill::after{content:"›";margin-left:6px;color:var(--sub)}
 .map .c{fill:var(--fg)} .map .ct{fill:var(--accfg);font-weight:800;font-size:15px}
 .map .n{fill:var(--card);stroke:var(--cardline)} .map a:hover .n,.map a:focus .n{stroke:var(--fg);stroke-width:2}
 .map .nt{fill:var(--fg);font-size:13px;font-weight:700} .map a .nt{text-decoration:underline}
-.map .nv{fill:var(--sub);font-size:11px}
+.map .nv{fill:var(--sub);font-size:12px}
 
 /* 막대 */
 .bars{padding:12px var(--cardpad) 8px}
@@ -274,3 +274,9 @@ details.tv>summary{min-height:44px;display:flex;align-items:center}
 .squick .meta{margin:6px 0 10px;line-height:1.6}
 .squick .acts .cta{flex:1 1 120px}
 footer .bf a{display:inline-block;padding:12px 4px}
+/* 검수봇(qbot) 12-08: 재료 이름 링크 누르는 곳 44px, 메뉴 '대표' 글자 대비 */
+.shop a.nm{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+table.menu th small{color:var(--fg);font-weight:700}
+.shop li{padding:0}
+.shop a.nm{min-height:48px;min-width:44px;margin:0}
+.src small{font-size:12px}

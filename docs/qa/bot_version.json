@@ -1,0 +1,15 @@
+{
+ "설명": "beomi-hq/bots/qa 원본의 버전 복사본 기록(H-12). 고치려면 원본부터.",
+ "files": {
+  "qbot.py": {
+   "version": "1.0",
+   "sha": "9944c0c9472895ca",
+   "matches_original": true
+  },
+  "tone.mjs": {
+   "version": "1.0",
+   "sha": null,
+   "matches_original": false
+  }
+ }
+}

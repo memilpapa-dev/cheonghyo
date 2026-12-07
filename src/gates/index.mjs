@@ -1,5 +1,6 @@
 // 품질 관문. 자동 관문(G1~G7)을 모두 통과하고, 외부 검수(검수봇/Opus/운영자) 판정이 pass 이며
 // 판정 당시 내용 해시가 지금과 같을 때만 운영 빌드에 들어간다.
+import { rawNumbers } from '../numbers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { GATE, SECTIONS } from '../config.mjs';
@@ -103,6 +104,29 @@ export function runGates(records, { sources, evidence, verdictDir }) {
       if (inb < GATE.minInbound) err('G6', `다른 상세 페이지에서 들어오는 링크 ${inb}개 (목록에서만 닿는 고아 페이지)`);
       else if (inb < GATE.goodInbound) warnings.push(`G6 들어오는 링크 ${inb}개 (권장 ${GATE.goodInbound}개 이상)`);
     }
+
+    // G11 손으로 적은 숫자(범이 규약 §2.2): 직접 쓴 글의 숫자는 자료 칸에 묶인 자리표시여야 한다
+    for (const b of r.blocks || []) {
+      if (b.origin !== 'written') continue;
+      const src = b.tmpl || b;
+      const raw = [src.heading, ...(src.paras || [])].flatMap(rawNumbers);
+      if (raw.length) err('G11', `직접 쓴 글에 자료로 확인 안 된 숫자 ${raw.length}개 (${raw.slice(0, 3).join(', ')})`);
+      if (b.bind_missing) err('G11', `자리표시 ${b.bind_missing}개가 자료 칸을 못 찾음 (자료가 바뀜)`);
+    }
+
+    // G12 기준일(범이 규약 §2.6·§7-5): 쓴 공공자료마다 확인일이 있고, 다음 확인일(확인 후 30일)이 지나지 않았어야 한다
+    if (!['brand', 'store'].includes(r.type)) {
+      const ids = [...new Set((r.blocks || []).filter(b => b.source && b.origin !== 'written').map(b => b.source.split(':')[0]))].filter(id => id !== 'cheonghyo-owner');
+      const noDate = ids.filter(id => !(sources[id] || {}).checked_at);
+      if (noDate.length) err('G12', `확인일 없는 자료: ${noDate.join(', ')}`);
+      const today = process.env.TODAY || new Date().toISOString().slice(0, 10);
+      const stale = ids.filter(id => { const c = (sources[id] || {}).checked_at; if (!c) return false; const t = new Date(c + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + 30); return t.toISOString().slice(0, 10) < today; });
+      if (stale.length) err('G12', `다음 확인일 지난 자료: ${stale.join(', ')}`);
+    }
+
+    // G13 건강 단정(범이 검사목록 I-05): 효능·예방·치료·"몸에 좋다·안전하다" 같은 말은 직접 쓴 글에 쓰지 않는다
+    const HEALTH = /(몸에\s?좋|건강에\s?좋|효능|면역|예방|치료|해독|피로\s?회복|다이어트에\s?좋|살\s?안\s?찌|속이\s?편|먹어도\s?안전|안전한\s?음식)/;
+    for (const b of r.blocks || []) if (b.origin === 'written') for (const t of [b.heading, ...(b.paras || [])]) { const m = HEALTH.exec(t || ''); if (m) err('G13', `건강 단정 표현 "${m[1]}"`); }
 
     // G7 브랜드 주장: 청효 수치·주장은 증빙 ID 필수, 무관한 글에 상품 버튼 금지
     for (const c of r.claims || []) {

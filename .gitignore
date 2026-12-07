@@ -8,3 +8,4 @@ node_modules/
 content/generated/
 content/private/
 review/queue/
+.qbot/

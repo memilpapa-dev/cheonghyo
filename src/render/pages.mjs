@@ -4,6 +4,13 @@ import { storeQuick, seal, heroBlock, productBlock, storeBlock, signature, brand
 import { layout, crumbLd } from './layout.mjs';
 import { roleOf, nameIndex, facts, plainTable, nutritionBars, countBars, coMap, flow } from './visual.mjs';
 
+// 쪽의 자료 확인일 = 쓴 자료들 중 가장 오래된 확인일 (범이 규약 §2.3·§2.6: 기준일과 다음 확인일)
+export const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+const dateKo = d => { const [y, m, dd] = String(d).split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
+export function checkedOf(ctx, r) {
+  const ds = [...new Set((r.blocks || []).filter(b => b.source).map(b => b.source.split(':')[0]))].map(id => (ctx.sources[id] || {}).checked_at).filter(Boolean).sort();
+  return r.checked_at || ds[0] || null;
+}
 export const urlOf = r => `/${r.section}/${r.slug}/`;
 
 // 긴 목록은 5개만 펼치고 나머지는 접는다 (폰 스크롤 줄이기)
@@ -74,8 +81,10 @@ export function detailPage(ctx, r, gate) {
     const [sid, ref] = s.split(':');
     const S = ctx.sources[sid] || { name: sid };
     const refTxt = ref === 'derived' ? ' (이 사이트가 원천 레시피를 모아 계산)' : ref ? ` (원천 번호 ${esc(ref)})` : '';
-    return `<li>${S.url ? `<a href="${esc(S.url)}" rel="nofollow noopener">${esc(S.name)}</a>` : esc(S.name)}${refTxt}</li>`;
+    const when = [S.as_of ? `자료 시점 ${esc(S.as_of)}` : '', S.checked_at ? `${esc(dateKo(S.checked_at))} 확인` : ''].filter(Boolean).join(' · ');
+    return `<li>${/^https?:/.test(S.url || '') ? `<a href="${esc(S.url)}" rel="nofollow noopener">${esc(S.name)}</a>` : esc(S.name)}${refTxt}${when ? `<br><small>${when}</small>` : ''}</li>`;
   }).join('');
+  const checked = checkedOf(ctx, r);
 
   const relHtml = related.length ? `<h2>이어서 보기</h2><div class="list">${related.map(x => row(ctx, x)).join('')}</div>` : '';
   const stageNote = ctx.mode !== 'production' && (!gate.autoPass || r.status !== 'approved')
@@ -90,7 +99,7 @@ ${stageNote}
 ${parts.join('\n')}
 ${relHtml}
 ${signature(ctx, r)}
-<div class="src"><b>자료 출처</b><ul>${srcList || '<li>운영자 작성</li>'}</ul>확인일 ${esc(r.checked_at || '미검수')}${r.reviewer ? ` · 검수 ${esc(r.reviewer)}` : ''}${r.type === 'dish' ? '<br>영양 수치는 식약처 레시피 기준 일반값이며 청효 제품을 잰 값이 아닙니다.' : ''}</div>`;
+<div class="src"><b>자료 출처</b><ul>${srcList || '<li>운영자 작성</li>'}</ul>${checked ? `자료 확인 ${esc(dateKo(checked))} · 다음 확인 ${esc(dateKo(addDays(checked, 30)))}` : '자료 확인일 없음'}${r.reviewer ? ` · 검수 ${esc(r.reviewer)}` : ''}${r.type === 'dish' ? '<br>영양 수치는 식약처 레시피 기준 일반값이며 청효 제품을 잰 값이 아닙니다.' : ''}</div>`;
   const ld = [crumbLd(ctx, [{ name: '홈', path: '/' }, { name: sec.label, path: `/${r.section}/` }, { name: r.title, path: urlOf(r) }])];
   if (r.type === 'dish') { const rl = recipeLd(r); if (rl) ld.push(rl); }
   return layout(ctx, { title: r.title, description: r.description || r.answer, path: urlOf(r), body, jsonld: ld,
@@ -124,19 +133,17 @@ export function homePage(ctx, all) {
   const ingN = r => { const b = r.blocks.find(x => x.heading === '요리 종류별로 보면'); return b ? b.rows.reduce((t, x) => t + Number(x[1] || 0), 0) : 0; };
   const topIng = all.filter(r => r.type === 'ingredient').sort((a, b) => ingN(b) - ingN(a)).slice(0, 10);
   const featured = all.filter(r => r.featured).slice(0, 3);
-  const latest = [...all].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')).slice(0, 5);
-  const body = `${heroBlock(ctx)}
-${storeQuick(ctx)}
-${productBlock(ctx)}
-${storeBlock(ctx)}
-<section class="lib" aria-labelledby="lib-t"><p class="kicker">청효 자료실</p><h2 id="lib-t">곰탕 만드는 사람이 정리한 자료</h2>
+  const latest = all.filter(r => r.section !== 'cheonghyo').sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')).slice(0, 5);
+  // 정보가 주인공(총괄 12-08): 첫 화면은 자료 찾기. 판매·매장은 아래 작은 상자 하나 + 소개·매장 2쪽으로만
+  const body = `<section class="lib" aria-labelledby="lib-t"><p class="kicker">청효 자료실</p><h1 id="lib-t">국물·한우·재료 자료실</h1>
 <p class="meta">국물 음식·한우 부위·재료를 식약처·축산물 공공데이터로 정리했어요. 글마다 출처와 확인일이 있어요.</p>
 <form class="search" action="${ctx.base}/search/" role="search"><input name="q" placeholder="음식·재료·부위 이름으로 찾기" aria-label="자료 검색어"><button>찾기</button></form>
 ${topIng.length ? `<div class="hchips" aria-label="많이 쓰는 재료">${topIng.map(r => `<a href="${ctx.base}${urlOf(r)}">${esc(r.keywords[0])}</a>`).join('')}</div>` : ''}
 <div class="sec" style="margin-top:12px">${secCards}</div></section>
 <div class="recent" id="recent"></div>
 ${featured.length ? `<h2>많이 찾는 질문</h2><div class="list">${featured.map(r => row(ctx, r)).join('')}</div>` : ''}
-${latest.length ? `<h2>새로 올라온 자료</h2><div class="list">${latest.map(r => row(ctx, r)).join('')}</div>` : ''}`;
+${latest.length ? `<h2>새로 올라온 자료</h2><div class="list">${latest.map(r => row(ctx, r)).join('')}</div>` : ''}
+<h2>이 자료실을 만드는 곳</h2>${storeQuick(ctx)}<p><a class="more" href="${ctx.base}/cheonghyo/">청효 한우곰탕 소개 ›</a></p>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, ...(ctx.siteUrl ? { url: ctx.siteUrl } : {}) }, { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, alternateName: BRAND.hanja, ...(ctx.siteUrl ? { url: ctx.siteUrl } : {}) }];
   return layout(ctx, { title: SITE.name, description: '곰탕·국물 음식·한우 부위·재료를 공공데이터 근거로 쉽게 찾는 청효 한우곰탕 자료실', path: '/', body, jsonld: ld, nav: 'home' });
 }
