@@ -48,7 +48,7 @@ export function storeBlock(ctx, { full = false } = {}) {
   const row = (k, v, what) => v ? `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>` : (ctx.mode === 'production' ? '' : `<div class="miss"><dt>${esc(k)}</dt><dd>${esc(what)}</dd></div>`);
   return `<section class="sblock" aria-labelledby="sb-t">
 <p class="kicker">매장</p><h2 id="sb-t">${esc(S.name)}</h2>
-<dl class="info">${row('주소', S.address)}${row('영업시간', S.hours, '대표님 확인 필요')}${row('휴무', S.closed)}${row('전화', S.phone ? S.phone : null, '대표님 확인 필요')}${row('주차', S.parking, '대표님 확인 필요')}${full ? row('이용', S.services) : ''}${full && S.tv ? row('방송', S.tv) : ''}</dl>
+<dl class="info">${row('주소', S.address)}${row('영업시간', S.hours, '대표님 확인 필요')}${row('휴무', S.closed)}${S.phone ? `<div><dt>전화</dt><dd><a href="tel:${S.phone.replace(/[^\d]/g, '')}">${esc(S.phone)}</a></dd></div>` : row('전화', null, '대표님 확인 필요')}${row('주차', S.parking, '대표님 확인 필요')}${full ? row('이용', S.services) : ''}${full && S.tv ? row('방송', S.tv) : ''}</dl>
 ${full ? (S.menu ? menuBlock(S.menu) : `<h3>메뉴</h3>${need(ctx, '메뉴판 사진', '메뉴와 가격은 사진으로 확인된 것만 싣습니다.')}`) : ''}
 ${SECTIONS.noodle ? `<a class="more" href="${ctx.base}/noodle/">막국수·메밀 자료 보기 ›</a>` : ''}
 ${full && !S.photo ? need(ctx, '매장 바깥·안 사진 1~2장', '찾아오는 길 안내에 씁니다.') : ''}
@@ -83,10 +83,18 @@ ${need(ctx, '대표님 한마디 (2~3문장)', '왜 곰탕을 시작했는지, �
 ${storeBlock(ctx)}`;
 }
 
+// 매장 첫 화면 바로가기: 오늘 영업시간 · 전화 · 길찾기 (폰에서 스크롤 없이 보이게)
+export function storeQuick(ctx, { title = true } = {}) {
+  const S = BRAND.store;
+  return `<section class="squick" aria-label="매장 바로가기">${title ? `<p class="kicker">매장</p><strong>${esc(S.name)}</strong>` : ''}
+<p class="meta">${esc(S.address)}<br>${(S.hours || []).map(esc).join('<br>')}<br>${esc(S.closed || '')}</p>
+<div class="acts">${S.phone ? `<a class="cta" href="tel:${S.phone.replace(/[^\d]/g, '')}">전화 걸기</a>` : ''}<a class="cta" href="${mapUrl(S.address)}" rel="noopener">길찾기 <span aria-hidden="true">↗</span></a></div></section>`;
+}
 export function storePage(ctx) {
   return `<p class="crumb"><a href="${ctx.base}/">홈</a> › <a href="${ctx.base}/cheonghyo/">청효</a></p>
 <h1>지월리 메밀향 매장 안내</h1>
 <p class="lead">청효 한우곰탕을 만드는 사람이 운영하는 매장입니다.</p>
+${storeQuick(ctx, { title: false })}
 ${storeBlock(ctx, { full: true })}
 ${productBlock(ctx)}`;
 }

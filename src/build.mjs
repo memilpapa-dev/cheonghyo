@@ -38,7 +38,9 @@ for (const g of rep) if (!g.autoPass) console.log(`  ✗ ${g.id}: ${g.errors.joi
 if (gateOnly) process.exit(0);
 
 // 공개 대상 결정
-const pubList = mode === 'production' ? records.filter(r => isPublishable(r, gates.get(r.id))) : records;
+// LAUNCH_ONLY=reports/launch-count.json → 미리보기를 첫날 세트로만 (scripts/launch-count.mjs 결과)
+const launchOnly = process.env.LAUNCH_ONLY ? new Set(readJson(path.resolve(ROOT, process.env.LAUNCH_ONLY)).open) : null;
+const pubList = (mode === 'production' ? records.filter(r => isPublishable(r, gates.get(r.id))) : records).filter(r => !launchOnly || launchOnly.has(r.id));
 const pub = new Map(pubList.map(r => [r.id, r]));
 const ctx = { mode, siteUrl, base, pub, sources };
 const OUT = path.join(ROOT, 'dist');

@@ -58,6 +58,13 @@ export const plainTable = (b, numCols = []) => {
   // 5열 이상, 또는 4열인데 글자 칸이 섞이면 쌓기. 4열 이하 숫자표(월별 가격 등)는 표 그대로가 더 읽기 쉽다
   const stack = b.columns.length >= 5 || (b.columns.length === 4 && b.rows.some(r => r.slice(1).some(c => !/^[-+]?[\d,.]+\s*[%배원]?$/.test(String(c ?? '').trim()))));
   const cls = i => (nc(i) ? ' class="n"' : '');
+  // 폰에서 화면이 길어지지 않게: 카드로 쌓는 표는 2줄, 그냥 표는 8줄까지만 펼치고 나머지는 접는다
+  const keep = stack ? 2 : 8;
+  if (!b._part && b.rows.length > keep + 1) {
+    const head = plainTable({ ...b, rows: b.rows.slice(0, keep), _part: 1 }, numCols);
+    const rest = plainTable({ ...b, caption: null, rows: b.rows.slice(keep), _part: 1 }, numCols);
+    return `${head}<details class="more-rows"><summary>나머지 ${b.rows.length - keep}줄 더 보기</summary>${rest}</details>`;
+  }
   return `<div class="tscroll${stack ? ' st' : ''}"><table${stack ? ' class="stack"' : ''}>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${b.columns.map((c, i) => `<th scope="col"${cls(i)}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${cls(i)} data-l="${esc(b.columns[i] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 };
 const tv = (b, numCols) => `<details class="tv"><summary>표로 보기</summary>${plainTable(b, numCols)}</details>`;

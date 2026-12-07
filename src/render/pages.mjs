@@ -1,11 +1,13 @@
 import { esc } from '../lib.mjs';
 import { SITE, SECTIONS, BRAND } from '../config.mjs';
-import { seal, heroBlock, productBlock, storeBlock, signature, brandHub, storePage } from './brand.mjs';
+import { storeQuick, seal, heroBlock, productBlock, storeBlock, signature, brandHub, storePage } from './brand.mjs';
 import { layout, crumbLd } from './layout.mjs';
 import { roleOf, nameIndex, facts, plainTable, nutritionBars, countBars, coMap, flow } from './visual.mjs';
 
 export const urlOf = r => `/${r.section}/${r.slug}/`;
 
+// 긴 목록은 5개만 펼치고 나머지는 접는다 (폰 스크롤 줄이기)
+const fold = (items, n = 5) => `<div class="list">${items.slice(0, items.length <= n + 1 ? items.length : n).join('')}</div>` + (items.length <= n + 1 ? '' : `<details class="more-rows"><summary>${items.length - n}개 더 보기</summary><div class="list">${items.slice(n).join('')}</div></details>`);
 function block(ctx, b, st) {
   const h = (t, extra = '') => { if (!t) return ''; const id = `s${++st.n}`; st.toc.push([id, t]); return `<h2 id="${id}">${esc(t)}${extra}</h2>`; };
   const link = id => { const t = id && ctx.pub.get(id); return t ? `${ctx.base}${urlOf(t)}` : null; };
@@ -22,8 +24,8 @@ function block(ctx, b, st) {
     case 'nutrition': return h(b.heading) + nutritionBars(b);
     case 'by_type': return h(b.heading) + countBars(b);
     case 'co': return h(b.heading) + coMap(ctx, b, st.me);
-    case 'dishes': return h(b.heading) + `<div class="list">${b.rows.map(([n, k, a]) => { const u = dl(n); const inner = `<div><strong>${esc(n)}</strong><small>${esc(k)} · 이 요리에 ${esc(a)}</small></div>`; return u ? `<a class="li" href="${u}">${inner}<span aria-hidden="true">›</span></a>` : `<span class="li">${inner}</span>`; }).join('')}</div>${b.caption ? `<p class="note">${esc(b.caption)}</p>` : ''}`;
-    case 'similar': return h(b.heading) + `<div class="list">${b.rows.map(([n, x]) => { const u = dl(n); const inner = `<div><strong>${esc(n)}</strong><span class="chips">${x.split(/,\s*/).map(c => `<i>${esc(c)}</i>`).join('')}</span></div>`; return u ? `<a class="li" href="${u}">${inner}<span aria-hidden="true">›</span></a>` : `<span class="li">${inner}</span>`; }).join('')}</div>${b.caption ? `<p class="note">${esc(b.caption)}</p>` : ''}`;
+    case 'dishes': return h(b.heading) + `${fold(b.rows.map(([n, k, a]) => { const u = dl(n); const inner = `<div><strong>${esc(n)}</strong><small>${esc(k)} · 이 요리에 ${esc(a)}</small></div>`; return u ? `<a class="li" href="${u}">${inner}<span aria-hidden="true">›</span></a>` : `<span class="li">${inner}</span>`; }))}${b.caption ? `<p class="note">${esc(b.caption)}</p>` : ''}`;
+    case 'similar': return h(b.heading) + `${fold(b.rows.map(([n, x]) => { const u = dl(n); const inner = `<div><strong>${esc(n)}</strong><span class="chips">${x.split(/,\s*/).map(c => `<i>${esc(c)}</i>`).join('')}</span></div>`; return u ? `<a class="li" href="${u}">${inner}<span aria-hidden="true">›</span></a>` : `<span class="li">${inner}</span>`; }))}${b.caption ? `<p class="note">${esc(b.caption)}</p>` : ''}`;
     case 'table': return h(b.heading) + plainTable(b);
     case 'compare': {
       const col = (name, i) => `<div class="col"><strong>${esc(name)}</strong><dl>${b.rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[i])}</dd>`).join('')}</dl></div>`;
@@ -117,13 +119,14 @@ export function hubPages(ctx, key, list) {
 
 export function homePage(ctx, all) {
   const cnt = k => all.filter(r => r.section === k && r.list !== false).length;
-  const secCards = Object.entries(SECTIONS).filter(([k]) => k !== 'cheonghyo').map(([k, s]) => `<a href="${ctx.base}/${k}/"><strong>${esc(s.label)}</strong><span>${cnt(k) ? `자료 ${cnt(k).toLocaleString('ko-KR')}개` : '준비 중'}</span></a>`).join('');
+  const secCards = Object.entries(SECTIONS).filter(([k]) => k !== 'cheonghyo' && cnt(k) > 0).map(([k, s]) => `<a href="${ctx.base}/${k}/"><strong>${esc(s.label)}</strong><span>${cnt(k) ? `자료 ${cnt(k).toLocaleString('ko-KR')}개` : '준비 중'}</span></a>`).join('');
   // 자주 쓰는 재료: 들어가는 요리 수가 많은 순 (재료 페이지의 실제 수)
   const ingN = r => { const b = r.blocks.find(x => x.heading === '요리 종류별로 보면'); return b ? b.rows.reduce((t, x) => t + Number(x[1] || 0), 0) : 0; };
   const topIng = all.filter(r => r.type === 'ingredient').sort((a, b) => ingN(b) - ingN(a)).slice(0, 10);
   const featured = all.filter(r => r.featured).slice(0, 3);
   const latest = [...all].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')).slice(0, 5);
   const body = `${heroBlock(ctx)}
+${storeQuick(ctx)}
 ${productBlock(ctx)}
 ${storeBlock(ctx)}
 <section class="lib" aria-labelledby="lib-t"><p class="kicker">청효 자료실</p><h2 id="lib-t">곰탕 만드는 사람이 정리한 자료</h2>

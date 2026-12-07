@@ -70,8 +70,10 @@ export function runGates(records, { sources, evidence, verdictDir }) {
     // G4 얇음: 전체 글자 바닥선 + 원천 복사·틀 문장을 뺀 '고유 내용' 하한
     const chars = bodyText(r).replace(/\s/g, '').length;
     const v = value.get(r.id);
-    if (chars < GATE.minBodyChars) err('G4', `본문 ${chars}자 (바닥 ${GATE.minBodyChars}자)`);
-    if (v.unique < GATE.minUniqueChars) err('G4', `고유 내용 ${v.unique}자 (하한 ${GATE.minUniqueChars}자 · 원천 그대로 ${v.source}자, 틀 문장 ${v.template}자 제외)`);
+    // 매장·브랜드 쪽 본문은 대표가 확인한 config BRAND 값으로 그린다 → 글자 수 하한 대신 G7 증빙으로 막는다
+    const thinExempt = ['brand', 'store'].includes(r.type);
+    if (!thinExempt && chars < GATE.minBodyChars) err('G4', `본문 ${chars}자 (바닥 ${GATE.minBodyChars}자)`);
+    if (!thinExempt && v.unique < GATE.minUniqueChars) err('G4', `고유 내용 ${v.unique}자 (하한 ${GATE.minUniqueChars}자 · 원천 그대로 ${v.source}자, 틀 문장 ${v.template}자 제외)`);
 
     // G8 원천 그대로: 공공데이터 문장·표를 옮긴 비율. 다른 사이트에도 같은 글이 있으므로 페이지의 주인공이 되면 안 된다
     if (v.sourceShare > GATE.maxSourceShare) err('G8', `원천을 그대로 옮긴 비율 ${(v.sourceShare * 100).toFixed(0)}% (상한 ${GATE.maxSourceShare * 100}%)`);

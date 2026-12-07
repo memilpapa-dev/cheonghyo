@@ -262,3 +262,15 @@ footer .bf div>span{display:block;line-height:1.6}
 table.menu th{font-weight:400;text-align:left}
 table.menu th small{color:var(--muted,#888);font-size:12px;margin-left:4px}
 table.menu td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 출시 점검(2026-12-08): 접기·매장 바로가기·누르기 쉬운 크기 */
+details.more-rows{margin:4px 0 12px}
+details.more-rows>summary{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:var(--r-ctl);font-weight:700;cursor:pointer;list-style:none}
+details.more-rows>summary::-webkit-details-marker{display:none}
+details.more-rows[open]>summary{margin-bottom:8px}
+details.tv>summary{min-height:44px;display:flex;align-items:center}
+.squick{border:1px solid var(--line);border-radius:var(--r-card,12px);padding:14px 16px;margin:12px 0}
+.squick strong{display:block;font-size:1.1em}
+.squick .meta{margin:6px 0 10px;line-height:1.6}
+.squick .acts .cta{flex:1 1 120px}
+footer .bf a{display:inline-block;padding:12px 4px}
