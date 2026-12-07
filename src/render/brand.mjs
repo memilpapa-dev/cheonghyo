@@ -26,8 +26,9 @@ export function productBlock(ctx, { full = false } = {}) {
   const P = BRAND.product;
   return `<section class="pblock" aria-labelledby="pb-t">
 <p class="kicker">상품</p><h2 id="pb-t">${esc(P.name)}</h2>
-${P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.name)} 실제 제품 사진">` : need(ctx, '실제 제품 사진 1~3장 (포장·끓인 모습)', '휴대폰 사진이면 됩니다. AI 사진은 쓰지 않습니다.')}
-${P.label ? '' : need(ctx, '최신 라벨 사진', '중량·원재료·보관 방법·데우는 법이 이 사진으로 확인되면 표로 보여 드립니다.')}
+${P.photo ? img(ctx, P.photo.src, P.photo.alt, 'pimg') : need(ctx, '실제 제품 사진 1~3장 (포장·끓인 모습)', '휴대폰 사진이면 됩니다. AI 사진은 쓰지 않습니다.')}
+${P.label ? `<table class="menu label"><caption>포장에 적힌 내용</caption><tbody>${P.label.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>` : need(ctx, '최신 라벨 사진', '중량·원재료·보관 방법·데우는 법이 이 사진으로 확인되면 표로 보여 드립니다.')}
+${full && P.photo2 ? img(ctx, P.photo2.src, P.photo2.alt, 'pimg') : ''}
 ${full && !P.process ? need(ctx, '가마솥·장작으로 끓이는 사진이나 영상', '"어떻게 만드나요" 칸에 씁니다. 끓이는 시간·뼈 비율은 대표님 확인 뒤에만 적습니다.') : ''}
 <p class="pnote">구성·가격·배송은 판매처에서 최신 정보로 확인하세요.</p>
 ${shopBtn(ctx)}
@@ -35,9 +36,11 @@ ${full ? '' : `<a class="more" href="${ctx.base}/cheonghyo/">청효 이야기 �
 </section>`;
 }
 
+const img = (ctx, src, alt, cls = '') => `<img class="${cls}" src="${ctx.base}/assets/photos/${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const won = n => `${n.toLocaleString('ko-KR')}원`;
-function menuBlock(menu) {
+function menuBlock(ctx, menu) {
   return `<h3>메뉴와 가격</h3>${menu.map(g => `<div class="menu-g"><h4>${esc(g.group)}</h4>
+${g.photos ? `<div class="mph n${g.photos.length}">${g.photos.map(([src, alt]) => `<figure>${img(ctx, src, alt)}<figcaption>${esc(alt.split(':')[0])}</figcaption></figure>`).join('')}</div>` : ''}
 <table class="menu"><tbody>${g.items.map(([n, p, tag]) => `<tr><th scope="row">${esc(n)}${tag ? ` <small>${esc(tag)}</small>` : ''}</th><td>${won(p)}</td></tr>`).join('')}</tbody></table>
 ${g.note ? `<p class="pnote">${esc(g.note)}</p>` : ''}</div>`).join('')}
 <p class="pnote">메뉴와 가격은 매장 사정에 따라 바뀔 수 있습니다.</p>`;
@@ -48,8 +51,9 @@ export function storeBlock(ctx, { full = false } = {}) {
   const row = (k, v, what) => v ? `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>` : (ctx.mode === 'production' ? '' : `<div class="miss"><dt>${esc(k)}</dt><dd>${esc(what)}</dd></div>`);
   return `<section class="sblock" aria-labelledby="sb-t">
 <p class="kicker">매장</p><h2 id="sb-t">${esc(S.name)}</h2>
+${full && S.photo ? img(ctx, S.photo.src, S.photo.alt, 'pimg') : ''}
 <dl class="info">${row('주소', S.address)}${row('영업시간', S.hours, '대표님 확인 필요')}${row('휴무', S.closed)}${row('전화', S.phone ? S.phone : null, '대표님 확인 필요')}${row('주차', S.parking, '대표님 확인 필요')}${full ? row('이용', S.services) : ''}${full && S.tv ? row('방송', S.tv) : ''}</dl>
-${full ? (S.menu ? menuBlock(S.menu) : `<h3>메뉴</h3>${need(ctx, '메뉴판 사진', '메뉴와 가격은 사진으로 확인된 것만 싣습니다.')}`) : ''}
+${full ? (S.menu ? menuBlock(ctx, S.menu) : `<h3>메뉴</h3>${need(ctx, '메뉴판 사진', '메뉴와 가격은 사진으로 확인된 것만 싣습니다.')}`) : ''}
 ${SECTIONS.noodle ? `<a class="more" href="${ctx.base}/noodle/">막국수·메밀 자료 보기 ›</a>` : ''}
 ${full && !S.photo ? need(ctx, '매장 바깥·안 사진 1~2장', '찾아오는 길 안내에 씁니다.') : ''}
 <div class="acts"><a class="cta" href="${mapUrl(S.address)}" rel="noopener">네이버 지도에서 길찾기 <span aria-hidden="true">↗</span></a>${full ? '' : `<a class="cta2" href="${ctx.base}/cheonghyo/store/">매장 안내</a>`}</div>
