@@ -4,7 +4,9 @@
 계획 문서: 프로젝트 문서 "청효 질문형 페이지 + 실시간 게시판 계획".
 
 - 주소: `/news/`(전체), `/news/<게시판>/`, `/news/<게시판>/<번호>-<제목>/`, `/news/sitemap.xml`, `/news/feed.xml`, `/news/live.json`(고정 페이지에 끼울 최근 3개)
-- 관리자: `/admin` — Cloudflare Access 서명을 Worker 가 직접 검증. 설정 없으면 닫힘.
+- 관리자: `/admin` — 대표님 폰 즐겨찾기 열쇠 링크(`/admin/login?k=…`, D1 settings 에 해시만 저장) 또는 Cloudflare Access. 둘 다 없으면 닫힘.
+- 인증키: Worker 비밀값 DATA_GO_KEY 가 없으면 D1 settings.data_go_key 를 쓴다.
+- 배포: 저장소 뿌리의 wrangler.jsonc 사본 덕분에 Cloudflare 에서 이 브랜치만 연결하면 된다.
 - 게시판 목록: `src/boards.js` (지금 3개: 오늘의 한우 시세·청효 소식·국물 노트)
 - 짧은 글(공백 뺀 200자 미만)은 자동 noindex. 광고법 위험 단어는 저장 전 경고.
 - 시세: 축산물품질평가원 경락가격(공공데이터포털 15057912). 첫 실제 응답을 `/admin/probe` 로 본 뒤 `src/prices.js` FIELD 를 확정해야 저장이 시작된다.

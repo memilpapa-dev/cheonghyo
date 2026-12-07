@@ -1,0 +1,16 @@
+// 저장소 뿌리에 둔 사본: Cloudflare 에서 이 브랜치를 그대로 연결하면 board/ 게시판이 배포된다(뿌리 폴더 칸을 비워도 됨).
+// 청효 소식판(게시판) Worker. 범이 규약대로 다른 서비스(식비표·계산기)와 Worker·D1·R2 를 공유하지 않는다.
+// 비밀값·관리자 이메일은 이 파일에 쓰지 않는다. Cloudflare 설정(변수와 비밀)에서 넣는다:
+//   ADMIN_EMAIL (비밀), ACCESS_TEAM_DOMAIN, ACCESS_AUD, DATA_GO_KEY (비밀, 공공데이터포털 인증키), SITE_URL, INDEXNOW_KEY
+{
+  "name": "cheonghyo-board",
+  "main": "board/src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["15 22 * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cheonghyo-board-db", "database_id": "4e8b67bf-5f90-4aa0-8ea2-6b8119727c81", "migrations_dir": "board/migrations" }
+  ]
+  // 사진 보관함(R2)은 대표님 계정에서 R2 를 켠 뒤 아래 줄을 넣는다. 없어도 글쓰기는 된다(사진만 꺼짐).
+  // ,"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "cheonghyo-board-media" }]
+}

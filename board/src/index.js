@@ -1,8 +1,15 @@
 // 청효 소식판 Worker: 손님은 읽기만, 대표만 /admin 에서 글을 쓴다. 공개 글쓰기·댓글 없음.
 import { BOARDS, boardById, riskyWords } from './boards.js';
 import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
-import { adminEmail, sameOrigin } from './auth.js';
+import { adminEmail, sameOrigin, tokenOk, setting } from './auth.js';
 import { fetchDay, SOURCE_NAME } from './prices.js';
+
+// 인증키: Worker 비밀값이 있으면 그것, 없으면 D1 settings(data_go_key). 화면·로그에는 나가지 않는다.
+async function withKey(env) {
+  if (env.DATA_GO_KEY) return env;
+  const k = await setting(env, 'data_go_key');
+  return k ? { ...env, DATA_GO_KEY: k } : env;
+}
 import { page, html } from './render.js';
 
 const SITE = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
@@ -158,7 +165,7 @@ async function adminSave(env, req, email) {
 
 async function adminProbe(env, email) {
   const ymd = kstDate(Date.now(), -1).replace(/-/g, '');
-  const r = await fetchDay(env, ymd);
+  const r = await fetchDay(await withKey(env), ymd);
   await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `probe ${ymd}: ${r.note}`).run();
   const shape = r.shape ? `<p class="meta">받은 칸: ${esc(r.shape.join(', '))}</p>` : '';
   const sample = r.sample ? `<pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r.sample, null, 1))}</pre>` : '';
@@ -166,6 +173,11 @@ async function adminProbe(env, email) {
 }
 
 async function admin(env, req, path) {
+  if (path === '/admin/login') {
+    const k = new URL(req.url).searchParams.get('k') || '';
+    if (!(await tokenOk(env, k))) return html(page({ title: '관리자 전용', noindex: true, body: '<h1>열쇠가 맞지 않습니다</h1>' }), 403);
+    return new Response(null, { status: 303, headers: { Location: '/admin', 'Set-Cookie': `adm=${k}; Path=/admin; Max-Age=15552000; HttpOnly; Secure; SameSite=Strict`, 'Referrer-Policy': 'no-referrer', 'cache-control': 'no-store' } });
+  }
   const email = await adminEmail(req, env);
   if (!email) return html(page({ title: '관리자 전용', noindex: true, body: '<h1>관리자 전용 화면입니다</h1>' }), 403);
   if (req.method === 'POST' && !sameOrigin(req)) return new Response('forbidden', { status: 403 });
@@ -189,7 +201,7 @@ async function admin(env, req, path) {
 /* ---------------- 시세 수집(하루 한 번) ---------------- */
 export async function collect(env, now = Date.now()) {
   const ymd = kstDate(now, -1).replace(/-/g, '');
-  const r = await fetchDay(env, ymd);
+  const r = await fetchDay(await withKey(env), ymd);
   for (const row of r.rows) {
     await env.DB.prepare('INSERT OR REPLACE INTO prices (survey_date, series, label, price, heads, fetched_at) VALUES (?,?,?,?,?,?)').bind(row.survey_date, row.series, row.label, row.price, row.heads, nowIso()).run();
   }

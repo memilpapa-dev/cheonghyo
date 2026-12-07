@@ -17,11 +17,31 @@ async function accessKeys(team) {
   return certCache.keys;
 }
 
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s)));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+export async function setting(env, k) {
+  try { return (await env.DB.prepare('SELECT v FROM settings WHERE k = ?').bind(k).first())?.v ?? null; } catch { return null; }
+}
+const cookieToken = (req) => (String(req.headers.get('Cookie') || '').match(/(?:^|;\s*)adm=([A-Za-z0-9_-]{32,})/) || [])[1] || null;
+
+/** 대표님 폰 즐겨찾기 열쇠: D1 settings 의 admin_token_hash 와 맞으면 관리자. 열쇠 원문은 어디에도 저장하지 않는다. */
+export async function tokenOk(env, token) {
+  const want = await setting(env, 'admin_token_hash');
+  return !!(token && want && (await sha256hex(token)) === want);
+}
+export async function cookieAdmin(req, env) {
+  return (await tokenOk(env, cookieToken(req))) ? 'owner' : null;
+}
+
 /** 관리자면 이메일, 아니면 null. env: ACCESS_TEAM_DOMAIN(예: xxx.cloudflareaccess.com), ACCESS_AUD, ADMIN_EMAIL */
 export async function adminEmail(request, env) {
   const url = new URL(request.url);
   // 내 컴퓨터 시험용(wrangler dev --local). 실제 주소에서는 절대 열리지 않는다.
   if (env.DEV_ADMIN === '1' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1')) return 'dev@localhost';
+  const byCookie = await cookieAdmin(request, env);
+  if (byCookie) return byCookie;
   const team = env.ACCESS_TEAM_DOMAIN, aud = env.ACCESS_AUD, allowed = String(env.ADMIN_EMAIL || '').toLowerCase().trim();
   if (!team || !aud || !allowed) return null;
   const token = request.headers.get('Cf-Access-Jwt-Assertion');
