@@ -123,7 +123,8 @@ for (const c of cutNames) {
 }
 
 // ── 부위 비교 (사는 사람이 실제로 고민하는 짝만) ──
-const PAIRS = [['양지', '사태'], ['양지', '설도'], ['사태', '설도'], ['사골', '우족'], ['사골', '잡뼈'], ['우족', '꼬리'], ['꼬리', '사골'], ['등심', '안심'], ['등심', '채끝'], ['안심', '채끝'], ['갈비', '양지'], ['앞다리', '우둔'], ['목심', '앞다리'], ['설도', '우둔'], ['갈비', '사태'], ['등심', '갈비']];
+const PAIRS = [['양지', '사태'], ['양지', '설도'], ['사태', '설도'], ['사골', '우족'], ['사골', '잡뼈'], ['우족', '꼬리'], ['꼬리', '사골'], ['등심', '안심'], ['등심', '채끝'], ['안심', '채끝'], ['갈비', '양지'], ['앞다리', '우둔'], ['목심', '앞다리'], ['설도', '우둔'], ['갈비', '사태'], ['등심', '갈비'],
+  ['안심', '설도'], ['안심', '양지'], ['안심', '갈비'], ['등심', '양지'], ['등심', '설도'], ['갈비', '설도'], ['앞다리', '양지'], ['앞다리', '사태'], ['우둔', '사태'], ['우둔', '양지'], ['목심', '사태'], ['목심', '설도'], ['앞다리', '설도'], ['채끝', '특수부위'], ['안심', '특수부위'], ['꼬리', '잡뼈'], ['우족', '잡뼈'], ['갈비', '앞다리']];
 for (const [a, b] of PAIRS) {
   const x = A(a), y = A(b);
   const ax = A(a, '전체', '1++'), by = A(b, '전체', '1++'), a1 = A(a, '전체', '1'), b1 = A(b, '전체', '1');
@@ -165,6 +166,13 @@ for (const r of records.filter(r => r.type === 'cut')) {
   const nb = [avgRank[avgRank.indexOf(c) - 1], avgRank[avgRank.indexOf(c) + 1]].filter(Boolean).map(id);
   r.next_question = mine[0];
   r.related = [...new Set([...nb, ...mine.slice(1, 4)])].filter(x => x !== r.id);
+}
+// 아직 어느 부위 페이지에서도 가리키지 않는 비교는 두 부위 중 링크가 적은 쪽에 붙인다
+const linked = new Set(records.filter(r => r.type === 'cut').flatMap(r => [r.next_question, ...r.related]));
+for (const m of cmpAll.filter(m => !linked.has(m.id))) {
+  const [a, b] = m.related.map(i => records.find(r => r.id === i));
+  const t = a.related.length <= b.related.length ? a : b;
+  t.related.push(m.id);
 }
 
 for (const r of records) fs.writeFileSync(path.join(OUT, `${r.id}.json`), JSON.stringify(r));
