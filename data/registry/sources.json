@@ -27,12 +27,12 @@
         "분류 번호",
         "사용유무"
       ],
-      "license": "이용허락범위 제한 없음",
+      "license": "이용허락범위 제한 없음, 무료 (대표 캡처 2026-12-08)",
       "commercial_ok": true,
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "updated_at": "2025-08-25",
-      "row_count": null,
-      "row_count_note": "포털에 건수 미표기. 내려받아 집계 필요. 음식품목번호는 RCP_SEQ와 다른 체계"
+      "row_count": 65,
+      "row_count_note": "받은 CSV는 65행·음식 이름 없음(음식품목번호 10개). 음식 이름 대조표가 없어 페이지에는 쓰지 않음"
     },
     "kfic-nutrition": {
       "name": "한국식품산업클러스터진흥원 식품 영양정보 (CSV, 약 3,000식품)",
