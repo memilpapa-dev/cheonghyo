@@ -46,7 +46,7 @@ function recipeLd(r) {
 export function detailPage(ctx, r, gate) {
   const sec = SECTIONS[r.section];
   if (r.type === 'store') return layout(ctx, { title: r.title, description: `${BRAND.store.name} 매장 주소와 길찾기, 청효 한우곰탕 안내`, path: urlOf(r), body: storePage(ctx), nav: 'store',
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Restaurant', name: BRAND.store.name, address: { '@type': 'PostalAddress', streetAddress: BRAND.store.address, addressCountry: 'KR' } }] });
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Restaurant', name: BRAND.store.name, address: { '@type': 'PostalAddress', streetAddress: BRAND.store.address, addressCountry: 'KR' }, ...(BRAND.store.phone ? { telephone: BRAND.store.phone } : {}), servesCuisine: ['한우곰탕', '막국수'] }] });
   const next = r.next_question && ctx.pub.get(r.next_question);
   const related = (r.related || []).map(id => ctx.pub.get(id)).filter(Boolean).filter(x => x.id !== r.next_question).slice(0, 3);
   const st = { n: 0, toc: [], me: r.keywords?.[0] || r.title_key || r.title };

@@ -257,3 +257,8 @@ footer .bf{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-to
 footer .bf strong{display:block;color:var(--fg);font-size:var(--fs-body)}
 footer .bf div>span{display:block;line-height:1.6}
 .botnav a{max-width:130px}
+/* 매장 메뉴표: 이름 왼쪽, 가격 오른쪽 한 줄 */
+.menu-g h4{margin:16px 0 6px;font-size:var(--fs-body)}
+table.menu th{font-weight:400;text-align:left}
+table.menu th small{color:var(--muted,#888);font-size:12px;margin-left:4px}
+table.menu td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}

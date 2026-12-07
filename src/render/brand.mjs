@@ -35,13 +35,22 @@ ${full ? '' : `<a class="more" href="${ctx.base}/cheonghyo/">청효 이야기 �
 </section>`;
 }
 
+const won = n => `${n.toLocaleString('ko-KR')}원`;
+function menuBlock(menu) {
+  return `<h3>메뉴와 가격</h3>${menu.map(g => `<div class="menu-g"><h4>${esc(g.group)}</h4>
+<table class="menu"><tbody>${g.items.map(([n, p, tag]) => `<tr><th scope="row">${esc(n)}${tag ? ` <small>${esc(tag)}</small>` : ''}</th><td>${won(p)}</td></tr>`).join('')}</tbody></table>
+${g.note ? `<p class="pnote">${esc(g.note)}</p>` : ''}</div>`).join('')}
+<p class="pnote">메뉴와 가격은 매장 사정에 따라 바뀔 수 있습니다.</p>`;
+}
+
 export function storeBlock(ctx, { full = false } = {}) {
   const S = BRAND.store;
   const row = (k, v, what) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : (ctx.mode === 'production' ? '' : `<div class="miss"><dt>${esc(k)}</dt><dd>${esc(what)}</dd></div>`);
   return `<section class="sblock" aria-labelledby="sb-t">
 <p class="kicker">매장</p><h2 id="sb-t">${esc(S.name)}</h2>
-<dl class="info">${row('주소', S.address)}${row('영업시간', S.hours, '대표님 확인 필요')}${row('전화', S.phone, '대표님 확인 필요')}${row('주차', S.parking, '대표님 확인 필요')}</dl>
-${full ? (S.menu ? '' : `<h3>메뉴</h3>${need(ctx, '메뉴판 사진', '메뉴와 가격은 사진으로 확인된 것만 싣습니다.')}`) : ''}
+<dl class="info">${row('주소', S.address)}${row('영업시간', S.hours, '대표님 확인 필요 (동계·하계 시간)')}${row('휴무', S.closed)}${row('전화', S.phone ? S.phone : null, '대표님 확인 필요')}${row('주차', S.parking, '대표님 확인 필요')}${full ? row('이용', S.services) : ''}</dl>
+${full && !S.hours ? `<p class="pnote">영업시간은 계절마다 달라 확정되면 싣습니다. 가시기 전에 전화로 확인해 주세요.</p>` : ''}
+${full ? (S.menu ? menuBlock(S.menu) : `<h3>메뉴</h3>${need(ctx, '메뉴판 사진', '메뉴와 가격은 사진으로 확인된 것만 싣습니다.')}`) : ''}
 ${SECTIONS.noodle ? `<a class="more" href="${ctx.base}/noodle/">막국수·메밀 자료 보기 ›</a>` : ''}
 ${full && !S.photo ? need(ctx, '매장 바깥·안 사진 1~2장', '찾아오는 길 안내에 씁니다.') : ''}
 <div class="acts"><a class="cta" href="${mapUrl(S.address)}" rel="noopener">네이버 지도에서 길찾기 <span aria-hidden="true">↗</span></a>${full ? '' : `<a class="cta2" href="${ctx.base}/cheonghyo/store/">매장 안내</a>`}</div>
