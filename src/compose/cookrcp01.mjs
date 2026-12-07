@@ -26,7 +26,11 @@ const josa = (w, a, b) => w + (hasBatchim(w) ? a : b);
 const roJosa = w => { const c = [...w.replace(/[^가-힣]/g, '')].pop(); if (!c) return w + '로'; const j = (c.charCodeAt(0) - 0xac00) % 28; return w + (j === 0 || j === 8 ? '로' : '으로'); };
 
 // ── 재료 문자열 파싱 ──
-function splitTop(s) { const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(') d++; if (ch === ')') d = Math.max(0, d - 1); if ((ch === ',' || ch === '\n') && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }
+// 양 뒤에 쉼표 없이 다음 재료가 이어지면 끊는다: '대파 2.5g 다진 마늘 1.25g' → 두 개
+const UNIT = '(?:g|kg|mg|ml|mL|L|l|cc|개|큰술|작은술|숟가락|스푼|컵|장|쪽|줄기|마리|모|알|봉지|봉|포기|뿌리|송이|cm|T|t|약간|적당량|조금)';
+const GLUED = new RegExp(`([\\d.\\/]+\\s*${UNIT}\\)?)\\s+(?=[가-힣][가-힣\\s]{0,10}?[\\d(])`, 'g');
+function splitTop(s) {
+  s = s.replace(GLUED, '$1,'); const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(') d++; if (ch === ')') d = Math.max(0, d - 1); if ((ch === ',' || ch === '\n') && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }
 export function parseParts(raw) {
   const s = (raw || '').replace(/<br\s*\/?>/gi, '\n').replace(/[•●▶■◆·]/g, '\n').replace(/\[[^\]]*\]/g, '').replace(/\d+\s*인분\s*기준/g, '');
   const items = [];
@@ -37,6 +41,8 @@ export function parseParts(raw) {
     const m = t.match(/^([^(\d]+?)\s*(\(.*\)|[\d.\/]+.*|약간|적당량|적량|조금)?$/);
     if (!m || !m[2]) continue;                       // 양이 없는 줄(제목·묶음 이름)은 버림
     let name = m[1].replace(/\s+/g, ' ').trim();
+    // '아귀찜양념 다진 양파'처럼 묶음 이름이 붙은 경우 앞 단어를 뗀다
+    name = name.replace(/^\S*(양념장|양념|소스|드레싱|재료|오일)\s+/, '').trim();
     if (!/[가-힣]/.test(name) || name.length > 12) continue;
     const amount = m[2].replace(/^\(|\)$/g, '').replace(/\s+/g, ' ').trim();
     items.push({ name, amount });
@@ -74,10 +80,17 @@ const ingSet = new Set(ingPages.map(([n]) => n));
 
 // 비슷한 레시피 (주재료 겹침, 기본양념 제외)
 const core = r => r.ings.filter(i => !STAPLE.has(i));
+const DF = new Map(); for (const r of recipes) for (const i of new Set(core(r))) DF.set(i, (DF.get(i) || 0) + 1);
+const idf = i => Math.log(recipes.length / (DF.get(i) || 1));
+// 흔한 재료(양파·고춧가루 등) 하나로 이어 붙지 않게: 겹친 재료의 IDF 합 비율 + 같은 종류 가산, 드문 재료 1개 이상 필수
 function similar(r, n = 4) {
-  const a = new Set(core(r));
-  return recipes.filter(o => o !== r).map(o => { const b = core(o); const inter = b.filter(x => a.has(x)); return { o, inter, s: inter.length / (a.size + b.length - inter.length || 1) }; })
-    .filter(x => x.inter.length >= 2).sort((x, y) => y.s - x.s).slice(0, n);
+  const a = new Set(core(r)); const wa = [...a].reduce((t, i) => t + idf(i), 0);
+  return recipes.filter(o => o !== r).map(o => {
+    const b = new Set(core(o)); const inter = [...b].filter(x => a.has(x));
+    const wi = inter.reduce((t, i) => t + idf(i), 0); const wb = [...b].reduce((t, i) => t + idf(i), 0);
+    const s = wi / (wa + wb - wi || 1) + (o.pat === r.pat ? 0.05 : 0);
+    return { o, inter, s, rare: inter.some(i => (DF.get(i) || 0) <= recipes.length * 0.05) };
+  }).filter(x => x.inter.length >= 2 && x.rare && x.s >= 0.15).sort((x, y) => y.s - x.s).slice(0, n);
 }
 
 // slug
@@ -131,7 +144,7 @@ for (const [name, rs] of ingPages) {
   const amt = r => (r.parts.find(p => norm(p.name) === name) || {}).amount || '-';
   const list = [...rs].sort((a, b) => core(b).length - core(a).length).slice(0, 15);
   const slug = ingSlug.get(name);
-  const answer = `${josa(name, '은', '는')} 이 사이트의 식약처 레시피 ${recipes.length}개 중 ${rs.length}개 요리에 들어갑니다. 주로 ${PATDESC[patRows[0][0]]}에 쓰이고${coTop.length >= 2 ? `, ${coTop[0][0]}·${coTop[1][0]}와 자주 함께 쓰입니다` : ''}.`;
+  const answer = `${josa(name, '은', '는')} 이 사이트의 식약처 레시피 ${recipes.length}개 중 ${rs.length}개 요리에 들어갑니다. 주로 ${PATDESC[patRows[0][0]]}에 쓰이고${coTop.length >= 2 ? `, ${coTop[0][0]}·${josa(coTop[1][0], '과', '와')} 자주 함께 쓰입니다` : ''}.`;
   const blocks = [
     { kind: 'relation', heading: '이 재료가 들어가는 요리', nodes: [{ label: name, me: true }], to: list.slice(0, 3).map(r => ({ label: r.name, id: `dish-${r.slug}` })) },
     { kind: 'table', heading: `${josa(name, '이', '가')} 들어가는 요리`, caption: `${rs.length}개 중 ${list.length}개 표시 · 양은 각 레시피 원문`, source: 'cookrcp01:derived', columns: ['요리', '종류', '이 요리에서 쓰는 양'], rows: list.map(r => [r.name, PATDESC[r.pat], amt(r)]) },
