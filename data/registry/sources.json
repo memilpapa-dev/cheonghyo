@@ -10,8 +10,8 @@
       "images_ok": false,
       "images_note": "이미지경로 필드가 있으나 사진 재게시 조건은 따로 확인 전까지 쓰지 않는다",
       "checked_at": "2026-12-07",
-      "row_count": null,
-      "row_count_note": "기획서 v5의 1,156건은 미검증. scripts/inventory.mjs 로 total_count 확인"
+      "row_count": 1156,
+      "row_count_note": "2026-12-07 GitHub Actions 에서 API total_count 확인"
     },
     "rda-ingredients": {
       "name": "농촌진흥청 한식 재료 정보 (CSV)",
