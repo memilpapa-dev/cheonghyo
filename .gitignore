@@ -4,3 +4,7 @@ data/raw/*
 reports/
 node_modules/
 .env
+# 출시 전 노출 방지: 페이지 본문은 저장소에 올리지 않는다
+content/generated/
+content/private/
+review/queue/

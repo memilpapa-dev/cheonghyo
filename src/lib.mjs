@@ -54,3 +54,26 @@ export function romanize(str) {
   }
   return out.replace(/-+/g, '-').replace(/^-|-$/g, '');
 }
+
+// 모든 레코드를 읽는다.
+//   content/records   : 공개 저장소에 올려도 되는 손글 레코드(샘플 등)
+//   content/generated : 원천 데이터로 빌드 때마다 다시 만드는 페이지 (git에 올리지 않음, npm run compose)
+//   content/private   : 직접 쓴 원고·AI 초안처럼 출시 전 노출되면 안 되는 레코드 (git에 올리지 않음)
+// data/schedule/plan.json 의 결정(계층·공개 순번·승인)을 덮어쓴다. LAUNCH_DATE 가 있으면 순번을 날짜로 바꾼다.
+export function loadRecords(root) {
+  const recs = ['content/records', 'content/generated', 'content/private'].flatMap(d => loadDir(path.join(root, d)));
+  const planFile = path.join(root, 'data/schedule/plan.json');
+  const plan = fs.existsSync(planFile) ? readJson(planFile).pages || {} : {};
+  const launch = process.env.LAUNCH_DATE || (fs.existsSync(planFile) ? readJson(planFile).launch_date : null) || null;
+  const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  return recs.map(r => {
+    const p = plan[r.id];
+    if (!p) return r;
+    const out = { ...r };
+    if (p.tier != null) out.tier = p.tier;
+    if (p.day != null) out.launch_day = p.day;
+    if (p.status) out.status = p.status;
+    if (!out.published_at && p.day != null && launch) out.published_at = addDays(launch, p.day);
+    return out;
+  }).filter(r => r.status !== 'rejected');
+}

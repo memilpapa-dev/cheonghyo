@@ -108,7 +108,7 @@ for (const r of recipes) {
   if (n.eng != null || n.na != null) blocks.push({ kind: 'table', heading: `영양: 다른 ${PATDESC[r.pat]}와 비교`, caption: `1인분 기준. 비교값은 이 사이트에 실린 ${PATDESC[r.pat]} 전체의 중앙값(식약처 레시피로 계산)`, source: `cookrcp01:${r.seq}`,
     columns: ['성분', '이 요리', `${PATDESC[r.pat]} 중앙값`, '비교'],
     rows: [['열량(kcal)', n.eng, m.eng], ['탄수화물(g)', n.car, m.car], ['단백질(g)', n.pro, m.pro], ['지방(g)', n.fat, m.fat], ['나트륨(mg)', n.na, m.na]].filter(x => x[1] != null).map(([k, v, md]) => [k, fmt(v), fmt(md), cmp(v, md)]) });
-  if (r.tip) blocks.push({ kind: 'text', heading: '덜 짜게 만드는 팁 (식약처)', paras: [r.tip] });
+  if (r.tip) blocks.push({ kind: 'text', heading: '덜 짜게 만드는 팁 (식약처)', source: `cookrcp01:${r.seq}`, origin: 'source', paras: [r.tip] });
   if (sims.length) blocks.push({ kind: 'table', heading: '같은 재료로 만드는 다른 요리', caption: '주재료가 겹치는 레시피 (기본양념 제외)', source: 'cookrcp01:derived', columns: ['요리', '겹치는 재료'], rows: sims.map(x => [x.o.name, x.inter.join(', ')]) });
   const rec = {
     id: `dish-${r.slug}`, type: 'dish', section: 'food', slug: r.slug,
