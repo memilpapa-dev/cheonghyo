@@ -21,11 +21,11 @@
       "nodes": [
         {
           "label": "양지",
-          "id": "cut-yangji"
+          "id": "cut-hanwoo-yangji"
         },
         {
           "label": "사태",
-          "id": "cut-satae"
+          "id": "cut-hanwoo-satae"
         },
         {
           "label": "곰탕",
@@ -98,7 +98,7 @@
   ],
   "next_question": "cmp-gomtang-seolleongtang",
   "related": [
-    "cut-yangji",
+    "cut-hanwoo-yangji",
     "guide-thaw-broth"
   ],
   "brand_relation": "direct",

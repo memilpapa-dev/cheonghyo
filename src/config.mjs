@@ -73,4 +73,12 @@ export const GATE = {
   minDataRows: 3,                     // 데이터 블록 1개의 최소 행 수
   maxSimilarity: 0.5,                 // 다른 페이지와 본문 4글자 조각 겹침(Jaccard) 상한
   maxTitleSimilarity: 0.8,
+  // 고유 가치 (src/gates/value.mjs). 글자 수 대신 "이 페이지에만 있는 내용"을 잰다.
+  templateMinPages: 5,                // 같은 모양 문장이 이만큼 이상 페이지에 나오면 '틀 문장'
+  minUniqueChars: 250,                // G4: 원천 복사·틀 문장을 뺀 고유 내용 하한
+  maxSourceShare: 0.6,                // G8: 원천을 그대로 옮긴 비율 상한
+  titleShapeMinPages: 20,             // G10: 같은 유형이 이 수 이상일 때만 제목 틀 비율을 본다
+  maxTitleShapeShare: 0.3,            // G10: 한 제목 모양이 같은 유형의 30%를 넘으면 경고
+  minInbound: 1,                      // G6: 다른 상세 페이지에서 들어오는 링크 하한 (목록 제외)
+  goodInbound: 2,                     // 이보다 적으면 경고
 };

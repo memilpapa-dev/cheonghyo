@@ -3,7 +3,7 @@
 //   node src/build.mjs --mode=production   승인+관문 통과+검수 pass 만. SITE_URL 필수. sitemap/robots 생성
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadDir, readJson, write, esc } from './lib.mjs';
+import { loadRecords, readJson, write, esc } from './lib.mjs';
 import { SECTIONS } from './config.mjs';
 import { runGates, isPublishable } from './gates/index.mjs';
 import { detailPage, hubPages, homePage, searchPage, notFound, aboutPage, urlOf } from './render/pages.mjs';
@@ -16,7 +16,7 @@ const siteUrl = process.env.SITE_URL || null;
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 if (mode === 'production' && !siteUrl) { console.error('운영 빌드는 SITE_URL 이 필요합니다 (도메인 연결 시 설정)'); process.exit(1); }
 
-const records = [...loadDir(path.join(ROOT, 'content/records')), ...loadDir(path.join(ROOT, 'content/generated'))].filter(r => r.status !== 'rejected');
+const records = loadRecords(ROOT);
 const sources = readJson(path.join(ROOT, 'data/registry/sources.json')).sources;
 const evidence = readJson(path.join(ROOT, 'data/registry/brand_evidence.json')).evidence;
 const gates = runGates(records, { sources, evidence, verdictDir: path.join(ROOT, 'review/verdicts') });

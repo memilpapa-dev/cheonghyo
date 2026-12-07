@@ -4,13 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GATE, SECTIONS } from '../config.mjs';
 import { bodyText, shingles, jaccard, hash, readJson } from '../lib.mjs';
+import { measureValue, inboundLinks } from './value.mjs';
 
 // worst 유사도 쌍은 둘 중 우선순위가 낮은 쪽만 걸린다 (원본까지 같이 떨어지지 않게)
 const DATA_KINDS = new Set(['table', 'steps', 'compare']);
 const REQUIRED = ['id', 'type', 'section', 'slug', 'title', 'question', 'answer', 'blocks', 'status'];
 
 export function contentHash(r) {
-  const { _file, status, reviewer, checked_at, published_at, updated_at, ...rest } = r; // 예약일을 바꿔도 검수 판정이 무효가 되지 않게
+  const { _file, status, reviewer, checked_at, published_at, updated_at, tier, launch_day, ...rest } = r; // 예약일을 바꿔도 검수 판정이 무효가 되지 않게
   return hash(rest);
 }
 
@@ -25,6 +26,8 @@ export function runGates(records, { sources, evidence, verdictDir }) {
   const order = [...records].sort((a, b) => rank(b) - rank(a) || (a.published_at || '9').localeCompare(b.published_at || '9') || a.id.localeCompare(b.id));
   const priority = new Map(order.map((r, i) => [r.id, i]));
   const keyOwner = new Map();
+  const value = measureValue(records);      // 고유 가치 (원천 복사·틀 문장 제외)
+  const inbound = inboundLinks(records);    // 다른 상세 페이지에서 들어오는 링크 수
   const urlOwner = new Map();
   for (const r of order) { const u = `/${r.section}/${r.slug}/`; if (!urlOwner.has(u)) urlOwner.set(u, r.id); }
   for (const r of order) for (const k of r.unique_keys || []) if (!keyOwner.has(k)) keyOwner.set(k, r.id);
@@ -64,9 +67,17 @@ export function runGates(records, { sources, evidence, verdictDir }) {
     const dataBlocks = (r.blocks || []).filter(b => DATA_KINDS.has(b.kind) && ((b.rows || b.items || []).length >= GATE.minDataRows));
     if (dataBlocks.length < GATE.minDataBlocks) err('G3', `데이터 블록(표·단계·비교 ${GATE.minDataRows}행 이상) ${dataBlocks.length}개`);
 
-    // G4 얇음: 본문 글자 바닥선
+    // G4 얇음: 전체 글자 바닥선 + 원천 복사·틀 문장을 뺀 '고유 내용' 하한
     const chars = bodyText(r).replace(/\s/g, '').length;
+    const v = value.get(r.id);
     if (chars < GATE.minBodyChars) err('G4', `본문 ${chars}자 (바닥 ${GATE.minBodyChars}자)`);
+    if (v.unique < GATE.minUniqueChars) err('G4', `고유 내용 ${v.unique}자 (하한 ${GATE.minUniqueChars}자 · 원천 그대로 ${v.source}자, 틀 문장 ${v.template}자 제외)`);
+
+    // G8 원천 그대로: 공공데이터 문장·표를 옮긴 비율. 다른 사이트에도 같은 글이 있으므로 페이지의 주인공이 되면 안 된다
+    if (v.sourceShare > GATE.maxSourceShare) err('G8', `원천을 그대로 옮긴 비율 ${(v.sourceShare * 100).toFixed(0)}% (상한 ${GATE.maxSourceShare * 100}%)`);
+
+    // G10 제목 틀: 같은 유형 제목의 대부분이 한 모양이면 템플릿 흔적 (경고)
+    if (v.titleShapeShare > GATE.maxTitleShapeShare) warnings.push(`G10 제목 모양 "${v.titleShape}"이 같은 유형의 ${(v.titleShapeShare * 100).toFixed(0)}%`);
 
     // G5 중복: 다른 모든 페이지와 본문 유사도, 제목 유사도
     let worst = { id: null, sim: 0 };
@@ -85,6 +96,11 @@ export function runGates(records, { sources, evidence, verdictDir }) {
       if (r.next_question === r.id) err('G6', '다음 질문이 자기 자신');
     } else warnings.push('G6 다음 질문 없음');
     for (const id of r.related || []) if (!byId.has(id)) warnings.push(`G6 관련 글 ${id} 없음 (빌드 때 빠짐)`);
+    const inb = inbound.get(r.id) || 0;
+    if (!['brand', 'store'].includes(r.type)) {
+      if (inb < GATE.minInbound) err('G6', `다른 상세 페이지에서 들어오는 링크 ${inb}개 (목록에서만 닿는 고아 페이지)`);
+      else if (inb < GATE.goodInbound) warnings.push(`G6 들어오는 링크 ${inb}개 (권장 ${GATE.goodInbound}개 이상)`);
+    }
 
     // G7 브랜드 주장: 청효 수치·주장은 증빙 ID 필수, 무관한 글에 상품 버튼 금지
     for (const c of r.claims || []) {
@@ -104,6 +120,7 @@ export function runGates(records, { sources, evidence, verdictDir }) {
 
     results.set(r.id, {
       id: r.id, autoPass: errors.length === 0, errors, warnings, chars,
+      value: { unique: v.unique, written: v.written, source: v.source, template: v.template, sourceShare: Number(v.sourceShare.toFixed(3)) }, inbound: inb,
       maxSimilarTo: worst.id, maxSimilarity: Number(worst.sim.toFixed(3)), contentHash: h, verdict,
     });
   }
