@@ -3,7 +3,7 @@
 // 비밀값·관리자 이메일은 이 파일에 쓰지 않는다. Cloudflare 설정(변수와 비밀)에서 넣는다:
 //   ADMIN_EMAIL (비밀), ACCESS_TEAM_DOMAIN, ACCESS_AUD, DATA_GO_KEY (비밀, 공공데이터포털 인증키), SITE_URL, INDEXNOW_KEY
 {
-  "name": "cheonghyo-board",
+  "name": "cheonghyo",
   "main": "board/src/index.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
