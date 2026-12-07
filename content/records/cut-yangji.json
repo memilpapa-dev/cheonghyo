@@ -1,0 +1,112 @@
+{
+  "id": "cut-yangji",
+  "type": "cut",
+  "section": "ingredients",
+  "slug": "yangji",
+  "title": "양지 — 소의 어느 부위이고 어디에 쓰나",
+  "question": "양지는 소의 어느 부위인가요?",
+  "answer": "양지는 소의 가슴에서 배 쪽으로 이어지는 부위입니다. 오래 끓이면 국물 맛이 잘 우러나 곰탕·육개장·장조림 같은 국물·조림 요리에 많이 씁니다.",
+  "keywords": [
+    "양지",
+    "양지머리",
+    "국거리"
+  ],
+  "unique_keys": [
+    "sample:cut:yangji"
+  ],
+  "blocks": [
+    {
+      "kind": "relation",
+      "heading": "이 부위가 들어가는 음식",
+      "nodes": [
+        {
+          "label": "양지",
+          "me": true
+        },
+        {
+          "label": "곰탕",
+          "id": "dish-gomtang"
+        },
+        {
+          "label": "육개장"
+        },
+        {
+          "label": "장조림"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "양지로 만드는 요리",
+      "caption": "샘플 표 — 농진청 한식 재료 정보에서 '양지'가 쓰인 음식 목록으로 자동 교체",
+      "source": "sample",
+      "columns": [
+        "요리",
+        "양지의 역할"
+      ],
+      "rows": [
+        [
+          "곰탕",
+          "국물과 건더기"
+        ],
+        [
+          "육개장",
+          "결대로 찢는 건더기"
+        ],
+        [
+          "장조림",
+          "간장에 조린 반찬"
+        ],
+        [
+          "떡국 국물",
+          "맑은 국물"
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "고를 때 보는 것",
+      "source": "sample",
+      "columns": [
+        "확인할 것",
+        "이유"
+      ],
+      "rows": [
+        [
+          "기름 부분의 양",
+          "많으면 국물이 기름지고 걷어낼 일이 많음"
+        ],
+        [
+          "결의 방향",
+          "결대로 찢을 요리인지 썰 요리인지 결정"
+        ],
+        [
+          "덩어리 크기",
+          "오래 끓일수록 큰 덩어리가 모양을 지킴"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "paras": [
+        "영양 수치는 공공 식품 영양정보(식품코드 기준)와 연결되면 같은 기준량으로 표시합니다. 그 값은 일반 식품 기준이며 특정 상품을 잰 값이 아닙니다."
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "양지머리와 양지",
+      "paras": [
+        "정육점에서는 양지를 더 잘게 나눠 양지머리·차돌양지 같은 이름으로 팔기도 합니다. 국거리로 살 때는 이름보다 기름 양과 덩어리 크기를 보고 고르면 됩니다."
+      ]
+    }
+  ],
+  "next_question": "cmp-yangji-satae",
+  "related": [
+    "cut-satae",
+    "dish-gomtang"
+  ],
+  "brand_relation": "indirect",
+  "featured": true,
+  "status": "sample",
+  "published_at": "2026-12-05"
+}

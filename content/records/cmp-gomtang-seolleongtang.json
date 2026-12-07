@@ -1,0 +1,19 @@
+{
+  "id": "cmp-gomtang-seolleongtang", "type": "compare", "section": "choose", "slug": "gomtang-vs-seolleongtang",
+  "title": "곰탕과 설렁탕 차이 — 언제 무엇을 고를까",
+  "question": "곰탕과 설렁탕은 뭐가 다른가요?",
+  "answer": "맑고 고기 맛이 앞서는 국물을 원하면 곰탕, 뽀얗고 뼈 맛이 진한 국물을 원하면 설렁탕을 고르면 됩니다. 다만 가게마다 만드는 방식이 달라 경계가 겹칩니다.",
+  "keywords": ["곰탕 설렁탕 차이", "곰탕 설렁탕"],
+  "unique_keys": ["sample:cmp:gomtang|seolleongtang"],
+  "blocks": [
+    { "kind": "compare", "heading": "한 화면 비교", "left": "곰탕", "right": "설렁탕", "source": "sample", "caption": "샘플 비교 — 두 음식의 원천 레시피 재료표를 나란히 놓아 자동 계산 예정",
+      "rows": [["중심 재료", "고기 부위(양지·사태 등)", "뼈(사골·잡뼈)"], ["국물 색", "비교적 맑음", "뽀얀 흰색"], ["건더기", "고기 위주", "고기·소면"], ["간하는 방식", "먹는 사람이 소금·파", "먹는 사람이 소금·파"]] },
+    { "kind": "text", "heading": "이럴 땐 이것", "paras": ["아이와 함께 먹거나 담백한 국물을 원하면 고기 국물이 앞서는 곰탕이 무난합니다. 진하고 묵직한 국물에 밥과 소면을 말아 든든하게 먹고 싶다면 설렁탕이 맞습니다.", "두 음식 모두 집에서 끓이려면 시간이 오래 걸려, 데우기만 하면 되는 포장 국물을 쓰는 사람도 많습니다."] }
+  ],
+  "next_question": "cut-yangji",
+  "related": ["dish-gomtang", "dish-seolleongtang"],
+  "brand_relation": "direct",
+  "cta": { "label": "청효 한우곰탕 보기", "why": "곰탕을 고르셨다면, 한우 곰탕 상품의 확인된 정보" },
+  "featured": true,
+  "status": "sample", "published_at": "2026-12-07"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "dish-gomtang-copy", "type": "dish", "section": "broth", "slug": "gomtang-2",
+  "title": "곰탕 — 무엇으로 끓이고 어떻게 먹나요",
+  "question": "곰탕 재료는 무엇인가요?",
+  "answer": "곰탕은 소고기와 뼈를 오래 고아 낸 맑은 국물 음식입니다. 고기 부위를 중심으로 끓이는 경우가 많고, 파와 소금으로 간을 맞춥니다.",
+  "unique_keys": ["sample:dish:gomtang"],
+  "blocks": [
+    { "kind": "text", "paras": ["관문 시연용: 제목만 바꾼 복제 페이지입니다. 자동 관문에서 반드시 걸러져야 합니다."] }
+  ],
+  "brand_relation": "none",
+  "status": "draft"
+}

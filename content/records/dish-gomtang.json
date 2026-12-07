@@ -1,0 +1,113 @@
+{
+  "id": "dish-gomtang",
+  "type": "dish",
+  "section": "broth",
+  "slug": "gomtang",
+  "title": "곰탕 — 무엇으로 끓이고 어떻게 먹나",
+  "question": "곰탕은 무엇으로 끓이나요?",
+  "answer": "곰탕은 소고기와 뼈를 오래 고아 낸 맑은 국물 음식입니다. 고기 부위를 중심으로 끓이는 경우가 많고, 파와 소금으로 먹는 사람이 간을 맞춥니다.",
+  "keywords": [
+    "곰탕",
+    "곰국",
+    "소고기국"
+  ],
+  "unique_keys": [
+    "sample:dish:gomtang"
+  ],
+  "blocks": [
+    {
+      "kind": "relation",
+      "heading": "재료 → 국물 → 식탁",
+      "nodes": [
+        {
+          "label": "양지",
+          "id": "cut-yangji"
+        },
+        {
+          "label": "사태",
+          "id": "cut-satae"
+        },
+        {
+          "label": "곰탕",
+          "me": true
+        },
+        {
+          "label": "깍두기·밥"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "role": "ingredients",
+      "heading": "들어가는 재료",
+      "caption": "샘플 표 — 원천(식약처 레시피) 연결 후 실제 재료·분량으로 바뀝니다",
+      "source": "sample",
+      "columns": [
+        "재료",
+        "쓰임"
+      ],
+      "rows": [
+        [
+          "소고기 양지",
+          "국물 맛과 건더기"
+        ],
+        [
+          "소고기 사태",
+          "쫄깃한 건더기"
+        ],
+        [
+          "소뼈",
+          "국물의 바탕"
+        ],
+        [
+          "대파",
+          "먹기 직전 향"
+        ],
+        [
+          "소금",
+          "먹는 사람이 간 맞추기"
+        ]
+      ]
+    },
+    {
+      "kind": "steps",
+      "heading": "만드는 흐름",
+      "source": "sample",
+      "items": [
+        "고기와 뼈를 찬물에 담가 핏물을 뺍니다.",
+        "한 번 끓여 첫 물을 버리고 다시 물을 붓습니다.",
+        "약한 불에서 오래 끓이며 떠오르는 기름을 걷어냅니다.",
+        "고기를 건져 썰고 국물은 식혀 굳은 기름을 한 번 더 걷습니다.",
+        "그릇에 고기와 국물을 담고 파를 올립니다."
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "자주 헷갈리는 점",
+      "paras": [
+        "곰탕과 설렁탕은 둘 다 소를 오래 끓인 국물이지만, 어느 쪽에 더 무게를 두는지(고기냐 뼈냐)로 나누어 설명하는 경우가 많습니다. 지역과 가게마다 차이가 커서 한 가지 기준으로 단정하기 어렵습니다."
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "남은 곰탕 보관",
+      "paras": [
+        "한 번에 다 먹지 못한 국물은 빨리 식혀 냉장하거나, 한 번 먹을 양씩 나눠 얼려 두면 다시 데우기 편합니다. 다시 데울 때는 끝까지 한 번 끓어오르게 합니다."
+      ]
+    }
+  ],
+  "next_question": "cmp-gomtang-seolleongtang",
+  "related": [
+    "cut-yangji",
+    "guide-thaw-broth"
+  ],
+  "brand_relation": "direct",
+  "cta": {
+    "label": "청효 한우곰탕 보기",
+    "why": "한우로 끓인 곰탕 상품의 확인된 정보"
+  },
+  "featured": true,
+  "status": "sample",
+  "checked_at": null,
+  "published_at": "2026-12-07"
+}

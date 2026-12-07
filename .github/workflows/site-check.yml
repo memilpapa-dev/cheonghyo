@@ -1,0 +1,18 @@
+# 품질 관문 + 검수용 빌드 확인 (배포 없음). PR·푸시 때 실패하면 무엇이 얇거나 중복인지 리포트를 남긴다.
+name: Site check
+on:
+  push:
+    paths: ['content/**', 'src/**', 'theme/**', 'data/registry/**', 'review/verdicts/**']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node src/build.mjs --mode=staging
+      - uses: actions/upload-artifact@v4
+        with: { name: preview, path: 'dist/' }
+      - uses: actions/upload-artifact@v4
+        with: { name: gate-report, path: 'reports/' }

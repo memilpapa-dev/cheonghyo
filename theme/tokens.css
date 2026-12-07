@@ -1,0 +1,36 @@
+/* 디자인 토큰 — 색은 아직 확정하지 않는다.
+   변수 이름은 계산모아(calcmoa-app/app/index.html)와 같게 맞춰 두었다:
+   --bg --fg --sub --line --card --acc --accfg --err
+   계산기 사이트의 색을 가져올 때는 이 파일의 :root 값만 바꾸면 사이트 전체가 바뀐다.
+   (지금 값은 중립 회색 + 계산모아 라이트 테마 값의 임시 사본) */
+:root{
+  --bg:#FBFBFE;      /* 페이지 바탕 */
+  --fg:#1B1C20;      /* 본문 글자 */
+  --sub:#5C6070;     /* 보조 글자 */
+  --line:#D9DCE6;    /* 선 */
+  --card:#F0F2F8;    /* 카드·답 상자 바탕 */
+  --acc:#3F5BD9;     /* 강조(링크·버튼) */
+  --accfg:#FFFFFF;   /* 강조 위 글자 */
+  --err:#C62828;     /* 오류·경고 */
+  --surface:#FFFFFF; /* 흰 카드 (계산모아에 없는 이 사이트 전용) */
+  --brand:var(--fg); /* 청효 로고 색: 원본 로고 받으면 교체 */
+
+  /* 글자 크기 / 줄간격 (모바일 기준) */
+  --fs-hero:30px; --lh-hero:1.22;
+  --fs-h1:26px;   --lh-h1:1.32;
+  --fs-h2:20px;   --lh-h2:1.38;
+  --fs-card:17px; --lh-card:1.42;
+  --fs-body:16px; --lh-body:1.68;
+  --fs-small:14px;--lh-small:1.45;
+  --font:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+
+  /* 간격·모양 */
+  --gap:12px; --pad:16px; --section:32px;
+  --radius:12px; --radius-chip:999px;
+  --tap:48px; --nav-h:64px; --maxw:720px;
+  --motion:150ms;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121318;--fg:#E6E7EE;--sub:#A3A7B6;--line:#343744;--card:#1D1F27;--acc:#B7C4FF;--accfg:#0F1F6B;--surface:#181A21}
+}
+@media (prefers-reduced-motion:reduce){:root{--motion:0ms}}

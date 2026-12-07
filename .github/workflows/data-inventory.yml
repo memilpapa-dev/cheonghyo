@@ -1,0 +1,19 @@
+# 원천 데이터 건수 확인 (수동 실행만). 사이트를 공개하거나 배포하지 않는다.
+name: Data inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [site-system]
+    paths: ['scripts/inventory.mjs', '.github/workflows/data-inventory.yml']
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/inventory.mjs
+        env:
+          FOODSAFETY_KEY: ${{ secrets.FOODSAFETY_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: inventory, path: reports/inventory.json }

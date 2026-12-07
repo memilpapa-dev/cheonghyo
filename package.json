@@ -1,0 +1,15 @@
+{
+  "name": "cheonghyo-site",
+  "private": true,
+  "type": "module",
+  "description": "청효 한우곰탕 정보 사이트 정적 생성기 (의존성 없음, Node 20+)",
+  "scripts": {
+    "build": "node src/build.mjs --mode=staging",
+    "build:prod": "node src/build.mjs --mode=production",
+    "gate": "node src/build.mjs --mode=staging --gate-only",
+    "serve": "node scripts/serve.mjs",
+    "inventory": "node scripts/inventory.mjs",
+    "review:export": "node scripts/review-export.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

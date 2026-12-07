@@ -1,0 +1,88 @@
+{
+  "id": "cut-satae",
+  "type": "cut",
+  "section": "ingredients",
+  "slug": "satae",
+  "title": "사태 — 쫄깃한 다리 근육 부위",
+  "question": "사태는 어떤 부위이고 언제 쓰나요?",
+  "answer": "사태는 소 다리 쪽의 근육 부위로 힘줄이 섞여 있어 오래 익히면 쫄깃해집니다. 찜·수육·국물 건더기로 많이 씁니다.",
+  "keywords": [
+    "사태",
+    "아롱사태",
+    "수육"
+  ],
+  "unique_keys": [
+    "sample:cut:satae"
+  ],
+  "blocks": [
+    {
+      "kind": "relation",
+      "heading": "이 부위가 들어가는 음식",
+      "nodes": [
+        {
+          "label": "사태",
+          "me": true
+        },
+        {
+          "label": "곰탕",
+          "id": "dish-gomtang"
+        },
+        {
+          "label": "수육"
+        },
+        {
+          "label": "찜"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "사태로 만드는 요리",
+      "caption": "샘플 표 — 원천 연결 후 교체",
+      "source": "sample",
+      "columns": [
+        "요리",
+        "익히는 방식",
+        "식감"
+      ],
+      "rows": [
+        [
+          "수육",
+          "통째로 삶아 얇게 썰기",
+          "쫄깃함"
+        ],
+        [
+          "갈비찜 대신 사태찜",
+          "양념에 오래 조리기",
+          "부드럽게 풀림"
+        ],
+        [
+          "곰탕 건더기",
+          "국물과 함께 끓이기",
+          "씹는 맛"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "손질 요령",
+      "paras": [
+        "힘줄이 많은 부위라 짧게 익히면 질깁니다. 충분히 익힌 뒤 식혀서 썰면 모양이 덜 부서집니다. 결과 반대 방향으로 얇게 썰면 씹기 편합니다."
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "아롱사태",
+      "paras": [
+        "사태 안쪽의 근육 결이 고운 부분을 아롱사태라고 부르며 수육으로 특히 많이 찾습니다. 단면에 무늬가 보이는 것이 특징이라 얇게 썰어 접시에 담기 좋습니다. 국물 요리에는 일반 사태로도 충분합니다."
+      ]
+    }
+  ],
+  "next_question": "cmp-yangji-satae",
+  "related": [
+    "cut-yangji"
+  ],
+  "brand_relation": "indirect",
+  "status": "sample",
+  "published_at": "2026-12-05"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "cmp-yangji-satae",
+  "type": "compare",
+  "section": "choose",
+  "slug": "yangji-vs-satae",
+  "title": "양지와 사태 — 국거리로 무엇을 살까",
+  "question": "국거리로 양지와 사태 중 무엇이 좋아요?",
+  "answer": "국물 맛을 진하게 내고 싶으면 양지, 건더기를 쫄깃하게 씹고 싶으면 사태가 맞습니다. 둘을 섞어 쓰면 국물과 건더기를 함께 챙길 수 있습니다.",
+  "keywords": [
+    "양지 사태 차이",
+    "국거리 부위"
+  ],
+  "unique_keys": [
+    "sample:cmp:yangji|satae"
+  ],
+  "blocks": [
+    {
+      "kind": "compare",
+      "heading": "한 화면 비교",
+      "left": "양지",
+      "right": "사태",
+      "source": "sample",
+      "rows": [
+        [
+          "위치",
+          "가슴~배 쪽",
+          "다리 근육"
+        ],
+        [
+          "잘 맞는 요리",
+          "곰탕·육개장·장조림",
+          "수육·찜·국 건더기"
+        ],
+        [
+          "오래 끓였을 때",
+          "국물 맛이 잘 우러남",
+          "쫄깃하게 씹힘"
+        ],
+        [
+          "손질",
+          "결대로 찢거나 썰기",
+          "식혀서 얇게 썰기"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "장보기 팁",
+      "paras": [
+        "한 가지만 사야 한다면 무엇을 주로 먹을지 먼저 정하세요. 국물을 먹는 요리면 양지, 고기를 먹는 요리면 사태입니다."
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "섞어 쓰는 방법",
+      "paras": [
+        "양지와 사태를 반씩 넣고 끓이면 국물은 양지가, 건더기 식감은 사태가 맡습니다. 사태가 더 늦게 부드러워지니 먼저 넣고, 양지는 덩어리째 넣었다가 익으면 건져 썰어 담습니다."
+      ]
+    }
+  ],
+  "next_question": "dish-gomtang",
+  "related": [
+    "cut-yangji",
+    "cut-satae"
+  ],
+  "brand_relation": "none",
+  "status": "sample",
+  "published_at": "2026-12-06"
+}

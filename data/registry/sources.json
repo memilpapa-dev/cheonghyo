@@ -1,0 +1,75 @@
+{
+  "_note": "출처 등록부. commercial_ok=true 인 출처만 공개 페이지의 데이터 블록에 쓸 수 있다. 확인일·근거 URL을 반드시 남긴다.",
+  "sources": {
+    "cookrcp01": {
+      "name": "식품의약품안전처 조리식품의 레시피 DB (COOKRCP01)",
+      "url": "https://www.data.go.kr/data/15060073/openapi.do",
+      "id_field": "RCP_SEQ",
+      "license": "공공데이터포털 표기: 이용허락범위 제한 없음",
+      "commercial_ok": true,
+      "images_ok": false,
+      "images_note": "이미지경로 필드가 있으나 사진 재게시 조건은 따로 확인 전까지 쓰지 않는다",
+      "checked_at": "2026-12-07",
+      "row_count": null,
+      "row_count_note": "기획서 v5의 1,156건은 미검증. scripts/inventory.mjs 로 total_count 확인"
+    },
+    "rda-ingredients": {
+      "name": "농촌진흥청 한식 재료 정보 (CSV)",
+      "url": "https://www.data.go.kr/data/15137344/fileData.do",
+      "id_field": "음식품목번호+품목번호",
+      "columns": ["음식품목번호","품목번호","재료명","재료무게","재료단위","비용","분류 번호","사용유무"],
+      "license": "이용허락범위 제한 없음",
+      "commercial_ok": true,
+      "checked_at": "2026-12-07",
+      "updated_at": "2025-08-25",
+      "row_count": null,
+      "row_count_note": "포털에 건수 미표기. 내려받아 집계 필요. 음식품목번호는 RCP_SEQ와 다른 체계"
+    },
+    "kfic-nutrition": {
+      "name": "한국식품산업클러스터진흥원 식품 영양정보 (CSV, 약 3,000식품)",
+      "url": "https://www.data.go.kr/data/15173796/fileData.do",
+      "id_field": "식품코드",
+      "license": "이용허락범위 제한 없음",
+      "commercial_ok": true,
+      "checked_at": "2026-12-07",
+      "updated_at": "2026-10-21",
+      "notes": "'-'는 미측정, 'Tr'은 미량. 청효 제품 측정값으로 쓰지 않는다"
+    },
+    "nias-hanwoo-100qa": {
+      "name": "국립축산과학원 축산 100문100답(한우)",
+      "url": "https://www.data.go.kr/data/15115476/openapi.do",
+      "license": "공공누리 제4유형 (출처표시, 상업적 이용금지, 변경금지)",
+      "commercial_ok": false,
+      "checked_at": "2026-12-07",
+      "notes": "판매 연결이 있는 사이트에는 원문 사용 불가. 주제 참고만"
+    },
+    "ekape-cuts": {
+      "name": "축산물품질평가원 쇠고기 부위 구분 (대분할 10 / 소분할 39)",
+      "url": "https://www.ekape.or.kr",
+      "license": "미확인",
+      "commercial_ok": null,
+      "checked_at": null,
+      "notes": "부위 명칭(사실)은 사용 가능하나 설명문·그림 재사용 조건 확인 전에는 직접 쓴 설명만 사용"
+    },
+    "mfds-safety": {
+      "name": "식약처 식품안전나라 보관·해동 안내",
+      "url": "https://www.foodsafetykorea.go.kr",
+      "license": "문서별 확인",
+      "commercial_ok": null,
+      "checked_at": null
+    },
+    "cheonghyo-owner": {
+      "name": "청효 운영자 확인 자료 (최신 라벨·매장 메뉴·사진)",
+      "license": "자사 자료",
+      "commercial_ok": true,
+      "checked_at": null,
+      "notes": "brand_evidence.json 의 증빙 ID가 있는 주장만 공개"
+    },
+    "sample": {
+      "name": "미리보기 샘플 (검증 전 문구)",
+      "license": "없음",
+      "commercial_ok": false,
+      "notes": "샘플은 운영 빌드에서 항상 제외된다"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+dist/
+data/raw/*
+!data/raw/README.md
+reports/
+node_modules/
+.env

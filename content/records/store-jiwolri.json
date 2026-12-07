@@ -1,0 +1,13 @@
+{
+  "id": "store-jiwolri", "type": "store", "section": "cheonghyo", "slug": "store",
+  "title": "지월리 메밀향 — 매장 안내",
+  "question": "지월리 메밀향 매장은 어디에 있나요?",
+  "answer": "지월리 메밀향은 막국수와 곰탕을 내는 매장입니다. 주소·영업시간·주차 안내는 운영자가 최신 정보를 확인한 뒤 이 자리에 표시합니다.",
+  "unique_keys": ["owner:store"],
+  "blocks": [
+    { "kind": "table", "heading": "방문 정보", "caption": "증빙 등록 전 — 값 비어 있음", "source": "cheonghyo-owner", "columns": ["항목", "내용"], "rows": [["주소", "확인 필요"], ["영업시간", "확인 필요"], ["주차", "확인 필요"]] }
+  ],
+  "claims": [ { "text": "막국수와 곰탕을 내는 매장", "evidence": "menu-board-2026" } ],
+  "brand_relation": "direct", "list": false,
+  "status": "draft"
+}
