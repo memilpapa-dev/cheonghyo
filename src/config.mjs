@@ -7,7 +7,7 @@ export const SITE = {
 };
 
 export const SECTIONS = {
-  broth:       { label: '국물·한식 음식', intro: '음식마다 무엇이 들어가고 어떻게 만드는지 찾아보세요.', types: ['dish'] },
+  food:        { label: '한식 음식', intro: '국·찌개·반찬·밥 요리마다 무엇이 들어가고 어떻게 만드는지 찾아보세요.', types: ['dish'] },
   ingredients: { label: '재료·한우 부위', intro: '재료가 어떤 음식에 쓰이는지, 부위는 어떻게 다른지 봅니다.', types: ['ingredient', 'cut'] },
   choose:      { label: '무엇을 고를까', intro: '비슷한 두 가지 중 언제 무엇을 고르면 되는지 비교합니다.', types: ['compare'] },
   help:        { label: '보관·조리 도움', intro: '보관·해동·데우기에서 막히는 순간의 답입니다.', types: ['guide'] },

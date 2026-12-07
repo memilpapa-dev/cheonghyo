@@ -1,0 +1,167 @@
+{
+ "id": "ing-saeujeot",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "saeujeot",
+ "title": "새우젓 들어가는 요리 9가지",
+ "title_key": "재료 새우젓",
+ "question": "새우젓은 어떤 요리에 쓰나요?",
+ "answer": "새우젓은 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 반찬에 쓰이고, 고춧가루·다진양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "새우젓"
+ ],
+ "unique_keys": [
+  "ing:새우젓"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "새우젓",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "견과류통삼겹살찜",
+     "id": "dish-gyeongwaryutongsamgyeopsaljjim"
+    },
+    {
+     "label": "라이스페이퍼 수제소시지",
+     "id": "dish-raiseupeipeo-sujesosiji"
+    },
+    {
+     "label": "콩비지완자탕",
+     "id": "dish-kongbijiwanjatang"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "새우젓이 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "견과류통삼겹살찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "라이스페이퍼 수제소시지",
+     "반찬",
+     "0.5Ts"
+    ],
+    [
+     "콩비지완자탕",
+     "국물 요리",
+     "2.5"
+    ],
+    [
+     "찹쌀 흰살 생선찜",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "배추겉절이",
+     "반찬",
+     "3g"
+    ],
+    [
+     "완자김치찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "굴 두부 국",
+     "국물 요리",
+     "0.5g"
+    ],
+    [
+     "달콤과일깍두기",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "풋마늘오징어김치",
+     "반찬",
+     "0.75"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "5"
+    ],
+    [
+     "국물 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "고춧가루",
+     "5"
+    ],
+    [
+     "다진양파",
+     "2"
+    ],
+    [
+     "두부",
+     "2"
+    ],
+    [
+     "다진돼지고기",
+     "2"
+    ],
+    [
+     "다진파",
+     "2"
+    ],
+    [
+     "실파",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gyeongwaryutongsamgyeopsaljjim",
+ "related": [
+  "ing-gochutgaru",
+  "ing-dajinyangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

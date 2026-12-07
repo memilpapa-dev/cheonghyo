@@ -1,0 +1,172 @@
+{
+ "id": "ing-geonpyogobeoseot",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "geonpyogobeoseot",
+ "title": "건표고버섯 들어가는 요리 10가지",
+ "title_key": "재료 건표고버섯",
+ "question": "건표고버섯은 어떤 요리에 쓰나요?",
+ "answer": "건표고버섯은 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 두부·홍고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "건표고버섯"
+ ],
+ "unique_keys": [
+  "ing:건표고버섯"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "건표고버섯",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "저염보쌈김치",
+     "id": "dish-jeoyeombossamgimchi"
+    },
+    {
+     "label": "감태샐러드말이와 버섯말이깐풍",
+     "id": "dish-gamtaesaelreodeumaliwa-beoseotmalikkanpung"
+    },
+    {
+     "label": "수삼매운닭찜",
+     "id": "dish-susammaeundakjjim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "건표고버섯이 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "저염보쌈김치",
+     "반찬",
+     "0.1g"
+    ],
+    [
+     "감태샐러드말이와 버섯말이깐풍",
+     "반찬",
+     "5g"
+    ],
+    [
+     "수삼매운닭찜",
+     "반찬",
+     "8g"
+    ],
+    [
+     "두부채소샐러드",
+     "반찬",
+     "10g"
+    ],
+    [
+     "유부 만두찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "영양 달걀찜",
+     "반찬",
+     "3g"
+    ],
+    [
+     "단호박 새우찜",
+     "반찬",
+     "10g"
+    ],
+    [
+     "생선찜 채소말이",
+     "반찬",
+     "10g"
+    ],
+    [
+     "콜리플라워미역국",
+     "국물 요리",
+     "3g"
+    ],
+    [
+     "참나물 소보로덮밥",
+     "한 그릇 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "8"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "두부",
+     "3"
+    ],
+    [
+     "홍고추",
+     "2"
+    ],
+    [
+     "레몬즙",
+     "2"
+    ],
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ],
+    [
+     "황설탕",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-jeoyeombossamgimchi",
+ "related": [
+  "ing-dubu",
+  "ing-honggochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

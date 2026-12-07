@@ -1,0 +1,181 @@
+{
+ "id": "dish-gajibokeum-1034",
+ "type": "dish",
+ "section": "food",
+ "slug": "gajibokeum-1034",
+ "title": "가지볶음 만드는 법과 재료",
+ "title_key": "가지볶음",
+ "question": "가지볶음은 어떻게 만드나요?",
+ "answer": "가지볶음은 가지·생강·고추장으로 볶아서 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 37.6kcal, 나트륨은 68mg입니다.",
+ "keywords": [
+  "가지볶음",
+  "가지",
+  "생강",
+  "고추장"
+ ],
+ "unique_keys": [
+  "cookrcp01:1034"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "가지",
+     "id": "ing-gaji"
+    },
+    {
+     "label": "생강",
+     "id": "ing-saenggang"
+    },
+    {
+     "label": "고추장",
+     "id": "ing-gochujang"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "가지볶음",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:1034",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "가지",
+     "70g"
+    ],
+    [
+     "생강",
+     "0.5g"
+    ],
+    [
+     "고추장",
+     "2g"
+    ],
+    [
+     "물엿",
+     "2g"
+    ],
+    [
+     "통깨",
+     "0.5g"
+    ],
+    [
+     "들기름",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:1034",
+   "items": [
+    "가지를 깨끗하게 씻는다.",
+    "가지를 1x1x4cm 크기로 자른다.",
+    "생강을 곱게 다진다.",
+    "다진 생강과 고추장, 물엿, 통깨를 섞어 양념장을 만든다.",
+    "팬에 들기름을 넣고 센불에서 가지를 볶는다.",
+    "가지가 다 볶아지면 양념장을 넣고 섞일 정도로만 볶는다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:1034",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "37.6",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "4.7",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.9",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "2.5",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "68",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "가지볶음",
+     "가지, 생강, 고추장, 들기름"
+    ],
+    [
+     "비름나물 된장무침",
+     "생강, 고추장"
+    ],
+    [
+     "고추장 라따뚜이",
+     "가지, 고추장"
+    ],
+    [
+     "가지겉절이",
+     "가지, 고추장"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gajibokeum",
+ "related": [
+  "dish-bireumnamul-doenjangmuchim",
+  "dish-gochujang-rattattui",
+  "ing-gaji"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:1034"
+}

@@ -1,0 +1,181 @@
+{
+ "id": "ing-dajindwaejigogi",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dajindwaejigogi",
+ "title": "다진돼지고기 들어가는 요리 11가지",
+ "title_key": "재료 다진돼지고기",
+ "question": "다진돼지고기는 어떤 요리에 쓰나요?",
+ "answer": "다진돼지고기는 이 사이트의 식약처 레시피 970개 중 11개 요리에 들어갑니다. 주로 반찬에 쓰이고, 다진소고기·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "다진돼지고기"
+ ],
+ "unique_keys": [
+  "ing:다진돼지고기"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "다진돼지고기",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "완자된장국",
+     "id": "dish-wanjadoenjangguk"
+    },
+    {
+     "label": "라이스버거떡갈비",
+     "id": "dish-raiseubeogeotteokgalbi"
+    },
+    {
+     "label": "곤드레야 순두부 아란치니",
+     "id": "dish-gondeureya-sundubu-aranchini"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "다진돼지고기가 들어가는 요리",
+   "caption": "11개 중 11개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "완자된장국",
+     "국물 요리",
+     "35g"
+    ],
+    [
+     "라이스버거떡갈비",
+     "반찬",
+     "50g"
+    ],
+    [
+     "곤드레야 순두부 아란치니",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "함박스테이크",
+     "반찬",
+     "90g"
+    ],
+    [
+     "떡갈비주먹밥",
+     "밥 요리",
+     "50g"
+    ],
+    [
+     "라이스페이퍼 수제소시지",
+     "반찬",
+     "600g"
+    ],
+    [
+     "햄버거스테이크",
+     "반찬",
+     "60g"
+    ],
+    [
+     "떡갈비찜",
+     "반찬",
+     "50g"
+    ],
+    [
+     "떡완자조림",
+     "반찬",
+     "30g"
+    ],
+    [
+     "완자김치찌개",
+     "국물 요리",
+     "등심, 60g"
+    ],
+    [
+     "참나물 소보로덮밥",
+     "한 그릇 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "다진소고기",
+     "6"
+    ],
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "녹말",
+     "4"
+    ],
+    [
+     "달걀",
+     "4"
+    ],
+    [
+     "저염간장",
+     "4"
+    ],
+    [
+     "다진양파",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-wanjadoenjangguk",
+ "related": [
+  "ing-dajinsogogi",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,148 @@
+{
+ "id": "ing-jeokchae",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "jeokchae",
+ "title": "적채 들어가는 요리 6가지",
+ "title_key": "재료 적채",
+ "question": "적채는 어떤 요리에 쓰나요?",
+ "answer": "적채는 이 사이트의 식약처 레시피 970개 중 6개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·브로콜리와 자주 함께 쓰입니다.",
+ "keywords": [
+  "적채"
+ ],
+ "unique_keys": [
+  "ing:적채"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "적채",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "감태샐러드말이와 버섯말이깐풍",
+     "id": "dish-gamtaesaelreodeumaliwa-beoseotmalikkanpung"
+    },
+    {
+     "label": "목살스테이크",
+     "id": "dish-moksalseuteikeu"
+    },
+    {
+     "label": "삼색샐러드와두부구이",
+     "id": "dish-samsaeksaelreodeuwadubugui"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "적채가 들어가는 요리",
+   "caption": "6개 중 6개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "감태샐러드말이와 버섯말이깐풍",
+     "반찬",
+     "20g"
+    ],
+    [
+     "목살스테이크",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "삼색샐러드와두부구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "딸기소스닭가슴살채소무침",
+     "반찬",
+     "5g"
+    ],
+    [
+     "소안심 야채 호박잎쌈",
+     "반찬",
+     "20g"
+    ],
+    [
+     "콩국물소스를 곁들인 게살 냉채",
+     "한 그릇 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "브로콜리",
+     "3"
+    ],
+    [
+     "두부",
+     "3"
+    ],
+    [
+     "노란파프리카",
+     "2"
+    ],
+    [
+     "양상추",
+     "2"
+    ],
+    [
+     "돼지목살",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gamtaesaelreodeumaliwa-beoseotmalikkanpung",
+ "related": [
+  "ing-yangpa",
+  "ing-beurokolri"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

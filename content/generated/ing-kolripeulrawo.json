@@ -1,0 +1,147 @@
+{
+ "id": "ing-kolripeulrawo",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "kolripeulrawo",
+ "title": "콜리플라워 들어가는 요리 5가지",
+ "title_key": "재료 콜리플라워",
+ "question": "콜리플라워는 어떤 요리에 쓰나요?",
+ "answer": "콜리플라워는 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·단호박와 자주 함께 쓰입니다.",
+ "keywords": [
+  "콜리플라워"
+ ],
+ "unique_keys": [
+  "ing:콜리플라워"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "콜리플라워",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "닭가슴살샌드스테이크",
+     "id": "dish-dakgaseumsalsaendeuseuteikeu"
+    },
+    {
+     "label": "야채찜을 곁들인 광어스테이크",
+     "id": "dish-yachaejjimeul-gyeotdeulin-gwangeoseuteikeu"
+    },
+    {
+     "label": "컬리플라워소스 광어스테이크",
+     "id": "dish-keolripeulrawososeu-gwangeoseuteikeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "콜리플라워가 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "닭가슴살샌드스테이크",
+     "반찬",
+     "30g"
+    ],
+    [
+     "야채찜을 곁들인 광어스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "컬리플라워소스 광어스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "단호박 양고기볶음",
+     "반찬",
+     "50g"
+    ],
+    [
+     "콜리플라워미역국",
+     "국물 요리",
+     "25g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "4"
+    ],
+    [
+     "단호박",
+     "3"
+    ],
+    [
+     "시금치",
+     "2"
+    ],
+    [
+     "올리브유",
+     "2"
+    ],
+    [
+     "광어",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakgaseumsalsaendeuseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-danhobak"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

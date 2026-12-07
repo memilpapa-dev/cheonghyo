@@ -1,0 +1,148 @@
+{
+ "id": "ing-mosijogae",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "mosijogae",
+ "title": "모시조개 들어가는 요리 6가지",
+ "title_key": "재료 모시조개",
+ "question": "모시조개는 어떤 요리에 쓰나요?",
+ "answer": "모시조개는 이 사이트의 식약처 레시피 970개 중 6개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 양파·청고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "모시조개"
+ ],
+ "unique_keys": [
+  "ing:모시조개"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "모시조개",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "해산물 샤브샤브",
+     "id": "dish-haesanmul-syabeusyabeu"
+    },
+    {
+     "label": "연어차우더스프",
+     "id": "dish-yeoneochaudeoseupeu"
+    },
+    {
+     "label": "함초 냉이 국수",
+     "id": "dish-hamcho-naengi-guksu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "모시조개가 들어가는 요리",
+   "caption": "6개 중 6개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "해산물 샤브샤브",
+     "국물 요리",
+     "15g"
+    ],
+    [
+     "연어차우더스프",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "함초 냉이 국수",
+     "한 그릇 요리",
+     "150g(3/4컵"
+    ],
+    [
+     "두부크림 관자뇨키",
+     "한 그릇 요리",
+     "6개"
+    ],
+    [
+     "삼색소면",
+     "한 그릇 요리",
+     "200g"
+    ],
+    [
+     "가자미쑥국",
+     "국물 요리",
+     "15"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "청고추",
+     "2"
+    ],
+    [
+     "생크림",
+     "2"
+    ],
+    [
+     "새우",
+     "2"
+    ],
+    [
+     "소면",
+     "1"
+    ],
+    [
+     "함초",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-haesanmul-syabeusyabeu",
+ "related": [
+  "ing-yangpa",
+  "ing-cheonggochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

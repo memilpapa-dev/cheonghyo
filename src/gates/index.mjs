@@ -18,7 +18,8 @@ export function runGates(records, { sources, evidence, verdictDir }) {
   const results = new Map();
   const byId = new Map(records.map(r => [r.id, r]));
   const sh = new Map(records.map(r => [r.id, shingles(bodyText(r))]));
-  const titleSh = new Map(records.map(r => [r.id, shingles(r.title || '', 2)]));
+  // title_key: 템플릿 문구(예: '만드는 법과 재료')를 뺀 고유 이름. 없으면 제목 전체로 비교
+  const titleSh = new Map(records.map(r => [r.id, shingles(r.title_key || r.title || '', 2)]));
   // 원천 키·제목이 겹치면 '주인'은 상태가 높은 쪽(approved>reviewed>sample>draft), 같으면 먼저 발행된 쪽. 나머지가 걸린다.
   const rank = r => ({ approved: 4, reviewed: 3, sample: 2, draft: 1 }[r.status] || 0);
   const order = [...records].sort((a, b) => rank(b) - rank(a) || (a.published_at || '9').localeCompare(b.published_at || '9') || a.id.localeCompare(b.id));

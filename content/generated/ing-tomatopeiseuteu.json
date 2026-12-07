@@ -1,0 +1,171 @@
+{
+ "id": "ing-tomatopeiseuteu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "tomatopeiseuteu",
+ "title": "토마토페이스트 들어가는 요리 9가지",
+ "title_key": "재료 토마토페이스트",
+ "question": "토마토페이스트는 어떤 요리에 쓰나요?",
+ "answer": "토마토페이스트는 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·감자와 자주 함께 쓰입니다.",
+ "keywords": [
+  "토마토페이스트"
+ ],
+ "unique_keys": [
+  "ing:토마토페이스트"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "토마토페이스트",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "토마토 해물누룽지탕",
+     "id": "dish-tomato-haemulnurungjitang"
+    },
+    {
+     "label": "카레가자미조림",
+     "id": "dish-karegajamijorim"
+    },
+    {
+     "label": "토마토카레 채소볶음밥",
+     "id": "dish-tomatokare-chaesobokeumbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "토마토페이스트가 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "토마토 해물누룽지탕",
+     "국물 요리",
+     "20g"
+    ],
+    [
+     "카레가자미조림",
+     "반찬",
+     "10g"
+    ],
+    [
+     "토마토카레 채소볶음밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "감자를 곁들인 야채스튜",
+     "반찬",
+     "8g"
+    ],
+    [
+     "인도식만두구이(사모사)",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "닭가슴살스튜",
+     "반찬",
+     "100g"
+    ],
+    [
+     "한우굴라쉬",
+     "국물 요리",
+     "13.7g"
+    ],
+    [
+     "곤약 가스",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "가지라따뚜이",
+     "반찬",
+     "200g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "감자",
+     "4"
+    ],
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "피망",
+     "3"
+    ],
+    [
+     "브로콜리",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-tomato-haemulnurungjitang",
+ "related": [
+  "ing-yangpa",
+  "ing-gamja"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

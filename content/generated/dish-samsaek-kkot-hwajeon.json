@@ -1,0 +1,191 @@
+{
+ "id": "dish-samsaek-kkot-hwajeon",
+ "type": "dish",
+ "section": "food",
+ "slug": "samsaek-kkot-hwajeon",
+ "title": "삼색 꽃 화전 만드는 법과 재료",
+ "title_key": "삼색 꽃 화전",
+ "question": "삼색 꽃 화전은 어떻게 만드나요?",
+ "answer": "삼색 꽃 화전은 찹쌀가루·시금치·치자로 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 160.6kcal, 나트륨은 1.3mg입니다.",
+ "keywords": [
+  "삼색 꽃 화전",
+  "찹쌀가루",
+  "시금치",
+  "치자"
+ ],
+ "unique_keys": [
+  "cookrcp01:2995"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "찹쌀가루",
+     "id": "ing-chapssalgaru"
+    },
+    {
+     "label": "시금치",
+     "id": "ing-sigeumchi"
+    },
+    {
+     "label": "치자"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "삼색 꽃 화전",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2995",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "찹쌀가루",
+     "60g"
+    ],
+    [
+     "시금치",
+     "30g"
+    ],
+    [
+     "치자",
+     "5g"
+    ],
+    [
+     "식용꽃",
+     "5g"
+    ],
+    [
+     "타임",
+     "5g"
+    ],
+    [
+     "설탕",
+     "15g"
+    ],
+    [
+     "꿀",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2995",
+   "items": [
+    "시금치는 데친 뒤 믹서에 곱게 갈고 치자는 따뜻한 물에 불린다.",
+    "곱게 간 시금치에 데쳤던 물을 넣고 가열한 뒤 찹쌀가루 절반에 조금씩 부어 익반죽 한다.",
+    "남은 절반의 찹쌀가루에 가열한 치자물을 조금씩 부어 익반죽 한다.",
+    "30분 간 휴지시킨 뒤 팬에 기름을 두르고 적당한 크기로 빚은 화전을 지진다.",
+    "한쪽 면을 익힐 때 위에 꽃을 올린 뒤 뒤집어 살짝만 지진다.",
+    "꿀과 설탕, 물을 1:2:3 비율로 섞어 끓여 시럽을 만들어 화전 위에 끼얹고 타임으로 장식한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2995",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "160.6",
+     "175",
+     "비슷"
+    ],
+    [
+     "탄수화물(g)",
+     "22.4",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "2.1",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "7",
+     "6.2",
+     "비슷"
+    ],
+    [
+     "나트륨(mg)",
+     "1.3",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "화전 반죽에 시금치와 치자를 이용해 맛과 색을 냈어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "알록달록화전, 멸치두부전",
+     "찹쌀가루, 시금치, 식용꽃, 꿀"
+    ],
+    [
+     "시금치 배 미음",
+     "시금치, 꿀"
+    ],
+    [
+     "깻잎단호박튀김",
+     "꿀, 찹쌀가루"
+    ],
+    [
+     "유자 치킨 꿔바로우",
+     "찹쌀가루, 꿀"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-alrokdalrokhwajeon-myeolchidubujeon",
+ "related": [
+  "dish-sigeumchi-bae-mieum",
+  "dish-kkaetipdanhobaktwigim",
+  "ing-chapssalgaru"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:2995"
+}

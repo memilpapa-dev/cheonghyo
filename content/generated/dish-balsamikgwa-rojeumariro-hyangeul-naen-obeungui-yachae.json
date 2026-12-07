@@ -1,0 +1,200 @@
+{
+ "id": "dish-balsamikgwa-rojeumariro-hyangeul-naen-obeungui-yachae",
+ "type": "dish",
+ "section": "food",
+ "slug": "balsamikgwa-rojeumariro-hyangeul-naen-obeungui-yachae",
+ "title": "발사믹과 로즈마리로 향을 낸 오븐구이 야채 만드는 법과 재료",
+ "title_key": "발사믹과 로즈마리로 향을 낸 오븐구이 야채",
+ "question": "발사믹과 로즈마리로 향을 낸 오븐구이 야채는 어떻게 만드나요?",
+ "answer": "발사믹과 로즈마리로 향을 낸 오븐구이 야채는 단호박·당근·비트로 구워서 만드는 반찬입니다. 재료 9가지, 6단계이고 1인분 열량은 136kcal, 나트륨은 52mg입니다.",
+ "keywords": [
+  "발사믹과 로즈마리로 향을 낸 오븐구이 야채",
+  "단호박",
+  "당근",
+  "비트"
+ ],
+ "unique_keys": [
+  "cookrcp01:994"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "단호박",
+     "id": "ing-danhobak"
+    },
+    {
+     "label": "당근",
+     "id": "ing-danggeun"
+    },
+    {
+     "label": "비트",
+     "id": "ing-biteu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "발사믹과 로즈마리로 향을 낸 오븐구이 야채",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:994",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "단호박",
+     "40g"
+    ],
+    [
+     "당근",
+     "40g"
+    ],
+    [
+     "비트",
+     "40g"
+    ],
+    [
+     "고구마",
+     "40g"
+    ],
+    [
+     "꿀",
+     "8g"
+    ],
+    [
+     "발사믹식초",
+     "30g"
+    ],
+    [
+     "로즈마리",
+     "2g"
+    ],
+    [
+     "소금",
+     "적당량"
+    ],
+    [
+     "후추",
+     "적당량"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:994",
+   "items": [
+    "단호박, 비트, 고구마, 당근은 껍질을 벗긴다.",
+    "1을 자연스럽게 2~2.5cm 두께로 썬다.",
+    "볼에 2와 발사믹 식초, 꿀, 로즈마리 잎을 넣고 버무린다.",
+    "소금, 후추로 간을 한다.",
+    "150℃의 예열된 오븐에서 익을 때까지 굽는다.",
+    "중간에 뒤집어 주어 고루 익히도록 한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:994",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "136",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "34.3",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "1.9",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.6",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "52",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "사과나 파인애플과 같은 과일도 가능하다"
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "호박 고구마 스프",
+     "고구마, 단호박"
+    ],
+    [
+     "야채 과일 돌구이",
+     "단호박, 고구마"
+    ],
+    [
+     "건강가지말이+참깨마요소스",
+     "단호박, 당근, 꿀"
+    ],
+    [
+     "깻잎단호박튀김",
+     "단호박, 꿀"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hobak-goguma-seupeu",
+ "related": [
+  "dish-yachae-gwail-dolgui",
+  "dish-geonganggajimali-chamkkaemayososeu",
+  "ing-danhobak"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:994"
+}

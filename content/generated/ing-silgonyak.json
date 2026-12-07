@@ -1,0 +1,182 @@
+{
+ "id": "ing-silgonyak",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "silgonyak",
+ "title": "실곤약 들어가는 요리 12가지",
+ "title_key": "재료 실곤약",
+ "question": "실곤약은 어떤 요리에 쓰나요?",
+ "answer": "실곤약은 이 사이트의 식약처 레시피 970개 중 12개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 오이·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "실곤약"
+ ],
+ "unique_keys": [
+  "ing:실곤약"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "실곤약",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "나가사키부대찌개",
+     "id": "dish-nagasakibudaejjigae"
+    },
+    {
+     "label": "곤약잡채",
+     "id": "dish-gonyakjapchae"
+    },
+    {
+     "label": "곤약냉면",
+     "id": "dish-gonyaknaengmyeon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "실곤약이 들어가는 요리",
+   "caption": "12개 중 12개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "나가사키부대찌개",
+     "국물 요리",
+     "50g"
+    ],
+    [
+     "곤약잡채",
+     "반찬",
+     "50g"
+    ],
+    [
+     "곤약냉면",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "초계탕과 사색곤약",
+     "반찬",
+     "100g"
+    ],
+    [
+     "산마드래싱과 실곤약 샐러드",
+     "반찬",
+     "20g 산마 10g"
+    ],
+    [
+     "다이어트국수",
+     "한 그릇 요리",
+     "200g"
+    ],
+    [
+     "유자향의 곤약 냉채",
+     "반찬",
+     "50g"
+    ],
+    [
+     "실곤약냉파스타",
+     "한 그릇 요리",
+     "150g"
+    ],
+    [
+     "실곤약팟타야",
+     "한 그릇 요리",
+     "120g"
+    ],
+    [
+     "블랙빈 곤약국수",
+     "한 그릇 요리",
+     "440g"
+    ],
+    [
+     "열무곤약국수",
+     "한 그릇 요리",
+     "150g"
+    ],
+    [
+     "바지락실곤약파스타",
+     "한 그릇 요리",
+     "100g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "7"
+    ],
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "오이",
+     "7"
+    ],
+    [
+     "양파",
+     "6"
+    ],
+    [
+     "달걀",
+     "5"
+    ],
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "레몬즙",
+     "4"
+    ],
+    [
+     "빨간파프리카",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-nagasakibudaejjigae",
+ "related": [
+  "ing-oi",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

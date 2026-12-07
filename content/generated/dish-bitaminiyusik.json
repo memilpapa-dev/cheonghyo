@@ -1,0 +1,182 @@
+{
+ "id": "dish-bitaminiyusik",
+ "type": "dish",
+ "section": "food",
+ "slug": "bitaminiyusik",
+ "title": "비타민이유식 만드는 법과 재료",
+ "title_key": "비타민이유식",
+ "question": "비타민이유식은 어떻게 만드나요?",
+ "answer": "비타민이유식은 멜론·브로콜리·감자로 끓여서 만드는 한 그릇 요리입니다. 재료 5가지, 5단계이고 1인분 열량은 115.9kcal, 나트륨은 64.1mg입니다.",
+ "keywords": [
+  "비타민이유식",
+  "멜론",
+  "브로콜리",
+  "감자"
+ ],
+ "unique_keys": [
+  "cookrcp01:316"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "멜론"
+    },
+    {
+     "label": "브로콜리",
+     "id": "ing-beurokolri"
+    },
+    {
+     "label": "감자",
+     "id": "ing-gamja"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "비타민이유식",
+     "me": true
+    },
+    {
+     "label": "한 그릇 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:316",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "멜론",
+     "300g"
+    ],
+    [
+     "브로콜리",
+     "30g"
+    ],
+    [
+     "감자",
+     "60g"
+    ],
+    [
+     "요거트",
+     "15g"
+    ],
+    [
+     "설탕",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:316",
+   "items": [
+    "브로콜리는 데쳐낸 후 송송 다져준다.",
+    "감자는 삶아준 후 체에 내려준다.",
+    "멜론은 씨를 제거하고 껍질을 벗긴 후 믹서에 갈아 체에 내려준다.",
+    "체에 내린 감자와 브로콜리 그리고 멜론즙을 함께 섞어준다.",
+    "설탕으로 간을 해주고 볼에 담고 요거트로 장식을 해 완성한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 한 그릇 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 한 그릇 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:316",
+   "columns": [
+    "성분",
+    "이 요리",
+    "한 그릇 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "115.9",
+     "273",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "21.9",
+     "25",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "2.8",
+     "12.7",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "1.9",
+     "8",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "64.1",
+     "215.4",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "소금을 사용하지 않고 멜론과 요거트의 상큼한 맛으로 특유의 깊은 맛을 낼 수가 있다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "매운요거트 토마토샐러드",
+     "감자, 브로콜리"
+    ],
+    [
+     "코코넛밀크카레",
+     "브로콜리, 감자"
+    ],
+    [
+     "매운닭날개구이",
+     "감자, 브로콜리"
+    ],
+    [
+     "닭가슴살스튜",
+     "브로콜리, 감자"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-maeunyogeoteu-tomatosaelreodeu",
+ "related": [
+  "dish-kokoneotmilkeukare",
+  "dish-maeundaknalgaegui",
+  "ing-beurokolri"
+ ],
+ "brand_relation": "none",
+ "category": "일품",
+ "status": "draft",
+ "generated_from": "cookrcp01:316"
+}

@@ -4,7 +4,7 @@ import path from 'node:path'; import fs from 'node:fs';
 import { loadDir, readJson, write, bodyText } from '../src/lib.mjs';
 import { runGates } from '../src/gates/index.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const records = loadDir(path.join(ROOT, 'content/records')).filter(r => r.status !== 'rejected');
+const records = [...loadDir(path.join(ROOT, 'content/records')), ...loadDir(path.join(ROOT, 'content/generated'))].filter(r => r.status !== 'rejected');
 const sources = readJson(path.join(ROOT, 'data/registry/sources.json')).sources;
 const evidence = readJson(path.join(ROOT, 'data/registry/brand_evidence.json')).evidence;
 const gates = runGates(records, { sources, evidence, verdictDir: path.join(ROOT, 'review/verdicts') });

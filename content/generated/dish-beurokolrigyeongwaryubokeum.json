@@ -1,0 +1,153 @@
+{
+ "id": "dish-beurokolrigyeongwaryubokeum",
+ "type": "dish",
+ "section": "food",
+ "slug": "beurokolrigyeongwaryubokeum",
+ "title": "브로콜리견과류복음 만드는 법과 재료",
+ "title_key": "브로콜리견과류복음",
+ "question": "브로콜리견과류복음은 어떻게 만드나요?",
+ "answer": "브로콜리견과류복음은 브로콜리·아몬드슬라이스·캐슈넛으로 볶아서 만드는 반찬입니다. 재료 5가지, 6단계이고 1인분 열량은 131.3kcal, 나트륨은 5.3mg입니다.",
+ "keywords": [
+  "브로콜리견과류복음",
+  "브로콜리",
+  "아몬드슬라이스",
+  "캐슈넛"
+ ],
+ "unique_keys": [
+  "cookrcp01:2965"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "브로콜리",
+     "id": "ing-beurokolri"
+    },
+    {
+     "label": "아몬드슬라이스"
+    },
+    {
+     "label": "캐슈넛",
+     "id": "ing-kaesyuneot"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "브로콜리견과류복음",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2965",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "브로콜리",
+     "70g"
+    ],
+    [
+     "아몬드슬라이스",
+     "5g"
+    ],
+    [
+     "캐슈넛",
+     "10g"
+    ],
+    [
+     "무염버터",
+     "10g"
+    ],
+    [
+     "소금",
+     "0.3g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2965",
+   "items": [
+    "끓는 물에 한 입 크기로 썬 브로콜리를 데친다.",
+    "팬에 아몬드슬라이스, 캐슈넛을 굽는다.",
+    "팬에 무염버터를 녹인다.",
+    "버터가 녹으면 브로콜리를 넣어 불향이 나도록 볶는다.",
+    "구운 견과류를 넣어 볶다가 소금으로 간한다.",
+    "그릇에 담아 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2965",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "131.3",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "5.7",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "4.1",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "10.2",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "5.3",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "•버터의 고소한 향과 불향을 더해 나트륨이 적어도 맛있게 먹을 수 있어요."
+   ]
+  }
+ ],
+ "next_question": "ing-beurokolri",
+ "related": [
+  "ing-beurokolri"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:2965"
+}

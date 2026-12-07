@@ -1,0 +1,199 @@
+{
+ "id": "dish-remon-paseulri-ppanggarureul-iphin-domi",
+ "type": "dish",
+ "section": "food",
+ "slug": "remon-paseulri-ppanggarureul-iphin-domi",
+ "title": "레몬, 파슬리 빵가루를 입힌 도미 만드는 법과 재료",
+ "title_key": "레몬, 파슬리 빵가루를 입힌 도미",
+ "question": "레몬, 파슬리 빵가루를 입힌 도미는 어떻게 만드나요?",
+ "answer": "레몬, 파슬리 빵가루를 입힌 도미는 도미·빵가루·버터로 구워서 만드는 반찬입니다. 재료 9가지, 6단계이고 1인분 열량은 88kcal, 나트륨은 62mg입니다.",
+ "keywords": [
+  "레몬, 파슬리 빵가루를 입힌 도미",
+  "도미",
+  "빵가루",
+  "버터"
+ ],
+ "unique_keys": [
+  "cookrcp01:962"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "도미"
+    },
+    {
+     "label": "빵가루",
+     "id": "ing-ppanggaru"
+    },
+    {
+     "label": "버터",
+     "id": "ing-beoteo"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "레몬, 파슬리 빵가루를 입힌 도미",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:962",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "도미",
+     "40g"
+    ],
+    [
+     "마늘다진것",
+     "2g"
+    ],
+    [
+     "빵가루",
+     "10g"
+    ],
+    [
+     "버터",
+     "1g"
+    ],
+    [
+     "레몬주스",
+     "3g"
+    ],
+    [
+     "레몬제스트",
+     "2g"
+    ],
+    [
+     "파슬리다진것",
+     "2g"
+    ],
+    [
+     "소금",
+     "적당량"
+    ],
+    [
+     "후추",
+     "적당량"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:962",
+   "items": [
+    "도미에는 소금과 후추로 밑간을 하고 마늘, 파슬리는 다진다.",
+    "버터를 두른 팬에 다진 마늘을 넣고 마늘 향을 낸 버터물을 만든다.",
+    "2에 빵가루를 섞어 믹싱볼로 옮겨 담는다.",
+    "3에 다진 파슬리, 레몬주스, 레몬제스트, 소금, 후추를 넣고 고무주걱으로 잘 섞는다.",
+    "도미를 양념하고 도미위에 4을 얹는다.",
+    "5를 오븐에 굽는다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:962",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "88",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "8.4",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "10",
+     "10.1",
+     "비슷"
+    ],
+    [
+     "지방(g)",
+     "1.7",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "62",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "제스트:레몬, 오렌지 등의 껍질을 가늘게 잘라 다진 것을 말한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "버섯 리조또",
+     "다진파슬리, 버터"
+    ],
+    [
+     "버섯소스를 곁들인 돼지 등심 스테이크",
+     "다진파슬리, 버터"
+    ],
+    [
+     "버섯 리조또",
+     "다진파슬리, 버터"
+    ],
+    [
+     "치킨 버거 스테이크",
+     "빵가루, 버터"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-beoseot-rijotto",
+ "related": [
+  "dish-beoseotsoseureul-gyeotdeulin-dwaeji-deungsim-seuteikeu",
+  "dish-beoseot-rijotto-919",
+  "ing-ppanggaru"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:962"
+}

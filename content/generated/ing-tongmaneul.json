@@ -1,0 +1,162 @@
+{
+ "id": "ing-tongmaneul",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "tongmaneul",
+ "title": "통마늘 들어가는 요리 8가지",
+ "title_key": "재료 통마늘",
+ "question": "통마늘은 어떤 요리에 쓰나요?",
+ "answer": "통마늘은 이 사이트의 식약처 레시피 970개 중 8개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·생강와 자주 함께 쓰입니다.",
+ "keywords": [
+  "통마늘"
+ ],
+ "unique_keys": [
+  "ing:통마늘"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "통마늘",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "연어차우더스프",
+     "id": "dish-yeoneochaudeoseupeu"
+    },
+    {
+     "label": "장어조림",
+     "id": "dish-jangeojorim"
+    },
+    {
+     "label": "돼지고기 찹쌀부침",
+     "id": "dish-dwaejigogi-chapssalbuchim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "통마늘이 들어가는 요리",
+   "caption": "8개 중 8개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "연어차우더스프",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "장어조림",
+     "반찬",
+     "20g"
+    ],
+    [
+     "돼지고기 찹쌀부침",
+     "반찬",
+     "0.3g"
+    ],
+    [
+     "찬밥이용닭죽",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "참나물돼지고기샐러드",
+     "반찬",
+     "3g"
+    ],
+    [
+     "오이초절임",
+     "반찬",
+     "3g"
+    ],
+    [
+     "흑마늘견과류조림",
+     "반찬",
+     "10g"
+    ],
+    [
+     "갈릭칩동태구이",
+     "반찬",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "4"
+    ],
+    [
+     "생강",
+     "3"
+    ],
+    [
+     "깻잎",
+     "2"
+    ],
+    [
+     "홍고추",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ],
+    [
+     "감자",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yeoneochaudeoseupeu",
+ "related": [
+  "ing-yangpa",
+  "ing-saenggang"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

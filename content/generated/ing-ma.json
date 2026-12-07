@@ -1,0 +1,186 @@
+{
+ "id": "ing-ma",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "ma",
+ "title": "마 들어가는 요리 12가지",
+ "title_key": "재료 마",
+ "question": "마는 어떤 요리에 쓰나요?",
+ "answer": "마는 이 사이트의 식약처 레시피 970개 중 12개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·바나나와 자주 함께 쓰입니다.",
+ "keywords": [
+  "마"
+ ],
+ "unique_keys": [
+  "ing:마"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "마",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "세가지샐러드",
+     "id": "dish-segajisaelreodeu"
+    },
+    {
+     "label": "견과편수",
+     "id": "dish-gyeongwapyeonsu"
+    },
+    {
+     "label": "두부 카프리제",
+     "id": "dish-dubu-kapeurije"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "마가 들어가는 요리",
+   "caption": "12개 중 12개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "세가지샐러드",
+     "반찬",
+     "20g"
+    ],
+    [
+     "견과편수",
+     "반찬",
+     "20g"
+    ],
+    [
+     "두부 카프리제",
+     "반찬",
+     "100g"
+    ],
+    [
+     "과일겉절이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "먹물소스를 곁들인 토마토피클",
+     "반찬",
+     "50g"
+    ],
+    [
+     "롤 삼계탕",
+     "국물 요리",
+     "30g(1/3개"
+    ],
+    [
+     "마마무스프",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "마 두부 오징어전",
+     "반찬",
+     "60g"
+    ],
+    [
+     "시금치 리조또",
+     "밥 요리",
+     "10g(5cm"
+    ],
+    [
+     "마감자전",
+     "반찬",
+     "40g"
+    ],
+    [
+     "단호박 마전",
+     "반찬",
+     "20g"
+    ],
+    [
+     "마들깨미역국",
+     "국물 요리",
+     "40g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "8"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "바나나",
+     "3"
+    ],
+    [
+     "단호박",
+     "3"
+    ],
+    [
+     "시금치",
+     "2"
+    ],
+    [
+     "두유",
+     "2"
+    ],
+    [
+     "우유",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-segajisaelreodeu",
+ "related": [
+  "ing-yangpa",
+  "ing-banana"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

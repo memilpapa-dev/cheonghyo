@@ -1,0 +1,201 @@
+{
+ "id": "ing-paengibeoseot",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "paengibeoseot",
+ "title": "팽이버섯 들어가는 요리 39가지",
+ "title_key": "재료 팽이버섯",
+ "question": "팽이버섯은 어떤 요리에 쓰나요?",
+ "answer": "팽이버섯은 이 사이트의 식약처 레시피 970개 중 39개 요리에 들어갑니다. 주로 국물 요리에 쓰이고, 양파·쑥갓와 자주 함께 쓰입니다.",
+ "keywords": [
+  "팽이버섯"
+ ],
+ "unique_keys": [
+  "ing:팽이버섯"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "팽이버섯",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "소고기찜과 검은콩수제비",
+     "id": "dish-sogogijjimgwa-geomeunkongsujebi"
+    },
+    {
+     "label": "나가사키부대찌개",
+     "id": "dish-nagasakibudaejjigae"
+    },
+    {
+     "label": "삼계부대찌개",
+     "id": "dish-samgyebudaejjigae"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "팽이버섯이 들어가는 요리",
+   "caption": "39개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "소고기찜과 검은콩수제비",
+     "한 그릇 요리",
+     "½봉"
+    ],
+    [
+     "나가사키부대찌개",
+     "국물 요리",
+     "30g"
+    ],
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "40g"
+    ],
+    [
+     "토마토 해물누룽지탕",
+     "국물 요리",
+     "20g"
+    ],
+    [
+     "해물토마토김치찌개",
+     "국물 요리",
+     "7g"
+    ],
+    [
+     "해산물 샤브샤브",
+     "국물 요리",
+     "1.3g"
+    ],
+    [
+     "종이에 싸서 구운 도미(파필로테)",
+     "반찬",
+     "3g"
+    ],
+    [
+     "토마토요구르트된장국",
+     "국물 요리",
+     "35g"
+    ],
+    [
+     "굴림만두된장국",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "돼지수육맑은전골",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "곤약잡채",
+     "반찬",
+     "5g"
+    ],
+    [
+     "라이스버거떡갈비",
+     "반찬",
+     "20g"
+    ],
+    [
+     "냉잡채",
+     "반찬",
+     "3g"
+    ],
+    [
+     "채소 프리타타",
+     "반찬",
+     "20g"
+    ],
+    [
+     "라이스페이퍼 새우롤",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "국물 요리",
+     "20"
+    ],
+    [
+     "반찬",
+     "13"
+    ],
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "15"
+    ],
+    [
+     "쑥갓",
+     "11"
+    ],
+    [
+     "느타리버섯",
+     "10"
+    ],
+    [
+     "청양고추",
+     "10"
+    ],
+    [
+     "달걀",
+     "9"
+    ],
+    [
+     "표고버섯",
+     "9"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-sogogijjimgwa-geomeunkongsujebi",
+ "related": [
+  "ing-yangpa",
+  "ing-ssukgat"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,196 @@
+{
+ "id": "dish-haesanmuldubusaendeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "haesanmuldubusaendeu",
+ "title": "해산물두부샌드 만드는 법과 재료",
+ "title_key": "해산물두부샌드",
+ "question": "해산물두부샌드는 어떻게 만드나요?",
+ "answer": "해산물두부샌드는 두부·새우·관자로 쪄서 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 93.7kcal, 나트륨은 57.3mg입니다.",
+ "keywords": [
+  "해산물두부샌드",
+  "두부",
+  "새우",
+  "관자"
+ ],
+ "unique_keys": [
+  "cookrcp01:249"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "두부",
+     "id": "ing-dubu"
+    },
+    {
+     "label": "새우",
+     "id": "ing-saeu"
+    },
+    {
+     "label": "관자",
+     "id": "ing-gwanja"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "해산물두부샌드",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:249",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "두부",
+     "80g"
+    ],
+    [
+     "새우",
+     "20g"
+    ],
+    [
+     "관자",
+     "20g"
+    ],
+    [
+     "파프리카",
+     "20g"
+    ],
+    [
+     "새싹채소",
+     "20g"
+    ],
+    [
+     "두유",
+     "40g"
+    ],
+    [
+     "꿀",
+     "15g"
+    ],
+    [
+     "검은깨",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:249",
+   "items": [
+    "두부는 두 덩어리로 잘라 넓게 편다.",
+    "새우, 관자, 파프리카를 함께 갈아 속을 만든다.",
+    "완두콩과 두유, 꿀, 검은깨를 섞은 뒤 갈아 완두콩드레싱을 만든다.",
+    "두부 사이에 속을 넣은 뒤 먹기 편한 크기로 자른다.",
+    "두부샌드를 김 오른 찜기에서 15분 정도 찐다.",
+    "완두콩드레싱과 새싹채소를 올려 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:249",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "93.7",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "5.6",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "8.9",
+     "10.1",
+     "비슷"
+    ],
+    [
+     "지방(g)",
+     "5.2",
+     "6.2",
+     "비슷"
+    ],
+    [
+     "나트륨(mg)",
+     "57.3",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "담백한 두부에 완두콩드레싱으로 달콤하고 부드러운 맛을 내 소금간을 줄여 나트륨 섭취를 줄였다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "청국장 두부 검은깨 냉스프",
+     "두부, 검은깨"
+    ],
+    [
+     "두부크림 관자뇨키",
+     "관자, 새우, 두부"
+    ],
+    [
+     "미역소스와 타르타르",
+     "관자, 새우, 두유"
+    ],
+    [
+     "버섯 두유 소스 볶음",
+     "두유, 새싹채소"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-cheonggukjang-dubu-geomeunkkae-naengseupeu",
+ "related": [
+  "dish-dubukeurim-gwanjanyoki",
+  "dish-miyeoksoseuwa-tareutareu",
+  "ing-dubu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:249"
+}

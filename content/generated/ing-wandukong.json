@@ -1,0 +1,187 @@
+{
+ "id": "ing-wandukong",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "wandukong",
+ "title": "완두콩 들어가는 요리 13가지",
+ "title_key": "재료 완두콩",
+ "question": "완두콩은 어떤 요리에 쓰나요?",
+ "answer": "완두콩은 이 사이트의 식약처 레시피 970개 중 13개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "완두콩"
+ ],
+ "unique_keys": [
+  "ing:완두콩"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "완두콩",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "참치비빔밥롤",
+     "id": "dish-chamchibibimbaprol"
+    },
+    {
+     "label": "펜네 파스타 샐러드",
+     "id": "dish-penne-paseuta-saelreodeu"
+    },
+    {
+     "label": "나스와 샐러드",
+     "id": "dish-naseuwa-saelreodeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "완두콩이 들어가는 요리",
+   "caption": "13개 중 13개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "참치비빔밥롤",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "펜네 파스타 샐러드",
+     "반찬",
+     "5g"
+    ],
+    [
+     "나스와 샐러드",
+     "반찬",
+     "5g"
+    ],
+    [
+     "해산물 훈제연어롤",
+     "반찬",
+     "20g"
+    ],
+    [
+     "브로컬리 단호박스프와 완두콩퓨레",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "닭고기볶음밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "미역볶음밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "칠리새우",
+     "반찬",
+     "4g"
+    ],
+    [
+     "감귤콩샐러드",
+     "반찬",
+     "8g"
+    ],
+    [
+     "산호두부",
+     "반찬",
+     "10g"
+    ],
+    [
+     "알콩달콩전",
+     "반찬",
+     "10g"
+    ],
+    [
+     "완두콩 스프",
+     "한 그릇 요리",
+     "80g"
+    ],
+    [
+     "고기완두조림",
+     "반찬",
+     "30g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "8"
+    ],
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "4"
+    ],
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "달걀",
+     "3"
+    ],
+    [
+     "올리브유",
+     "3"
+    ],
+    [
+     "밀가루",
+     "3"
+    ],
+    [
+     "쌀",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-chamchibibimbaprol",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

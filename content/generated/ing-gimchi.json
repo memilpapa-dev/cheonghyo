@@ -1,0 +1,187 @@
+{
+ "id": "ing-gimchi",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "gimchi",
+ "title": "김치 들어가는 요리 13가지",
+ "title_key": "재료 김치",
+ "question": "김치는 어떤 요리에 쓰나요?",
+ "answer": "김치는 이 사이트의 식약처 레시피 970개 중 13개 요리에 들어갑니다. 주로 국물 요리에 쓰이고, 두부·다시마와 자주 함께 쓰입니다.",
+ "keywords": [
+  "김치"
+ ],
+ "unique_keys": [
+  "ing:김치"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "김치",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼계부대찌개",
+     "id": "dish-samgyebudaejjigae"
+    },
+    {
+     "label": "해물토마토김치찌개",
+     "id": "dish-haemultomatogimchijjigae"
+    },
+    {
+     "label": "묵은지가지말이",
+     "id": "dish-mukeunjigajimali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "김치가 들어가는 요리",
+   "caption": "13개 중 13개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "40g"
+    ],
+    [
+     "해물토마토김치찌개",
+     "국물 요리",
+     "40g"
+    ],
+    [
+     "묵은지가지말이",
+     "반찬",
+     "40g"
+    ],
+    [
+     "닭고기김치찌개",
+     "국물 요리",
+     "120g"
+    ],
+    [
+     "부대된장찌개",
+     "국물 요리",
+     "15g"
+    ],
+    [
+     "오징어김치찌개",
+     "국물 요리",
+     "140g"
+    ],
+    [
+     "쑥갓부대찌개",
+     "국물 요리",
+     "30g"
+    ],
+    [
+     "해물김치찌개",
+     "국물 요리",
+     "40g"
+    ],
+    [
+     "떡갈비콩나물밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "된장 두부찌개",
+     "국물 요리",
+     "140g"
+    ],
+    [
+     "새우채소 김치롤",
+     "반찬",
+     "¼포기"
+    ],
+    [
+     "완자김치찌개",
+     "국물 요리",
+     "50g"
+    ],
+    [
+     "김치 고구마밥",
+     "밥 요리",
+     "8g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "국물 요리",
+     "9"
+    ],
+    [
+     "반찬",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "두부",
+     "7"
+    ],
+    [
+     "다시마",
+     "5"
+    ],
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "팽이버섯",
+     "5"
+    ],
+    [
+     "청양고추",
+     "4"
+    ],
+    [
+     "고춧가루",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samgyebudaejjigae",
+ "related": [
+  "ing-dubu",
+  "ing-dasima"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

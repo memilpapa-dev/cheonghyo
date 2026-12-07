@@ -1,0 +1,201 @@
+{
+ "id": "ing-ssukgat",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "ssukgat",
+ "title": "쑥갓 들어가는 요리 22가지",
+ "title_key": "재료 쑥갓",
+ "question": "쑥갓은 어떤 요리에 쓰나요?",
+ "answer": "쑥갓은 이 사이트의 식약처 레시피 970개 중 22개 요리에 들어갑니다. 주로 국물 요리에 쓰이고, 팽이버섯·다시마와 자주 함께 쓰입니다.",
+ "keywords": [
+  "쑥갓"
+ ],
+ "unique_keys": [
+  "ing:쑥갓"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "쑥갓",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼색묵냉국",
+     "id": "dish-samsaekmuknaengguk"
+    },
+    {
+     "label": "소고기찜과 검은콩수제비",
+     "id": "dish-sogogijjimgwa-geomeunkongsujebi"
+    },
+    {
+     "label": "나가사키부대찌개",
+     "id": "dish-nagasakibudaejjigae"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "쑥갓이 들어가는 요리",
+   "caption": "22개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼색묵냉국",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "소고기찜과 검은콩수제비",
+     "한 그릇 요리",
+     "⅓줌"
+    ],
+    [
+     "나가사키부대찌개",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "4g"
+    ],
+    [
+     "해물토마토김치찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "해산물 샤브샤브",
+     "국물 요리",
+     "1.3g"
+    ],
+    [
+     "코다리 뿌리채소 들깨탕",
+     "국물 요리",
+     "1g"
+    ],
+    [
+     "민어매운탕",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "대구지리탕",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "오징어김치찌개",
+     "국물 요리",
+     "20g"
+    ],
+    [
+     "황태포당면국수",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "쑥갓부대찌개",
+     "국물 요리",
+     "4g"
+    ],
+    [
+     "영양 달걀찜",
+     "반찬",
+     "1g"
+    ],
+    [
+     "새뱅이찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "새싹 비빔밥",
+     "밥 요리",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "국물 요리",
+     "15"
+    ],
+    [
+     "반찬",
+     "3"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "팽이버섯",
+     "11"
+    ],
+    [
+     "다시마",
+     "9"
+    ],
+    [
+     "무",
+     "9"
+    ],
+    [
+     "청양고추",
+     "8"
+    ],
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "두부",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samsaekmuknaengguk",
+ "related": [
+  "ing-paengibeoseot",
+  "ing-dasima"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,171 @@
+{
+ "id": "ing-gadarangeopo",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "gadarangeopo",
+ "title": "가다랑어포 들어가는 요리 9가지",
+ "title_key": "재료 가다랑어포",
+ "question": "가다랑어포는 어떤 요리에 쓰나요?",
+ "answer": "가다랑어포는 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 다시마·표고버섯와 자주 함께 쓰입니다.",
+ "keywords": [
+  "가다랑어포"
+ ],
+ "unique_keys": [
+  "ing:가다랑어포"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "가다랑어포",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "아귀나가사키조림",
+     "id": "dish-agwinagasakijorim"
+    },
+    {
+     "label": "고등어 라따뚜이 파스타",
+     "id": "dish-godeungeo-rattattui-paseuta"
+    },
+    {
+     "label": "두부달걀덮밥",
+     "id": "dish-dubudalgyaldeopbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "가다랑어포가 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "아귀나가사키조림",
+     "반찬",
+     "5g"
+    ],
+    [
+     "고등어 라따뚜이 파스타",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "두부달걀덮밥",
+     "밥 요리",
+     "1g"
+    ],
+    [
+     "녹담밥",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "된장냉국",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "돼지고기 숙주덮밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "고등어 묵말랭이 냉소바",
+     "한 그릇 요리",
+     "4g"
+    ],
+    [
+     "삼겹살라면",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "미역 미소국",
+     "국물 요리",
+     "0.3g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "반찬",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "다시마",
+     "4"
+    ],
+    [
+     "표고버섯",
+     "3"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "달걀",
+     "3"
+    ],
+    [
+     "가지",
+     "2"
+    ],
+    [
+     "녹말물",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-agwinagasakijorim",
+ "related": [
+  "ing-dasima",
+  "ing-pyogobeoseot"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,143 @@
+{
+ "id": "ing-taim",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "taim",
+ "title": "타임 들어가는 요리 5가지",
+ "title_key": "재료 타임",
+ "question": "타임은 어떤 요리에 쓰나요?",
+ "answer": "타임은 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 반찬에 쓰이고, 바질·로즈마리와 자주 함께 쓰입니다.",
+ "keywords": [
+  "타임"
+ ],
+ "unique_keys": [
+  "ing:타임"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "타임",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "양송이버섯과 포도주스를 가미한 등심구이",
+     "id": "dish-yangsongibeoseotgwa-podojuseureul-gamihan-deungsimgui"
+    },
+    {
+     "label": "닭고기 바비큐",
+     "id": "dish-dakgogi-babikyu"
+    },
+    {
+     "label": "생선 파피요트",
+     "id": "dish-saengseon-papiyoteu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "타임이 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "양송이버섯과 포도주스를 가미한 등심구이",
+     "한 그릇 요리",
+     "2.5g"
+    ],
+    [
+     "닭고기 바비큐",
+     "반찬",
+     "0.9g"
+    ],
+    [
+     "생선 파피요트",
+     "한 그릇 요리",
+     "4~5줄기"
+    ],
+    [
+     "호박 프리타타",
+     "반찬",
+     "2g"
+    ],
+    [
+     "삼색 꽃 화전",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "바질",
+     "3"
+    ],
+    [
+     "로즈마리",
+     "3"
+    ],
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "양송이버섯",
+     "2"
+    ],
+    [
+     "오레가노",
+     "2"
+    ],
+    [
+     "월계수잎",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yangsongibeoseotgwa-podojuseureul-gamihan-deungsimgui",
+ "related": [
+  "ing-bajil",
+  "ing-rojeumari"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

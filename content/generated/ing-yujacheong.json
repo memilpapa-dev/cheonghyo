@@ -1,0 +1,193 @@
+{
+ "id": "ing-yujacheong",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "yujacheong",
+ "title": "유자청 들어가는 요리 34가지",
+ "title_key": "재료 유자청",
+ "question": "유자청은 어떤 요리에 쓰나요?",
+ "answer": "유자청은 이 사이트의 식약처 레시피 970개 중 34개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·올리브유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "유자청"
+ ],
+ "unique_keys": [
+  "ing:유자청"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "유자청",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "쇠고기표고찜",
+     "id": "dish-soegogipyogojjim"
+    },
+    {
+     "label": "소고기꼬치구이",
+     "id": "dish-sogogikkochigui"
+    },
+    {
+     "label": "망고샐러드",
+     "id": "dish-manggosaelreodeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "유자청이 들어가는 요리",
+   "caption": "34개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "쇠고기표고찜",
+     "반찬",
+     "3g"
+    ],
+    [
+     "소고기꼬치구이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "망고샐러드",
+     "반찬",
+     "15g"
+    ],
+    [
+     "녹담밥",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "유자 대구조림",
+     "반찬",
+     "20g(1⅓큰술"
+    ],
+    [
+     "고구마두부스테이크",
+     "반찬",
+     "10g"
+    ],
+    [
+     "유자등갈비구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "함초삼겹",
+     "반찬",
+     "20g"
+    ],
+    [
+     "대하조림",
+     "반찬",
+     "40g"
+    ],
+    [
+     "두부곤약조림",
+     "반찬",
+     "10g"
+    ],
+    [
+     "유자샐러드라면",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "두가지묵샐러드",
+     "반찬",
+     "30g"
+    ],
+    [
+     "봄날의 연못",
+     "반찬",
+     "30g"
+    ],
+    [
+     "유자향의 곤약 냉채",
+     "반찬",
+     "25g(1⅔큰술"
+    ],
+    [
+     "가지연어구이",
+     "반찬",
+     "30g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "30"
+    ],
+    [
+     "한 그릇 요리",
+     "4"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "12"
+    ],
+    [
+     "올리브유",
+     "11"
+    ],
+    [
+     "레몬즙",
+     "6"
+    ],
+    [
+     "당근",
+     "5"
+    ],
+    [
+     "토마토",
+     "5"
+    ],
+    [
+     "녹말",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-soegogipyogojjim",
+ "related": [
+  "ing-yangpa",
+  "ing-olribeuyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

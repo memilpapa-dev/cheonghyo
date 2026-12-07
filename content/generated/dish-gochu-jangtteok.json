@@ -1,0 +1,185 @@
+{
+ "id": "dish-gochu-jangtteok",
+ "type": "dish",
+ "section": "food",
+ "slug": "gochu-jangtteok",
+ "title": "고추 장떡 만드는 법과 재료",
+ "title_key": "고추 장떡",
+ "question": "고추 장떡은 어떻게 만드나요?",
+ "answer": "고추 장떡은 청고추·깻잎·애호박으로 구워서 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 250.4kcal, 나트륨은 111mg입니다.",
+ "keywords": [
+  "고추 장떡",
+  "청고추",
+  "깻잎",
+  "애호박"
+ ],
+ "unique_keys": [
+  "cookrcp01:827"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "청고추",
+     "id": "ing-cheonggochu"
+    },
+    {
+     "label": "깻잎",
+     "id": "ing-kkaetip"
+    },
+    {
+     "label": "애호박",
+     "id": "ing-aehobak"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "고추 장떡",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:827",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "청고추",
+     "10g"
+    ],
+    [
+     "깻잎",
+     "10g"
+    ],
+    [
+     "애호박",
+     "20g"
+    ],
+    [
+     "홍고추",
+     "5g"
+    ],
+    [
+     "밀가루",
+     "50g"
+    ],
+    [
+     "고추자",
+     "3g"
+    ],
+    [
+     "식용유",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:827",
+   "items": [
+    "애호박은 다진다.",
+    "깻잎은 송송 썰어 굵게 다진다.",
+    "풋고추와 홍고추는 반을 갈라 얇게 썬다.",
+    "밀가루에 물을 넣어 되게 반죽한 후 고추장을 풀어준다.",
+    "반죽에 채소를 넣어 섞은 후 기름 두른 팬에 장떡을 두껍지 않게 부친다.",
+    "썰어놓은 청고추와 홍고추로 장떡을 장식한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:827",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "250.4",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "41.3",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "6.9",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "5.8",
+     "6.2",
+     "비슷"
+    ],
+    [
+     "나트륨(mg)",
+     "111",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "호박만두",
+     "애호박, 청고추, 밀가루"
+    ],
+    [
+     "두부 달걀전",
+     "밀가루, 청고추, 홍고추"
+    ],
+    [
+     "된장시금치옹심이",
+     "애호박, 청고추, 홍고추, 밀가루"
+    ],
+    [
+     "청국장 시래기전",
+     "청고추, 홍고추, 밀가루"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hobakmandu",
+ "related": [
+  "dish-dubu-dalgyaljeon",
+  "dish-doenjangsigeumchiongsimi",
+  "ing-cheonggochu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:827"
+}

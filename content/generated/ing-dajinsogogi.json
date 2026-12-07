@@ -1,0 +1,201 @@
+{
+ "id": "ing-dajinsogogi",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dajinsogogi",
+ "title": "다진소고기 들어가는 요리 22가지",
+ "title_key": "재료 다진소고기",
+ "question": "다진소고기는 어떤 요리에 쓰나요?",
+ "answer": "다진소고기는 이 사이트의 식약처 레시피 970개 중 22개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "다진소고기"
+ ],
+ "unique_keys": [
+  "ing:다진소고기"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "다진소고기",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "김말이두부스테이크",
+     "id": "dish-gimmalidubuseuteikeu"
+    },
+    {
+     "label": "라이스버거떡갈비",
+     "id": "dish-raiseubeogeotteokgalbi"
+    },
+    {
+     "label": "채소비빔밥",
+     "id": "dish-chaesobibimbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "다진소고기가 들어가는 요리",
+   "caption": "22개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "김말이두부스테이크",
+     "반찬",
+     "20g"
+    ],
+    [
+     "라이스버거떡갈비",
+     "반찬",
+     "50g"
+    ],
+    [
+     "채소비빔밥",
+     "밥 요리",
+     "25g"
+    ],
+    [
+     "단호박피자",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "소고기볼게살타르",
+     "반찬",
+     "100g"
+    ],
+    [
+     "함박스테이크",
+     "반찬",
+     "90g"
+    ],
+    [
+     "두부청국장죽",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "불고기미니볼",
+     "반찬",
+     "40g"
+    ],
+    [
+     "미니밥버거",
+     "밥 요리",
+     "50g"
+    ],
+    [
+     "애호박 순대",
+     "한 그릇 요리",
+     "8g"
+    ],
+    [
+     "떡갈비주먹밥",
+     "밥 요리",
+     "70g"
+    ],
+    [
+     "삼색딤섬",
+     "반찬",
+     "60g"
+    ],
+    [
+     "떡갈비통치미국수",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "햄버거스테이크",
+     "반찬",
+     "60g"
+    ],
+    [
+     "콩가루비빔밥",
+     "밥 요리",
+     "15g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "12"
+    ],
+    [
+     "밥 요리",
+     "7"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "13"
+    ],
+    [
+     "당근",
+     "9"
+    ],
+    [
+     "저염간장",
+     "8"
+    ],
+    [
+     "다진돼지고기",
+     "6"
+    ],
+    [
+     "두부",
+     "5"
+    ],
+    [
+     "흰후추",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gimmalidubuseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "indirect",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived",
+ "cta": {
+  "label": "청효 한우곰탕 알아보기",
+  "why": "한우로 끓인 곰탕의 확인된 정보"
+ }
+}

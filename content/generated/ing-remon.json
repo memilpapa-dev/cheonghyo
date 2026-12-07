@@ -1,0 +1,197 @@
+{
+ "id": "ing-remon",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "remon",
+ "title": "레몬 들어가는 요리 55가지",
+ "title_key": "재료 레몬",
+ "question": "레몬은 어떤 요리에 쓰나요?",
+ "answer": "레몬은 이 사이트의 식약처 레시피 970개 중 55개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·올리브유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "레몬"
+ ],
+ "unique_keys": [
+  "ing:레몬"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "레몬",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "과일퓨레수제함박스테이크",
+     "id": "dish-gwailpyuresujehambakseuteikeu"
+    },
+    {
+     "label": "닭가슴살호두크로켓",
+     "id": "dish-dakgaseumsalhodukeuroket"
+    },
+    {
+     "label": "돼지 함초 덮밥",
+     "id": "dish-dwaeji-hamcho-deopbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "레몬이 들어가는 요리",
+   "caption": "55개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "과일퓨레수제함박스테이크",
+     "반찬",
+     "0.8g"
+    ],
+    [
+     "닭가슴살호두크로켓",
+     "반찬",
+     "7g"
+    ],
+    [
+     "돼지 함초 덮밥",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "묵은지가지말이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "연어허브스테이크",
+     "반찬",
+     "10g"
+    ],
+    [
+     "삼겹선",
+     "반찬",
+     "10g"
+    ],
+    [
+     "망고자몽드레싱 해산물전체",
+     "반찬",
+     "1/4개"
+    ],
+    [
+     "채소초밥",
+     "한 그릇 요리",
+     "0.3g"
+    ],
+    [
+     "닭날개튀김",
+     "반찬",
+     "20g"
+    ],
+    [
+     "소고기꼬치구이",
+     "반찬",
+     "10g"
+    ],
+    [
+     "미역소스와 타르타르",
+     "한 그릇 요리",
+     "1/4개"
+    ],
+    [
+     "과일삼겹살조림&파채무침",
+     "반찬",
+     "1g"
+    ],
+    [
+     "토마토소고기찜",
+     "반찬",
+     "25g"
+    ],
+    [
+     "오렌지마리네이드 돼지고기",
+     "한 그릇 요리",
+     "1/4개"
+    ],
+    [
+     "두부스테이크",
+     "한 그릇 요리",
+     "1/4개"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "38"
+    ],
+    [
+     "한 그릇 요리",
+     "16"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "25"
+    ],
+    [
+     "올리브유",
+     "14"
+    ],
+    [
+     "당근",
+     "13"
+    ],
+    [
+     "토마토",
+     "11"
+    ],
+    [
+     "달걀",
+     "10"
+    ],
+    [
+     "파프리카",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gwailpyuresujehambakseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-olribeuyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

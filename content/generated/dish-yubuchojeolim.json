@@ -1,0 +1,196 @@
+{
+ "id": "dish-yubuchojeolim",
+ "type": "dish",
+ "section": "food",
+ "slug": "yubuchojeolim",
+ "title": "유부초절임 만드는 법과 재료",
+ "title_key": "유부초절임",
+ "question": "유부초절임은 어떻게 만드나요?",
+ "answer": "유부초절임은 사과·유부·양배추로 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 34.3kcal, 나트륨은 4.2mg입니다.",
+ "keywords": [
+  "유부초절임",
+  "사과",
+  "유부",
+  "양배추"
+ ],
+ "unique_keys": [
+  "cookrcp01:2961"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "사과",
+     "id": "ing-sagwa"
+    },
+    {
+     "label": "유부",
+     "id": "ing-yubu"
+    },
+    {
+     "label": "양배추",
+     "id": "ing-yangbaechu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "유부초절임",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2961",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "사과",
+     "20g"
+    ],
+    [
+     "유부",
+     "5g"
+    ],
+    [
+     "양배추",
+     "15g"
+    ],
+    [
+     "당근",
+     "10g"
+    ],
+    [
+     "설탕",
+     "3g"
+    ],
+    [
+     "식초",
+     "15g"
+    ],
+    [
+     "오이",
+     "15g"
+    ],
+    [
+     "다시마",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2961",
+   "items": [
+    "유부와 다시마를 데친다.",
+    "데친 유부의 물기를 짜내고 채썬다.",
+    "데친 다시마를 채썬다.",
+    "양배추와 당근, 사과, 오이를 채썬다.",
+    "설탕과 식초, 후추를 섞어 소스를 만든다.",
+    "채썬 재료와 소스를 섞어 버무린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2961",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "34.3",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "6.1",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "1.5",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.5",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "4.2",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "유부를 물에 데쳐 기름기와 나트륨을 줄일 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "양배추 쌈말이",
+     "양배추, 사과, 당근, 다시마"
+    ],
+    [
+     "양배추말이 김치",
+     "양배추, 오이, 당근"
+    ],
+    [
+     "유자향의 곤약 냉채",
+     "오이, 사과, 당근"
+    ],
+    [
+     "고등어 묵말랭이 냉소바",
+     "양배추, 당근, 다시마"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yangbaechu-ssammali",
+ "related": [
+  "dish-yangbaechumali-gimchi",
+  "dish-yujahyangui-gonyak-naengchae",
+  "ing-sagwa"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:2961"
+}

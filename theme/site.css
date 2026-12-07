@@ -29,6 +29,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px
 .rel .node{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-chip);padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;color:var(--fg)}
 .rel .node.me{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 .rel .arrow{color:var(--sub)}
+.rel .grp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--line);border-radius:var(--radius);padding:6px}
 .next{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--acc);border-radius:var(--radius);padding:14px var(--pad);min-height:var(--tap);text-decoration:none;color:var(--fg);margin:24px 0}
 .next span{transition:transform var(--motion)} .next:hover span,.next:focus span{transform:translateX(4px)}
 .cards{display:grid;gap:var(--gap)}

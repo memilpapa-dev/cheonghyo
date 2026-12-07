@@ -16,7 +16,7 @@ const siteUrl = process.env.SITE_URL || null;
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 if (mode === 'production' && !siteUrl) { console.error('운영 빌드는 SITE_URL 이 필요합니다 (도메인 연결 시 설정)'); process.exit(1); }
 
-const records = loadDir(path.join(ROOT, 'content/records')).filter(r => r.status !== 'rejected');
+const records = [...loadDir(path.join(ROOT, 'content/records')), ...loadDir(path.join(ROOT, 'content/generated'))].filter(r => r.status !== 'rejected');
 const sources = readJson(path.join(ROOT, 'data/registry/sources.json')).sources;
 const evidence = readJson(path.join(ROOT, 'data/registry/brand_evidence.json')).evidence;
 const gates = runGates(records, { sources, evidence, verdictDir: path.join(ROOT, 'review/verdicts') });

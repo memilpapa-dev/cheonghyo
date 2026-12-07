@@ -1,0 +1,153 @@
+{
+ "id": "ing-godeungeo",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "godeungeo",
+ "title": "고등어 들어가는 요리 7가지",
+ "title_key": "재료 고등어",
+ "question": "고등어는 어떤 요리에 쓰나요?",
+ "answer": "고등어는 이 사이트의 식약처 레시피 970개 중 7개 요리에 들어갑니다. 주로 반찬에 쓰이고, 새우·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "고등어"
+ ],
+ "unique_keys": [
+  "ing:고등어"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "고등어",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "묵은지고등어와 새우말이꼬치",
+     "id": "dish-mukeunjigodeungeowa-saeumalikkochi"
+    },
+    {
+     "label": "고등어 라따뚜이 파스타",
+     "id": "dish-godeungeo-rattattui-paseuta"
+    },
+    {
+     "label": "고등어 묵말랭이 냉소바",
+     "id": "dish-godeungeo-mukmalraengi-naengsoba"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "고등어가 들어가는 요리",
+   "caption": "7개 중 7개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "묵은지고등어와 새우말이꼬치",
+     "반찬",
+     "1마리"
+    ],
+    [
+     "고등어 라따뚜이 파스타",
+     "한 그릇 요리",
+     "1마리=250g"
+    ],
+    [
+     "고등어 묵말랭이 냉소바",
+     "한 그릇 요리",
+     "40g"
+    ],
+    [
+     "새우보리죽 고등어스테이크",
+     "한 그릇 요리",
+     "1/2마리"
+    ],
+    [
+     "고등어된장구이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "고등어 강정",
+     "반찬",
+     "35g"
+    ],
+    [
+     "고등어구이",
+     "반찬",
+     "70g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "새우",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ],
+    [
+     "가지",
+     "2"
+    ],
+    [
+     "땅콩",
+     "2"
+    ],
+    [
+     "올리브유",
+     "2"
+    ],
+    [
+     "가다랑어포",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-mukeunjigodeungeowa-saeumalikkochi",
+ "related": [
+  "ing-saeu",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

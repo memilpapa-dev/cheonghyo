@@ -1,0 +1,172 @@
+{
+ "id": "ing-sagwasikcho",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "sagwasikcho",
+ "title": "사과식초 들어가는 요리 10가지",
+ "title_key": "재료 사과식초",
+ "question": "사과식초는 어떤 요리에 쓰나요?",
+ "answer": "사과식초는 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·사과와 자주 함께 쓰입니다.",
+ "keywords": [
+  "사과식초"
+ ],
+ "unique_keys": [
+  "ing:사과식초"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "사과식초",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "과일겨자채",
+     "id": "dish-gwailgyeojachae"
+    },
+    {
+     "label": "베이컨 가지 말이",
+     "id": "dish-beikeon-gaji-mali"
+    },
+    {
+     "label": "들깨 삼계면",
+     "id": "dish-deulkkae-samgyemyeon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "사과식초가 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "과일겨자채",
+     "반찬",
+     "2.5g"
+    ],
+    [
+     "베이컨 가지 말이",
+     "반찬",
+     "5g(1/2작은술"
+    ],
+    [
+     "들깨 삼계면",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "애호박전 멘보샤와 콩국뇨끼",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "오소부코",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "키조개샤브샤브",
+     "국물 요리",
+     "2.5"
+    ],
+    [
+     "마늘드레싱을 곁들인 키위샐러드",
+     "반찬",
+     "30g(2큰술"
+    ],
+    [
+     "가지나물냉국",
+     "반찬",
+     "1.25g"
+    ],
+    [
+     "양배추말이 김치",
+     "반찬",
+     "1t"
+    ],
+    [
+     "참나물무말이 물김치",
+     "반찬",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "사과",
+     "3"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "참나물",
+     "3"
+    ],
+    [
+     "양상추",
+     "2"
+    ],
+    [
+     "땅콩",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gwailgyeojachae",
+ "related": [
+  "ing-yangpa",
+  "ing-sagwa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

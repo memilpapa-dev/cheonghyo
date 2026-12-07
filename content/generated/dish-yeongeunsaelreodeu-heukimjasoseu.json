@@ -1,0 +1,188 @@
+{
+ "id": "dish-yeongeunsaelreodeu-heukimjasoseu",
+ "type": "dish",
+ "section": "food",
+ "slug": "yeongeunsaelreodeu-heukimjasoseu",
+ "title": "연근샐러드, 흑임자소스 만드는 법과 재료",
+ "title_key": "연근샐러드, 흑임자소스",
+ "question": "연근샐러드, 흑임자소스는 어떻게 만드나요?",
+ "answer": "연근샐러드, 흑임자소스는 흑임자·연근·레몬으로 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 28.8kcal, 나트륨은 4.9mg입니다.",
+ "keywords": [
+  "연근샐러드, 흑임자소스",
+  "흑임자",
+  "연근",
+  "레몬"
+ ],
+ "unique_keys": [
+  "cookrcp01:2984"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "흑임자",
+     "id": "ing-heukimja"
+    },
+    {
+     "label": "연근",
+     "id": "ing-yeongeun"
+    },
+    {
+     "label": "레몬",
+     "id": "ing-remon"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "연근샐러드, 흑임자소스",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2984",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "흑임자",
+     "30g"
+    ],
+    [
+     "연근",
+     "80g"
+    ],
+    [
+     "레몬",
+     "20g"
+    ],
+    [
+     "마요네즈",
+     "15g"
+    ],
+    [
+     "플레인요거트",
+     "15g"
+    ],
+    [
+     "식초",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2984",
+   "items": [
+    "연근은 세척 후 껍질을 벗긴다.",
+    "연근을 슬라이스 한다.",
+    "물에 식초를 넣고 끓으면 연근을 데친다.",
+    "레몬즙을 짠다.",
+    "흑임자, 마요네즈, 플레인요거트를 믹서 하여 흑임자 소스를 만든다.",
+    "연근에 흑임자소스를 곁들여 담는다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2984",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "28.8",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "3.8",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.7",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "1.2",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "4.9",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "소스의 흑임자가 나트륨 배출을 도와줘요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "닭가슴살 두부선",
+     "흑임자, 플레인요거트"
+    ],
+    [
+     "마늘칩 감자샐러드",
+     "마요네즈, 플레인요거트"
+    ],
+    [
+     "참깨흑임 자연두부샐러드",
+     "흑임자, 마요네즈"
+    ],
+    [
+     "간장곤약볶음국수",
+     "흑임자, 플레인요거트"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakgaseumsal-dubuseon",
+ "related": [
+  "dish-maneulchip-gamjasaelreodeu",
+  "dish-chamkkaeheukim-jayeondubusaelreodeu",
+  "ing-heukimja"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:2984"
+}

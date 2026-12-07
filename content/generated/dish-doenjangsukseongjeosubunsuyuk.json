@@ -1,0 +1,192 @@
+{
+ "id": "dish-doenjangsukseongjeosubunsuyuk",
+ "type": "dish",
+ "section": "food",
+ "slug": "doenjangsukseongjeosubunsuyuk",
+ "title": "된장숙성저수분수육 만드는 법과 재료",
+ "title_key": "된장숙성저수분수육",
+ "question": "된장숙성저수분수육은 어떻게 만드나요?",
+ "answer": "된장숙성저수분수육은 양파·저염된장·통후추로 쪄서 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 342.6kcal, 나트륨은 178mg입니다.",
+ "keywords": [
+  "된장숙성저수분수육",
+  "양파",
+  "저염된장",
+  "통후추"
+ ],
+ "unique_keys": [
+  "cookrcp01:3077"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    },
+    {
+     "label": "저염된장",
+     "id": "ing-jeoyeomdoenjang"
+    },
+    {
+     "label": "통후추",
+     "id": "ing-tonghuchu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "된장숙성저수분수육",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3077",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "양파",
+     "40g"
+    ],
+    [
+     "대파",
+     "20g"
+    ],
+    [
+     "저염된장",
+     "4g"
+    ],
+    [
+     "통후추",
+     "1g"
+    ],
+    [
+     "월계수잎",
+     "1g"
+    ],
+    [
+     "생강가루",
+     "2g"
+    ],
+    [
+     "다진마늘",
+     "4g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3077",
+   "items": [
+    "돼지고기 앞다리 살에 칼집을 낸다.",
+    "돼지고기에 된장, 생강가루, 다진마늘, 통후추, 월계수잎을 입혀 숙성시킨다.",
+    "파와 대파는 큼지막하게 썰어 준비한다.",
+    "냄비 혹은 오븐용기의 밑 부분에 양파와 대파를 놓아준다.",
+    "④에 숙성시킨 돼지고기를 올려 약 50분 정도 가열하여 완전히 익혀준다.",
+    "0.5cm 두께로 썰어서 제공한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3077",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "342.6",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "17.2",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "33.1",
+     "10.1",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "15.7",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "178",
+     "176.1",
+     "비슷"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "채소 자체의 수분으로 익혀 재료 본연의 맛을 살리고 염분 사용을 줄였어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "L..A갈비구이",
+     "양파, 월계수잎, 통후추"
+    ],
+    [
+     "삼계치킨롤",
+     "양파, 월계수잎, 통후추"
+    ],
+    [
+     "유자등갈비구이",
+     "월계수잎, 통후추, 양파"
+    ],
+    [
+     "아삭",
+     "월계수잎, 통후추"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-l-agalbigui",
+ "related": [
+  "dish-samgyechikinrol",
+  "dish-yujadeunggalbigui",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3077"
+}

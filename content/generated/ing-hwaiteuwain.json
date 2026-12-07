@@ -1,0 +1,178 @@
+{
+ "id": "ing-hwaiteuwain",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "hwaiteuwain",
+ "title": "화이트와인 들어가는 요리 12가지",
+ "title_key": "재료 화이트와인",
+ "question": "화이트와인은 어떤 요리에 쓰나요?",
+ "answer": "화이트와인은 이 사이트의 식약처 레시피 970개 중 12개 요리에 들어갑니다. 주로 반찬에 쓰이고, 버터·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "화이트와인"
+ ],
+ "unique_keys": [
+  "ing:화이트와인"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "화이트와인",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "닭봉 로제스튜",
+     "id": "dish-dakbong-rojeseutyu"
+    },
+    {
+     "label": "연어스테이크",
+     "id": "dish-yeoneoseuteikeu"
+    },
+    {
+     "label": "깻잎 쌈두부 라자냐",
+     "id": "dish-kkaetip-ssamdubu-rajanya"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "화이트와인이 들어가는 요리",
+   "caption": "12개 중 12개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "닭봉 로제스튜",
+     "한 그릇 요리",
+     "⅓컵"
+    ],
+    [
+     "연어스테이크",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "깻잎 쌈두부 라자냐",
+     "반찬",
+     "50g"
+    ],
+    [
+     "토마토소고기찜",
+     "반찬",
+     "25g"
+    ],
+    [
+     "생선 파피요트",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "유자 대구조림",
+     "반찬",
+     "10g(2작은술"
+    ],
+    [
+     "조기까스",
+     "반찬",
+     "15g"
+    ],
+    [
+     "대하조림",
+     "반찬",
+     "15g"
+    ],
+    [
+     "지중해 소스를 곁들인 도미스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "버섯소스를 곁들인 돼지 등심 스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "삼계선",
+     "반찬",
+     "20g"
+    ],
+    [
+     "머위향 통밀푸실리",
+     "한 그릇 요리",
+     "30g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "6"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "버터",
+     "5"
+    ],
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "밀가루",
+     "3"
+    ],
+    [
+     "파프리카",
+     "3"
+    ],
+    [
+     "월계수잎",
+     "3"
+    ],
+    [
+     "흰후추",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakbong-rojeseutyu",
+ "related": [
+  "ing-beoteo",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

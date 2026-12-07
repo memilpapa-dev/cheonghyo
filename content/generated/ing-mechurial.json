@@ -1,0 +1,167 @@
+{
+ "id": "ing-mechurial",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "mechurial",
+ "title": "메추리알 들어가는 요리 9가지",
+ "title_key": "재료 메추리알",
+ "question": "메추리알은 어떤 요리에 쓰나요?",
+ "answer": "메추리알은 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·녹말와 자주 함께 쓰입니다.",
+ "keywords": [
+  "메추리알"
+ ],
+ "unique_keys": [
+  "ing:메추리알"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "메추리알",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "함박스테이크",
+     "id": "dish-hambakseuteikeu"
+    },
+    {
+     "label": "해초갈비찜",
+     "id": "dish-haechogalbijjim"
+    },
+    {
+     "label": "미역소스와 타르타르",
+     "id": "dish-miyeoksoseuwa-tareutareu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "메추리알이 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "함박스테이크",
+     "반찬",
+     "35g"
+    ],
+    [
+     "해초갈비찜",
+     "반찬",
+     "25g"
+    ],
+    [
+     "미역소스와 타르타르",
+     "한 그릇 요리",
+     "5개"
+    ],
+    [
+     "밥크로켓",
+     "밥 요리",
+     "100g"
+    ],
+    [
+     "시금치 볶음 쌀국수",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "둥지튀김",
+     "반찬",
+     "3개"
+    ],
+    [
+     "토마토소고기장조림",
+     "반찬",
+     "100g"
+    ],
+    [
+     "구기자모듬장조림",
+     "반찬",
+     "30g"
+    ],
+    [
+     "스트로베리 샐러드",
+     "반찬",
+     "30g(3개"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "녹말",
+     "4"
+    ],
+    [
+     "달걀",
+     "4"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "감자",
+     "2"
+    ],
+    [
+     "맛간장",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hambakseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-nokmal"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

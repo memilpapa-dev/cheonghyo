@@ -1,0 +1,163 @@
+{
+ "id": "ing-saenggangdajingeot",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "saenggangdajingeot",
+ "title": "생강다진것 들어가는 요리 9가지",
+ "title_key": "재료 생강다진것",
+ "question": "생강다진것은 어떤 요리에 쓰나요?",
+ "answer": "생강다진것은 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 반찬에 쓰이고, 물전분·토마토와 자주 함께 쓰입니다.",
+ "keywords": [
+  "생강다진것"
+ ],
+ "unique_keys": [
+  "ing:생강다진것"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "생강다진것",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "인도식만두구이(사모사)",
+     "id": "dish-indosikmandugui-samosa"
+    },
+    {
+     "label": "바지락 볶음면",
+     "id": "dish-bajirak-bokeummyeon"
+    },
+    {
+     "label": "돼지고기 토마토 두부볶음",
+     "id": "dish-dwaejigogi-tomato-dububokeum"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "생강다진것이 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "인도식만두구이(사모사)",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "바지락 볶음면",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "돼지고기 토마토 두부볶음",
+     "반찬",
+     "5g"
+    ],
+    [
+     "차가운 당근 수프",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "배추 달걀볶음",
+     "반찬",
+     "2g"
+    ],
+    [
+     "케첩 완자",
+     "반찬",
+     "5g"
+    ],
+    [
+     "치킨 쇠고기 땅콩소스 꼬치",
+     "반찬",
+     "1g"
+    ],
+    [
+     "꽃게볶음",
+     "반찬",
+     "2g"
+    ],
+    [
+     "돼지갈비 볶음",
+     "반찬",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "물전분",
+     "3"
+    ],
+    [
+     "토마토",
+     "2"
+    ],
+    [
+     "파다진것",
+     "2"
+    ],
+    [
+     "닭육수",
+     "2"
+    ],
+    [
+     "녹말",
+     "2"
+    ],
+    [
+     "양파다진것",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-indosikmandugui-samosa",
+ "related": [
+  "ing-tomato",
+  "ing-dakyuksu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

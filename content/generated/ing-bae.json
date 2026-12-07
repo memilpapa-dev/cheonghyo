@@ -1,0 +1,197 @@
+{
+ "id": "ing-bae",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "bae",
+ "title": "배 들어가는 요리 54가지",
+ "title_key": "재료 배",
+ "question": "배는 어떤 요리에 쓰나요?",
+ "answer": "배는 이 사이트의 식약처 레시피 970개 중 54개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·고춧가루와 자주 함께 쓰입니다.",
+ "keywords": [
+  "배"
+ ],
+ "unique_keys": [
+  "ing:배"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "배",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "고추장카르네와 K-쌈밥",
+     "id": "dish-gochujangkareunewa-k-ssambap"
+    },
+    {
+     "label": "버섯콩불고기",
+     "id": "dish-beoseotkongbulgogi"
+    },
+    {
+     "label": "골뱅이과일무침",
+     "id": "dish-golbaengigwailmuchim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "배가 들어가는 요리",
+   "caption": "54개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "고추장카르네와 K-쌈밥",
+     "한 그릇 요리",
+     "25g"
+    ],
+    [
+     "버섯콩불고기",
+     "반찬",
+     "5g"
+    ],
+    [
+     "골뱅이과일무침",
+     "반찬",
+     "20g"
+    ],
+    [
+     "과일퓨레수제함박스테이크",
+     "반찬",
+     "2.2g"
+    ],
+    [
+     "저염보쌈김치",
+     "반찬",
+     "3.0g"
+    ],
+    [
+     "라면월남쌈튀김",
+     "반찬",
+     "12g"
+    ],
+    [
+     "과일갈비찜",
+     "반찬",
+     "20g"
+    ],
+    [
+     "차돌박이볶음",
+     "반찬",
+     "10g"
+    ],
+    [
+     "인삼떡갈비",
+     "반찬",
+     "1/4개"
+    ],
+    [
+     "과일겨자채",
+     "반찬",
+     "50g"
+    ],
+    [
+     "베이컨 가지 말이",
+     "반찬",
+     "10g(2cm"
+    ],
+    [
+     "방울토마토를 곁들인 너비아니구이와 쌈밥",
+     "밥 요리",
+     "1/4개"
+    ],
+    [
+     "견과류문어떡갈비",
+     "반찬",
+     "5g"
+    ],
+    [
+     "과일삼겹살조림&파채무침",
+     "반찬",
+     "1.5g"
+    ],
+    [
+     "토마토김치",
+     "반찬",
+     "40g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "45"
+    ],
+    [
+     "밥 요리",
+     "5"
+    ],
+    [
+     "한 그릇 요리",
+     "4"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "21"
+    ],
+    [
+     "고춧가루",
+     "15"
+    ],
+    [
+     "저염간장",
+     "15"
+    ],
+    [
+     "사과",
+     "14"
+    ],
+    [
+     "당근",
+     "13"
+    ],
+    [
+     "매실액",
+     "11"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gochujangkareunewa-k-ssambap",
+ "related": [
+  "ing-yangpa",
+  "ing-gochutgaru"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

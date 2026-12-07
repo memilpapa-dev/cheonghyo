@@ -1,0 +1,187 @@
+{
+ "id": "ing-duyu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "duyu",
+ "title": "두유 들어가는 요리 13가지",
+ "title_key": "재료 두유",
+ "question": "두유는 어떤 요리에 쓰나요?",
+ "answer": "두유는 이 사이트의 식약처 레시피 970개 중 13개 요리에 들어갑니다. 주로 반찬에 쓰이고, 새송이버섯·올리브유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "두유"
+ ],
+ "unique_keys": [
+  "ing:두유"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "두유",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "닭가슴살호두크로켓",
+     "id": "dish-dakgaseumsalhodukeuroket"
+    },
+    {
+     "label": "미역소스와 타르타르",
+     "id": "dish-miyeoksoseuwa-tareutareu"
+    },
+    {
+     "label": "간편콩국수",
+     "id": "dish-ganpyeonkongguksu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "두유가 들어가는 요리",
+   "caption": "13개 중 13개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "닭가슴살호두크로켓",
+     "반찬",
+     "45ml"
+    ],
+    [
+     "미역소스와 타르타르",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "간편콩국수",
+     "한 그릇 요리",
+     "200g"
+    ],
+    [
+     "두부 카프리제",
+     "반찬",
+     "100g"
+    ],
+    [
+     "두유 라이크 파스타",
+     "한 그릇 요리",
+     "200g"
+    ],
+    [
+     "검은콩 스프",
+     "한 그릇 요리",
+     "70g"
+    ],
+    [
+     "브로콜리 컬리플라워 샐러드와 두유 요거트 소스",
+     "반찬",
+     "50g(3⅓큰술"
+    ],
+    [
+     "해산물두부샌드",
+     "반찬",
+     "40g"
+    ],
+    [
+     "미니 그라탕",
+     "한 그릇 요리",
+     "40g"
+    ],
+    [
+     "건강그린 샐러드와 고소한 두유드레싱",
+     "반찬",
+     "40g(2⅔큰술"
+    ],
+    [
+     "버섯 두유 소스 볶음",
+     "반찬",
+     "20g(1⅓큰술"
+    ],
+    [
+     "시금치 리조또",
+     "밥 요리",
+     "150g(3/4컵"
+    ],
+    [
+     "단호박 두부 포타주",
+     "한 그릇 요리",
+     "40g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "6"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "새송이버섯",
+     "3"
+    ],
+    [
+     "올리브유",
+     "3"
+    ],
+    [
+     "두부",
+     "3"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "생크림",
+     "2"
+    ],
+    [
+     "새싹채소",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakgaseumsalhodukeuroket",
+ "related": [
+  "ing-saesongibeoseot",
+  "ing-olribeuyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

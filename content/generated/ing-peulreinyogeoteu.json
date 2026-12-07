@@ -1,0 +1,197 @@
+{
+ "id": "ing-peulreinyogeoteu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "peulreinyogeoteu",
+ "title": "플레인요거트 들어가는 요리 20가지",
+ "title_key": "재료 플레인요거트",
+ "question": "플레인요거트는 어떤 요리에 쓰나요?",
+ "answer": "플레인요거트는 이 사이트의 식약처 레시피 970개 중 20개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·레몬즙와 자주 함께 쓰입니다.",
+ "keywords": [
+  "플레인요거트"
+ ],
+ "unique_keys": [
+  "ing:플레인요거트"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "플레인요거트",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "퀴노아닭가슴살샐러드",
+     "id": "dish-kwinoadakgaseumsalsaelreodeu"
+    },
+    {
+     "label": "통삼겹스테이크",
+     "id": "dish-tongsamgyeopseuteikeu"
+    },
+    {
+     "label": "방아잎 닭고기말이",
+     "id": "dish-bangaip-dakgogimali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "플레인요거트가 들어가는 요리",
+   "caption": "20개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "퀴노아닭가슴살샐러드",
+     "반찬",
+     "25g"
+    ],
+    [
+     "통삼겹스테이크",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "방아잎 닭고기말이",
+     "반찬",
+     "½컵"
+    ],
+    [
+     "토마토카레 채소볶음밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "간장곤약볶음국수",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "논우렁순무섞박지",
+     "반찬",
+     "15g"
+    ],
+    [
+     "햄버거스테이크",
+     "반찬",
+     "20g"
+    ],
+    [
+     "서양식 씨리얼(뮤즐리)",
+     "한 그릇 요리",
+     "18g"
+    ],
+    [
+     "닭가슴살 채소쌈",
+     "한 그릇 요리",
+     "1컵"
+    ],
+    [
+     "광어스테이크",
+     "반찬",
+     "50g"
+    ],
+    [
+     "브로콜리 컬리플라워 샐러드와 두유 요거트 소스",
+     "반찬",
+     "20g(1⅓큰술"
+    ],
+    [
+     "연두부 토마토",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "매운요거트 토마토샐러드",
+     "반찬",
+     "½컵"
+    ],
+    [
+     "과일 요구르트 샐러드",
+     "반찬",
+     "30g"
+    ],
+    [
+     "닭가슴살 두부선",
+     "반찬",
+     "15g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "13"
+    ],
+    [
+     "한 그릇 요리",
+     "6"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "9"
+    ],
+    [
+     "레몬즙",
+     "5"
+    ],
+    [
+     "감자",
+     "5"
+    ],
+    [
+     "사과",
+     "5"
+    ],
+    [
+     "양상추",
+     "3"
+    ],
+    [
+     "닭가슴살",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-kwinoadakgaseumsalsaelreodeu",
+ "related": [
+  "ing-yangpa",
+  "ing-remonjeup"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

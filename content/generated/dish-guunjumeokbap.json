@@ -1,0 +1,189 @@
+{
+ "id": "dish-guunjumeokbap",
+ "type": "dish",
+ "section": "food",
+ "slug": "guunjumeokbap",
+ "title": "구운주먹밥 만드는 법과 재료",
+ "title_key": "구운주먹밥",
+ "question": "구운주먹밥은 어떻게 만드나요?",
+ "answer": "구운주먹밥은 현미·톳·생김으로 구워서 만드는 밥 요리입니다. 재료 8가지, 5단계이고 1인분 열량은 335.1kcal, 나트륨은 79.4mg입니다.",
+ "keywords": [
+  "구운주먹밥",
+  "현미",
+  "톳",
+  "생김"
+ ],
+ "unique_keys": [
+  "cookrcp01:221"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "현미",
+     "id": "ing-hyeonmi"
+    },
+    {
+     "label": "톳"
+    },
+    {
+     "label": "생김"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "구운주먹밥",
+     "me": true
+    },
+    {
+     "label": "밥 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:221",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "현미",
+     "100g"
+    ],
+    [
+     "톳",
+     "30g"
+    ],
+    [
+     "생김",
+     "5g"
+    ],
+    [
+     "달걀",
+     "50g"
+    ],
+    [
+     "밥 밑간 참기름",
+     "4g"
+    ],
+    [
+     "참깨",
+     "2g"
+    ],
+    [
+     "톳 무침양념 설탕",
+     "2g"
+    ],
+    [
+     "식초",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:221",
+   "items": [
+    "현미로 밥을 지은 뒤 밥 밑간을 넣고 섞는다.",
+    "톳에 톳 무침양념을 넣고 버무린다.",
+    "밥에 톳을 넣고 버무린다.",
+    "밥을 먹기 좋은 크기로 둥글게 뭉친 뒤 부순 생김을 골고루 묻힌다.",
+    "주먹밥에 달걀물을 입힌 뒤 팬에 구워 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 밥 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 밥 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:221",
+   "columns": [
+    "성분",
+    "이 요리",
+    "밥 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "335.1",
+     "346.1",
+     "비슷"
+    ],
+    [
+     "탄수화물(g)",
+     "35.4",
+     "45.6",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "5.8",
+     "9.6",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "6.8",
+     "5.6",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "79.4",
+     "191.4",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "조미김 대신 생김을 사용해 염분 섭취를 줄였다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "구운 주먹밥",
+     "현미, 톳, 생김, 달걀, 밥밑간참기름, 톳무침양념설탕"
+    ],
+    [
+     "두유 마 떡갈비",
+     "현미, 달걀"
+    ],
+    [
+     "떡갈비와 미니잡곡밥",
+     "현미, 달걀"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-guun-jumeokbap",
+ "related": [
+  "dish-duyu-ma-tteokgalbi",
+  "dish-tteokgalbiwa-minijapgokbap",
+  "ing-hyeonmi"
+ ],
+ "brand_relation": "none",
+ "category": "밥",
+ "status": "draft",
+ "generated_from": "cookrcp01:221"
+}

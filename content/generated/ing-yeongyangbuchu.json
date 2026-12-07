@@ -1,0 +1,183 @@
+{
+ "id": "ing-yeongyangbuchu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "yeongyangbuchu",
+ "title": "영양부추 들어가는 요리 13가지",
+ "title_key": "재료 영양부추",
+ "question": "영양부추는 어떤 요리에 쓰나요?",
+ "answer": "영양부추는 이 사이트의 식약처 레시피 970개 중 13개 요리에 들어갑니다. 주로 반찬에 쓰이고, 고춧가루·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "영양부추"
+ ],
+ "unique_keys": [
+  "ing:영양부추"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "영양부추",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "곤약잡채",
+     "id": "dish-gonyakjapchae"
+    },
+    {
+     "label": "바비큐리조또",
+     "id": "dish-babikyurijotto"
+    },
+    {
+     "label": "들깨삼겹살과 참외쌈장",
+     "id": "dish-deulkkaesamgyeopsalgwa-chamoessamjang"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양부추가 들어가는 요리",
+   "caption": "13개 중 13개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "곤약잡채",
+     "반찬",
+     "10g"
+    ],
+    [
+     "바비큐리조또",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "들깨삼겹살과 참외쌈장",
+     "반찬",
+     "50g"
+    ],
+    [
+     "계란숙샐러드",
+     "반찬",
+     "5g"
+    ],
+    [
+     "토마토제철나물 샐러드",
+     "반찬",
+     "20g"
+    ],
+    [
+     "토마토김치",
+     "반찬",
+     "20g"
+    ],
+    [
+     "돼지고기 수육 부추부침",
+     "반찬",
+     "10g"
+    ],
+    [
+     "다시마전",
+     "반찬",
+     "3g"
+    ],
+    [
+     "연어롤샐러드",
+     "반찬",
+     "50g"
+    ],
+    [
+     "강황고구마밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "고추김치",
+     "반찬",
+     "5g"
+    ],
+    [
+     "상추 겉절이",
+     "반찬",
+     "10g"
+    ],
+    [
+     "토마토소박이",
+     "반찬",
+     "5"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "11"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "고춧가루",
+     "6"
+    ],
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "방울토마토",
+     "4"
+    ],
+    [
+     "올리브유",
+     "3"
+    ],
+    [
+     "다진홍고추",
+     "3"
+    ],
+    [
+     "발사믹식초",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gonyakjapchae",
+ "related": [
+  "ing-gochutgaru",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,196 @@
+{
+ "id": "dish-samsaekkkochigui",
+ "type": "dish",
+ "section": "food",
+ "slug": "samsaekkkochigui",
+ "title": "삼색꼬치구이 만드는 법과 재료",
+ "title_key": "삼색꼬치구이",
+ "question": "삼색꼬치구이는 어떻게 만드나요?",
+ "answer": "삼색꼬치구이는 돼지고기·파인애플·브로콜리로 구워서 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 255.4kcal, 나트륨은 57mg입니다.",
+ "keywords": [
+  "삼색꼬치구이",
+  "돼지고기",
+  "파인애플",
+  "브로콜리"
+ ],
+ "unique_keys": [
+  "cookrcp01:237"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "돼지고기",
+     "id": "ing-dwaejigogi"
+    },
+    {
+     "label": "파인애플",
+     "id": "ing-painaepeul"
+    },
+    {
+     "label": "브로콜리",
+     "id": "ing-beurokolri"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "삼색꼬치구이",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:237",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "돼지고기",
+     "목살, 120g"
+    ],
+    [
+     "파인애플",
+     "30g"
+    ],
+    [
+     "브로콜리",
+     "20g"
+    ],
+    [
+     "방울토마토",
+     "40g"
+    ],
+    [
+     "배사과소스 배",
+     "30g"
+    ],
+    [
+     "사과",
+     "50g"
+    ],
+    [
+     "레몬즙",
+     "5g"
+    ],
+    [
+     "꿀",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:237",
+   "items": [
+    "껍질을 벗긴 배, 사과를 믹서기에 갈아 레몬즙과 꿀을 넣고 배사과소스를 만든다.",
+    "돼지고기와 파인애플은 깍둑 썬다.",
+    "브로콜리는 약 2~3cm 크기로 자른 후 끓는 물에 살짝 데친다.",
+    "식용유(5g)를 두른 팬에 돼지고기를 한 번 먼저 굽는다.",
+    "꼬치에 방울토마토, 구운 돼지고기, 파인애플, 브로콜리 순서로 끼운 후 굽는다.",
+    "노릇하게 구운 꼬치구이에 배사과소스를 얹어 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:237",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "255.4",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "9.1",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "11.9",
+     "10.1",
+     "비슷"
+    ],
+    [
+     "지방(g)",
+     "6.1",
+     "6.2",
+     "비슷"
+    ],
+    [
+     "나트륨(mg)",
+     "57",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "돼지고기를 나트륨 함량이 높은 쌈장과 고추장, 소금장에 찍어먹는 대신 육류와 어울리는 배와 사과를 사용해 만든 새콤달콤한 소스를 곁들여 나트륨 섭취를 줄였다"
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "구운 닭고기 샐러드와 저나트륨 과일 드레싱",
+     "방울토마토, 브로콜리, 사과, 레몬즙"
+    ],
+    [
+     "양상추샐러드 & 과일드레싱",
+     "사과, 파인애플, 레몬즙"
+    ],
+    [
+     "닭가슴살샌드스테이크",
+     "브로콜리, 방울토마토, 꿀, 레몬즙"
+    ],
+    [
+     "고등어카레탕수",
+     "방울토마토, 사과, 꿀"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-guun-dakgogi-saelreodeuwa-jeonateuryum-gwail-deuresing",
+ "related": [
+  "dish-yangsangchusaelreodeu-gwaildeuresing",
+  "dish-dakgaseumsalsaendeuseuteikeu",
+  "ing-dwaejigogi"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:237"
+}

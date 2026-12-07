@@ -1,0 +1,156 @@
+{
+ "id": "ing-dasimagukmul",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dasimagukmul",
+ "title": "다시마국물 들어가는 요리 6가지",
+ "title_key": "재료 다시마국물",
+ "question": "다시마국물은 어떤 요리에 쓰나요?",
+ "answer": "다시마국물은 이 사이트의 식약처 레시피 970개 중 6개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 양파·생강즙와 자주 함께 쓰입니다.",
+ "keywords": [
+  "다시마국물"
+ ],
+ "unique_keys": [
+  "ing:다시마국물"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "다시마국물",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "근대쌈밥과 멸치견과류쌈장",
+     "id": "dish-geundaessambapgwa-myeolchigyeongwaryussamjang"
+    },
+    {
+     "label": "금태찜",
+     "id": "dish-geumtaejjim"
+    },
+    {
+     "label": "키조개샤브샤브",
+     "id": "dish-kijogaesyabeusyabeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "다시마국물이 들어가는 요리",
+   "caption": "6개 중 6개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "근대쌈밥과 멸치견과류쌈장",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "금태찜",
+     "반찬",
+     "100g"
+    ],
+    [
+     "키조개샤브샤브",
+     "국물 요리",
+     "200(물 300, 다시마 1, 대파 5) 소스: 간장 4.5"
+    ],
+    [
+     "고등어된장구이",
+     "반찬",
+     "3.75g"
+    ],
+    [
+     "누룽지굴죽",
+     "밥 요리",
+     "건다시마 2, 물 450"
+    ],
+    [
+     "단호박 두부 포타주",
+     "한 그릇 요리",
+     "150g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "2"
+    ],
+    [
+     "반찬",
+     "2"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "생강즙",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ],
+    [
+     "느타리버섯",
+     "2"
+    ],
+    [
+     "쌀",
+     "1"
+    ],
+    [
+     "현미",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-geundaessambapgwa-myeolchigyeongwaryussamjang",
+ "related": [
+  "ing-yangpa",
+  "ing-saenggangjeup"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

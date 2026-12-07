@@ -1,0 +1,188 @@
+{
+ "id": "dish-hunjeorigaseumsal-saelreodeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "hunjeorigaseumsal-saelreodeu",
+ "title": "훈제오리가슴살 샐러드 만드는 법과 재료",
+ "title_key": "훈제오리가슴살 샐러드",
+ "question": "훈제오리가슴살 샐러드는 어떻게 만드나요?",
+ "answer": "훈제오리가슴살 샐러드는 오리고기·발사믹소스·양파로 구워서 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 261.8kcal, 나트륨은 636mg입니다.",
+ "keywords": [
+  "훈제오리가슴살 샐러드",
+  "오리고기",
+  "발사믹소스",
+  "양파"
+ ],
+ "unique_keys": [
+  "cookrcp01:641"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "오리고기",
+     "id": "ing-origogi"
+    },
+    {
+     "label": "발사믹소스",
+     "id": "ing-balsamiksoseu"
+    },
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "훈제오리가슴살 샐러드",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:641",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "오리고기",
+     "훈제오리 가슴살, 150g"
+    ],
+    [
+     "발사믹소스",
+     "50g"
+    ],
+    [
+     "양파",
+     "30g"
+    ],
+    [
+     "파슬리",
+     "5g"
+    ],
+    [
+     "블루베리",
+     "20g"
+    ],
+    [
+     "레디쉬",
+     "1개"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:641",
+   "items": [
+    "훈제오리 가슴살을 슬라이스한다.",
+    "슬라이스한 훈제오리는 팬에 굽는다.",
+    "양파는 채썰고 찬물에 담근 뒤 건진다.",
+    "레디쉬는 채썰고 찬물에 담근 뒤 건진다.",
+    "먹기 직전에 발사믹소스를 만든다.",
+    "접시에 훈제오리와 양파채, 레디쉬, 블루베리를 담고 발사믹소스를 올린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:641",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "261.8",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "11.5",
+     "11.5",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "21",
+     "10.1",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "14.6",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "636",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "훈제오리와 양파채 및 레디쉬채와 블루베리를 함께 먹으면 나트륨 섭취도 감소시켜주고 훈제오리의 맛을 한층 더 좋게 만들어요"
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "발사믹소스를 곁들인 오리스테이크",
+     "오리고기, 발사믹소스, 양파"
+    ],
+    [
+     "마늘칩 감자샐러드",
+     "양파, 파슬리"
+    ],
+    [
+     "머스터드튤립치킨",
+     "파슬리, 양파"
+    ],
+    [
+     "라따뚜이",
+     "양파, 파슬리"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-balsamiksoseureul-gyeotdeulin-oriseuteikeu",
+ "related": [
+  "dish-maneulchip-gamjasaelreodeu",
+  "dish-meoseuteodeutyulripchikin",
+  "ing-origogi"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:641"
+}

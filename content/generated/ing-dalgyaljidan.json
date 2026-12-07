@@ -1,0 +1,143 @@
+{
+ "id": "ing-dalgyaljidan",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dalgyaljidan",
+ "title": "달걀지단 들어가는 요리 5가지",
+ "title_key": "재료 달걀지단",
+ "question": "달걀지단은 어떤 요리에 쓰나요?",
+ "answer": "달걀지단은 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 당근·양배추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "달걀지단"
+ ],
+ "unique_keys": [
+  "ing:달걀지단"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "달걀지단",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "채소말이와 고구마가지구이",
+     "id": "dish-chaesomaliwa-gogumagajigui"
+    },
+    {
+     "label": "해산물 완자볼을 곁들인 양장피 콩국수",
+     "id": "dish-haesanmul-wanjaboleul-gyeotdeulin-yangjangpi-kongguksu"
+    },
+    {
+     "label": "멸치 전복 저염국수",
+     "id": "dish-myeolchi-jeonbok-jeoyeomguksu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "달걀지단이 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "채소말이와 고구마가지구이",
+     "한 그릇 요리",
+     "3개 분량"
+    ],
+    [
+     "해산물 완자볼을 곁들인 양장피 콩국수",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "멸치 전복 저염국수",
+     "한 그릇 요리",
+     "흰자, 노른자 각각 1장"
+    ],
+    [
+     "두부샐러드 메밀김밥",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "닭가슴살청포묵비빔밥",
+     "밥 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "양배추",
+     "3"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "깻잎",
+     "2"
+    ],
+    [
+     "닭가슴살",
+     "1"
+    ],
+    [
+     "청포묵",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-chaesomaliwa-gogumagajigui",
+ "related": [
+  "ing-danggeun",
+  "ing-yangbaechu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

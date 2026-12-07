@@ -1,0 +1,156 @@
+{
+ "id": "ing-eunhaeng",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "eunhaeng",
+ "title": "은행 들어가는 요리 6가지",
+ "title_key": "재료 은행",
+ "question": "은행은 어떤 요리에 쓰나요?",
+ "answer": "은행은 이 사이트의 식약처 레시피 970개 중 6개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 대추·밤와 자주 함께 쓰입니다.",
+ "keywords": [
+  "은행"
+ ],
+ "unique_keys": [
+  "ing:은행"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "은행",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "된장크림소스 잡곡 오므라이스",
+     "id": "dish-doenjangkeurimsoseu-japgok-omeuraiseu"
+    },
+    {
+     "label": "영양밥",
+     "id": "dish-yeongyangbap"
+    },
+    {
+     "label": "영양 달걀찜",
+     "id": "dish-yeongyang-dalgyaljjim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "은행이 들어가는 요리",
+   "caption": "6개 중 6개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "된장크림소스 잡곡 오므라이스",
+     "밥 요리",
+     "3알"
+    ],
+    [
+     "영양밥",
+     "밥 요리",
+     "3g"
+    ],
+    [
+     "영양 달걀찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "쿠스쿠스 삼계롤",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "롤 삼계탕",
+     "국물 요리",
+     "35g(25개"
+    ],
+    [
+     "잡곡강정밥",
+     "밥 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "반찬",
+     "1"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "대추",
+     "4"
+    ],
+    [
+     "밤",
+     "4"
+    ],
+    [
+     "찹쌀",
+     "2"
+    ],
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "표고버섯",
+     "2"
+    ],
+    [
+     "달걀",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-doenjangkeurimsoseu-japgok-omeuraiseu",
+ "related": [
+  "ing-daechu",
+  "ing-bam"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

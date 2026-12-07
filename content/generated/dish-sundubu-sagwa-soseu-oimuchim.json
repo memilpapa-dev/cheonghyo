@@ -1,0 +1,176 @@
+{
+ "id": "dish-sundubu-sagwa-soseu-oimuchim",
+ "type": "dish",
+ "section": "food",
+ "slug": "sundubu-sagwa-soseu-oimuchim",
+ "title": "순두부 사과 소스 오이무침 만드는 법과 재료",
+ "title_key": "순두부 사과 소스 오이무침",
+ "question": "순두부 사과 소스 오이무침은 어떻게 만드나요?",
+ "answer": "순두부 사과 소스 오이무침은 오이·다진땅콩·순두부로 만드는 반찬입니다. 재료 4가지, 3단계이고 1인분 열량은 75kcal, 나트륨은 22mg입니다.",
+ "keywords": [
+  "순두부 사과 소스 오이무침",
+  "오이",
+  "다진땅콩",
+  "순두부"
+ ],
+ "unique_keys": [
+  "cookrcp01:32"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "오이",
+     "id": "ing-oi"
+    },
+    {
+     "label": "다진땅콩"
+    },
+    {
+     "label": "순두부",
+     "id": "ing-sundubu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "순두부 사과 소스 오이무침",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:32",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "오이",
+     "70g(1/3개"
+    ],
+    [
+     "다진 땅콩",
+     "10g(1큰술"
+    ],
+    [
+     "순두부",
+     "40g(1/8봉지"
+    ],
+    [
+     "사과",
+     "50g(1/3개"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:32",
+   "items": [
+    "사과, 순두부를 믹서에 넣고 곱게 갈아 소스를 만든다.",
+    "오이는 소금으로 문질러 씻어 반을 갈라 씨를 제거하고 어슷썰기를 한다.",
+    "썰어 놓은 오이에 순두부사과 소스를 넣고 버무린 후 다진 땅콩을 뿌려 마무리 한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:32",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "75",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "10",
+     "11.5",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "2",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "22",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "사과에는 팩틴이 풍부하여 체내 나쁜 콜레스테롤을 감소시키고 나트륨 배출을 촉진시켜줘요. 순두부와 사과를 갈아 만든 소스는 맵고 짠 자극적인 간이 아닌 재료 그대로의 새콤달콤한 맛과 깔끔한 맛을 내요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "유부초절임",
+     "사과, 오이"
+    ],
+    [
+     "유자향의 곤약 냉채",
+     "오이, 사과"
+    ],
+    [
+     "낙지모듬초말이",
+     "오이, 사과"
+    ],
+    [
+     "닭고기또띠아",
+     "사과, 오이"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yubuchojeolim",
+ "related": [
+  "dish-yujahyangui-gonyak-naengchae",
+  "dish-nakjimodeumchomali",
+  "ing-oi"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:32"
+}

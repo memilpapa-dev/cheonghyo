@@ -1,0 +1,191 @@
+{
+ "id": "dish-pyogobeoseot-gamjajjim",
+ "type": "dish",
+ "section": "food",
+ "slug": "pyogobeoseot-gamjajjim",
+ "title": "표고버섯 감자찜 만드는 법과 재료",
+ "title_key": "표고버섯 감자찜",
+ "question": "표고버섯 감자찜은 어떻게 만드나요?",
+ "answer": "표고버섯 감자찜은 표고버섯·감자·고수로 쪄서 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 176.8kcal, 나트륨은 108.3mg입니다.",
+ "keywords": [
+  "표고버섯 감자찜",
+  "표고버섯",
+  "감자",
+  "고수"
+ ],
+ "unique_keys": [
+  "cookrcp01:671"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "표고버섯",
+     "id": "ing-pyogobeoseot"
+    },
+    {
+     "label": "감자",
+     "id": "ing-gamja"
+    },
+    {
+     "label": "고수"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "표고버섯 감자찜",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:671",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "표고버섯",
+     "3개"
+    ],
+    [
+     "감자",
+     "200g"
+    ],
+    [
+     "고수",
+     "10g"
+    ],
+    [
+     "당근",
+     "30g"
+    ],
+    [
+     "양파",
+     "30g"
+    ],
+    [
+     "홍고추",
+     "1개"
+    ],
+    [
+     "녹말",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:671",
+   "items": [
+    "표고버섯은 따뜻한 물에 불린다.",
+    "감자는 강판에 간다.",
+    "고수는 잘게 다진다.",
+    "당근은 곱게 다지고, 양파와 홍고추도 다진다.",
+    "감자에 다진 당근과 양파, 홍고추를 섞는다.",
+    "불린 표고버섯은 기둥을 자르고 바닥에 녹말가루를 묻혀 ?번을 넣고 김이 오른 찜통에 약 10분 정도 찐다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:671",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "176.8",
+     "175",
+     "비슷"
+    ],
+    [
+     "탄수화물(g)",
+     "37.6",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "5.4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.5",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "108.3",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "표고버섯의 향과 담백한 감자 덕분에 간을 하지 않아도 맛있게 먹을 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "콩나물부추볶음",
+     "양파, 당근, 감자"
+    ],
+    [
+     "발사믹소스를 곁들인 오리스테이크",
+     "당근, 표고버섯, 감자, 양파"
+    ],
+    [
+     "파인애플떡갈비",
+     "양파, 표고버섯, 녹말"
+    ],
+    [
+     "된장시금치옹심이",
+     "감자, 당근, 양파, 홍고추"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-kongnamulbuchubokeum",
+ "related": [
+  "dish-balsamiksoseureul-gyeotdeulin-oriseuteikeu",
+  "dish-painaepeultteokgalbi",
+  "ing-pyogobeoseot"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:671"
+}

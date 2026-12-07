@@ -1,0 +1,192 @@
+{
+ "id": "dish-honghap-baechutguk",
+ "type": "dish",
+ "section": "food",
+ "slug": "honghap-baechutguk",
+ "title": "홍합 배춧국 만드는 법과 재료",
+ "title_key": "홍합 배춧국",
+ "question": "홍합 배춧국은 어떻게 만드나요?",
+ "answer": "홍합 배춧국은 홍합·배추·무로 끓여서 만드는 국물 요리입니다. 재료 7가지, 6단계이고 1인분 열량은 23.1kcal, 나트륨은 60.5mg입니다.",
+ "keywords": [
+  "홍합 배춧국",
+  "홍합",
+  "배추",
+  "무"
+ ],
+ "unique_keys": [
+  "cookrcp01:2962"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "홍합",
+     "id": "ing-honghap"
+    },
+    {
+     "label": "배추",
+     "id": "ing-baechu"
+    },
+    {
+     "label": "무",
+     "id": "ing-mu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "홍합 배춧국",
+     "me": true
+    },
+    {
+     "label": "국물 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2962",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "홍합",
+     "50g"
+    ],
+    [
+     "배추",
+     "50g"
+    ],
+    [
+     "무",
+     "30g"
+    ],
+    [
+     "마늘",
+     "2g"
+    ],
+    [
+     "파",
+     "3g"
+    ],
+    [
+     "홍고추",
+     "1g"
+    ],
+    [
+     "소금",
+     "0.3g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2962",
+   "items": [
+    "끓는 물에 한 입 크기로 썬 무를 넣는다.",
+    "무가 투명해지면 배추를 넣고 끓인다.",
+    "홍합을 넣는다.",
+    "홍합이 입을 벌리면 마늘을 다져 넣어 조미한다.",
+    "소금을 넣는다.",
+    "어슷 썬 파와 홍고추를 고명으로 올린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 국물 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 국물 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2962",
+   "columns": [
+    "성분",
+    "이 요리",
+    "국물 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "23.1",
+     "120.3",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "2.1",
+     "5.3",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "2",
+     "5.3",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.7",
+     "1.7",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "60.5",
+     "280.4",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "홍합의 감칠맛과 야채로 시원한 맛의 채수를 만들어 재료 본연의 맛을 낼 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "효종갱(曉鍾羹)",
+     "배추, 무"
+    ],
+    [
+     "감귤 김치",
+     "배추, 홍고추"
+    ],
+    [
+     "석류 보쌈김치",
+     "배추, 무"
+    ],
+    [
+     "단호박배추된장국",
+     "배추, 홍고추"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hyojonggaeng-779",
+ "related": [
+  "dish-gamgyul-gimchi",
+  "dish-seokryu-bossamgimchi",
+  "ing-honghap"
+ ],
+ "brand_relation": "none",
+ "category": "국&찌개",
+ "status": "draft",
+ "generated_from": "cookrcp01:2962"
+}

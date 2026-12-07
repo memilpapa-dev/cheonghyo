@@ -1,0 +1,187 @@
+{
+ "id": "ing-chijeu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "chijeu",
+ "title": "치즈 들어가는 요리 13가지",
+ "title_key": "재료 치즈",
+ "question": "치즈는 어떤 요리에 쓰나요?",
+ "answer": "치즈는 이 사이트의 식약처 레시피 970개 중 13개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "치즈"
+ ],
+ "unique_keys": [
+  "ing:치즈"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "치즈",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "닭봉주먹밥",
+     "id": "dish-dakbongjumeokbap"
+    },
+    {
+     "label": "돼지고기말이튀김",
+     "id": "dish-dwaejigogimalitwigim"
+    },
+    {
+     "label": "해산물리조또",
+     "id": "dish-haesanmulrijotto"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "치즈가 들어가는 요리",
+   "caption": "13개 중 13개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "닭봉주먹밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "돼지고기말이튀김",
+     "반찬",
+     "30g"
+    ],
+    [
+     "해산물리조또",
+     "밥 요리",
+     "50g"
+    ],
+    [
+     "미니밥버거",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "토마토스프파스타",
+     "한 그릇 요리",
+     "25g"
+    ],
+    [
+     "등심채소롤",
+     "반찬",
+     "30g"
+    ],
+    [
+     "양송이크림볶음밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "복분자소스를 곁들인 닭테린",
+     "반찬",
+     "1장"
+    ],
+    [
+     "두유 라이크 파스타",
+     "한 그릇 요리",
+     "1장"
+    ],
+    [
+     "밥스틱",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "대추닭살리조또",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "크림소스치킨롤",
+     "한 그릇 요리",
+     "1장"
+    ],
+    [
+     "닭가슴살 스테이크",
+     "한 그릇 요리",
+     "1장"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "반찬",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "8"
+    ],
+    [
+     "당근",
+     "5"
+    ],
+    [
+     "우유",
+     "4"
+    ],
+    [
+     "새송이버섯",
+     "4"
+    ],
+    [
+     "토마토",
+     "4"
+    ],
+    [
+     "올리브유",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakbongjumeokbap",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "ing-redeuwain",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "redeuwain",
+ "title": "레드와인 들어가는 요리 8가지",
+ "title_key": "재료 레드와인",
+ "question": "레드와인은 어떤 요리에 쓰나요?",
+ "answer": "레드와인은 이 사이트의 식약처 레시피 970개 중 8개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·올리브유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "레드와인"
+ ],
+ "unique_keys": [
+  "ing:레드와인"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "레드와인",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "김말이두부스테이크",
+     "id": "dish-gimmalidubuseuteikeu"
+    },
+    {
+     "label": "라면월남쌈튀김",
+     "id": "dish-ramyeonwolnamssamtwigim"
+    },
+    {
+     "label": "묵은지가지말이",
+     "id": "dish-mukeunjigajimali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "레드와인이 들어가는 요리",
+   "caption": "8개 중 8개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "김말이두부스테이크",
+     "반찬",
+     "25g"
+    ],
+    [
+     "라면월남쌈튀김",
+     "반찬",
+     "20g"
+    ],
+    [
+     "묵은지가지말이",
+     "반찬",
+     "120g"
+    ],
+    [
+     "웰빙꼬치",
+     "반찬",
+     "30g"
+    ],
+    [
+     "달콤스테이크",
+     "반찬",
+     "200cc. 망고 50g"
+    ],
+    [
+     "매운닭날개구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "가지말이샐러드",
+     "반찬",
+     "30g"
+    ],
+    [
+     "모듬탕수",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "8"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "버터",
+     "3"
+    ],
+    [
+     "감자",
+     "3"
+    ],
+    [
+     "가지",
+     "2"
+    ],
+    [
+     "다진양파",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gimmalidubuseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-olribeuyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

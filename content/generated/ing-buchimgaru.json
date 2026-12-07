@@ -1,0 +1,149 @@
+{
+ "id": "ing-buchimgaru",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "buchimgaru",
+ "title": "부침가루 들어가는 요리 7가지",
+ "title_key": "재료 부침가루",
+ "question": "부침가루는 어떤 요리에 쓰나요?",
+ "answer": "부침가루는 이 사이트의 식약처 레시피 970개 중 7개 요리에 들어갑니다. 주로 반찬에 쓰이고, 당근·두부와 자주 함께 쓰입니다.",
+ "keywords": [
+  "부침가루"
+ ],
+ "unique_keys": [
+  "ing:부침가루"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "부침가루",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "두부해물완자",
+     "id": "dish-dubuhaemulwanja"
+    },
+    {
+     "label": "검은콩부추전",
+     "id": "dish-geomeunkongbuchujeon"
+    },
+    {
+     "label": "양배추감자전",
+     "id": "dish-yangbaechugamjajeon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "부침가루가 들어가는 요리",
+   "caption": "7개 중 7개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "두부해물완자",
+     "반찬",
+     "10g"
+    ],
+    [
+     "검은콩부추전",
+     "반찬",
+     "5.3g"
+    ],
+    [
+     "양배추감자전",
+     "반찬",
+     "45g(3큰술"
+    ],
+    [
+     "알록달록화전, 멸치두부전",
+     "반찬",
+     "10g"
+    ],
+    [
+     "미숫가루 부추전",
+     "반찬",
+     "30g"
+    ],
+    [
+     "맛살 미역줄기전",
+     "반찬",
+     "1컵"
+    ],
+    [
+     "바지락매생이전",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "두부",
+     "3"
+    ],
+    [
+     "달걀",
+     "3"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "감자",
+     "2"
+    ],
+    [
+     "오징어",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dubuhaemulwanja",
+ "related": [
+  "ing-danggeun",
+  "ing-dubu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

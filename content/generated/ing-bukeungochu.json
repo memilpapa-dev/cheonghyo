@@ -1,0 +1,201 @@
+{
+ "id": "ing-bukeungochu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "bukeungochu",
+ "title": "붉은고추 들어가는 요리 16가지",
+ "title_key": "재료 붉은고추",
+ "question": "붉은고추는 어떤 요리에 쓰나요?",
+ "answer": "붉은고추는 이 사이트의 식약처 레시피 970개 중 16개 요리에 들어갑니다. 주로 국물 요리에 쓰이고, 양파·풋고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "붉은고추"
+ ],
+ "unique_keys": [
+  "ing:붉은고추"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "붉은고추",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼색묵냉국",
+     "id": "dish-samsaekmuknaengguk"
+    },
+    {
+     "label": "나가사키부대찌개",
+     "id": "dish-nagasakibudaejjigae"
+    },
+    {
+     "label": "삼계부대찌개",
+     "id": "dish-samgyebudaejjigae"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "붉은고추가 들어가는 요리",
+   "caption": "16개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼색묵냉국",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "나가사키부대찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "6g"
+    ],
+    [
+     "아귀나가사키조림",
+     "반찬",
+     "5g"
+    ],
+    [
+     "산채쌀파스타",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "관자해장국",
+     "국물 요리",
+     "1g"
+    ],
+    [
+     "굴림만두된장국",
+     "국물 요리",
+     "1g"
+    ],
+    [
+     "백태순두부찌개",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "대구지리탕",
+     "국물 요리",
+     "1g"
+    ],
+    [
+     "오징어김치찌개",
+     "국물 요리",
+     "4g"
+    ],
+    [
+     "검은콩보리된장찌개",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "간장아귀찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "들깨순두부찌개",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "봄주먹밥",
+     "밥 요리",
+     "4g"
+    ],
+    [
+     "완자김치찌개",
+     "국물 요리",
+     "15g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "국물 요리",
+     "12"
+    ],
+    [
+     "반찬",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "9"
+    ],
+    [
+     "풋고추",
+     "7"
+    ],
+    [
+     "무",
+     "7"
+    ],
+    [
+     "다시마",
+     "6"
+    ],
+    [
+     "표고버섯",
+     "6"
+    ],
+    [
+     "애호박",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samsaekmuknaengguk",
+ "related": [
+  "ing-yangpa",
+  "ing-putgochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

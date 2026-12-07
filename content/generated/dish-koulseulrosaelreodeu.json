@@ -1,0 +1,191 @@
+{
+ "id": "dish-koulseulrosaelreodeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "koulseulrosaelreodeu",
+ "title": "코울슬로샐러드 만드는 법과 재료",
+ "title_key": "코울슬로샐러드",
+ "question": "코울슬로샐러드는 어떻게 만드나요?",
+ "answer": "코울슬로샐러드는 양배추·양파·적파프리카로 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 44.1kcal, 나트륨은 26.8mg입니다.",
+ "keywords": [
+  "코울슬로샐러드",
+  "양배추",
+  "양파",
+  "적파프리카"
+ ],
+ "unique_keys": [
+  "cookrcp01:3015"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "양배추",
+     "id": "ing-yangbaechu"
+    },
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    },
+    {
+     "label": "적파프리카"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "코울슬로샐러드",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3015",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "양배추",
+     "30g"
+    ],
+    [
+     "양파",
+     "10g"
+    ],
+    [
+     "적파프리카",
+     "3g"
+    ],
+    [
+     "청피망",
+     "3g"
+    ],
+    [
+     "마요네즈",
+     "5g"
+    ],
+    [
+     "설탕",
+     "1g"
+    ],
+    [
+     "식초",
+     "0.5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3015",
+   "items": [
+    "양배추와 양파, 적파프리카, 청피망을 깨끗이 씻는다.",
+    "양배추와 양파를 잘게 썬다.",
+    "적파프리카와 청피망은 씨를 제거하고 잘게 썬다.",
+    "마요네즈드레싱 재료를 고루 섞는다.",
+    "볼에 썰어둔 채소를 담는다.",
+    "마요네즈드레싱을 넣고 버무려 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3015",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "44.1",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "4.2",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.6",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "2.8",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "26.8",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "•마요네즈와 식초로 새콤하게 무쳐내 싱거운 맛을 보완했어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "만가닥버섯볶음",
+     "적파프리카, 피망"
+    ],
+    [
+     "돈불고기 파인애플볶음",
+     "양배추, 양파"
+    ],
+    [
+     "토마토두루치기",
+     "양배추, 양파, 피망"
+    ],
+    [
+     "마늘칩 감자샐러드",
+     "양파, 마요네즈"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-mangadakbeoseotbokeum",
+ "related": [
+  "dish-donbulgogi-painaepeulbokeum",
+  "dish-tomatoduruchigi",
+  "ing-yangbaechu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3015"
+}

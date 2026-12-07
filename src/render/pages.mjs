@@ -11,12 +11,18 @@ function block(ctx, b) {
     case 'compare': return `${b.heading ? `<h2>${esc(b.heading)}</h2>` : ''}<div class="tscroll"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr><th scope="col">기준</th><th scope="col">${esc(b.left)}</th><th scope="col">${esc(b.right)}</th></tr></thead><tbody>${b.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `${b.heading ? `<h2>${esc(b.heading)}</h2>` : ''}<ol class="steps">${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;
     case 'relation': {
-      const nodes = b.nodes.map(n => {
-        const t = n.id && ctx.pub.get(n.id);
+      // from(묶음) → nodes(줄) → to(묶음). 묶음 안은 '+'/'·'로, 단계 사이만 화살표.
+      const node = n => {
         if (n.me) return `<span class="node me">${esc(n.label)}</span>`;
+        const t = n.id && ctx.pub.get(n.id);
         return t ? `<a class="node" href="${ctx.base}${urlOf(t)}">${esc(n.label)}</a>` : `<span class="node">${esc(n.label)}</span>`;
-      });
-      return `<h2>${esc(b.heading || '한눈에 보는 관계')}</h2><div class="rel" role="list">${nodes.map(n => `<span role="listitem">${n}</span>`).join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
+      };
+      const group = (arr, sep) => `<span class="grp">${arr.map(node).join(`<span class="arrow" aria-hidden="true">${sep}</span>`)}</span>`;
+      const stages = [];
+      if (b.from && b.from.length) stages.push(group(b.from, '+'));
+      for (const n of b.nodes || []) stages.push(node(n));
+      if (b.to && b.to.length) stages.push(group(b.to, '·'));
+      return `<h2>${esc(b.heading || '한눈에 보는 관계')}</h2><div class="rel">${stages.join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
     }
     default: return '';
   }

@@ -1,0 +1,172 @@
+{
+ "id": "ing-dangmyeon",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dangmyeon",
+ "title": "당면 들어가는 요리 10가지",
+ "title_key": "재료 당면",
+ "question": "당면은 어떤 요리에 쓰나요?",
+ "answer": "당면은 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "당면"
+ ],
+ "unique_keys": [
+  "ing:당면"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "당면",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼계부대찌개",
+     "id": "dish-samgyebudaejjigae"
+    },
+    {
+     "label": "완자된장국",
+     "id": "dish-wanjadoenjangguk"
+    },
+    {
+     "label": "냉잡채",
+     "id": "dish-naengjapchae"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "당면이 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "21g"
+    ],
+    [
+     "완자된장국",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "냉잡채",
+     "반찬",
+     "20g"
+    ],
+    [
+     "깻잎 쌈두부 라자냐",
+     "반찬",
+     "30g"
+    ],
+    [
+     "황태포당면국수",
+     "한 그릇 요리",
+     "70g"
+    ],
+    [
+     "잡채",
+     "반찬",
+     "20g"
+    ],
+    [
+     "매실소스를 곁들인 돼지고기만두",
+     "반찬",
+     "50g"
+    ],
+    [
+     "계란만두&토마토소스",
+     "반찬",
+     "5g"
+    ],
+    [
+     "인삼갈비탕",
+     "국물 요리",
+     "50g"
+    ],
+    [
+     "닭순대",
+     "반찬",
+     "50g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "국물 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "당근",
+     "6"
+    ],
+    [
+     "표고버섯",
+     "5"
+    ],
+    [
+     "달걀",
+     "5"
+    ],
+    [
+     "애호박",
+     "3"
+    ],
+    [
+     "팽이버섯",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samgyebudaejjigae",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

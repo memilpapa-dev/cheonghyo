@@ -1,0 +1,188 @@
+{
+ "id": "dish-saeuchaesokkochigui",
+ "type": "dish",
+ "section": "food",
+ "slug": "saeuchaesokkochigui",
+ "title": "새우채소꼬치구이 만드는 법과 재료",
+ "title_key": "새우채소꼬치구이",
+ "question": "새우채소꼬치구이는 어떻게 만드나요?",
+ "answer": "새우채소꼬치구이는 새우·단호박·양배추로 구워서 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 80.7kcal, 나트륨은 7.5mg입니다.",
+ "keywords": [
+  "새우채소꼬치구이",
+  "새우",
+  "단호박",
+  "양배추"
+ ],
+ "unique_keys": [
+  "cookrcp01:1081"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "새우",
+     "id": "ing-saeu"
+    },
+    {
+     "label": "단호박",
+     "id": "ing-danhobak"
+    },
+    {
+     "label": "양배추",
+     "id": "ing-yangbaechu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "새우채소꼬치구이",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:1081",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "새우",
+     "60g"
+    ],
+    [
+     "단호박",
+     "60g"
+    ],
+    [
+     "양배추",
+     "40g"
+    ],
+    [
+     "방울토마토",
+     "35g"
+    ],
+    [
+     "대파",
+     "20g"
+    ],
+    [
+     "후추",
+     "0.5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:1081",
+   "items": [
+    "새우는 꼬리와 껍질을 제거한 뒤 후추로 밑간한다.",
+    "단호박은 찜기에 찐다",
+    "대파와 양배추는 4cm 길이로 썬다.",
+    "찐단호박을 4cm 길이로 썬다.",
+    "프라이팬에 새우, 단호박, 대파, 양배추, 방울토마토를 굽는다..",
+    "꼬지에 보기 좋게 끼운다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:1081",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "80.7",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "11.2",
+     "11.5",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "6.6",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "1",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "7.5",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "단호박을 익혀서 사용하면 소스를 따로 쓰지 않아도 단맛을 충분히 낼 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "망고자몽드레싱 해산물전체",
+     "새우, 방울토마토, 단호박"
+    ],
+    [
+     "단호박 된장매쉬와 해물굴림만두",
+     "새우, 단호박"
+    ],
+    [
+     "연어롤샐러드",
+     "단호박, 방울토마토"
+    ],
+    [
+     "머쉬룸 닭스테이크",
+     "단호박, 양배추"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-manggojamongdeuresing-haesanmuljeonche",
+ "related": [
+  "dish-danhobak-doenjangmaeswiwa-haemulgulrimmandu",
+  "dish-yeoneorolsaelreodeu",
+  "ing-saeu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:1081"
+}

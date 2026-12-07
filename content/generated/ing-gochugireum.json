@@ -1,0 +1,168 @@
+{
+ "id": "ing-gochugireum",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "gochugireum",
+ "title": "고추기름 들어가는 요리 10가지",
+ "title_key": "재료 고추기름",
+ "question": "고추기름은 어떤 요리에 쓰나요?",
+ "answer": "고추기름은 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 생강·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "고추기름"
+ ],
+ "unique_keys": [
+  "ing:고추기름"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "고추기름",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "떠먹는 송편",
+     "id": "dish-tteomeokneun-songpyeon"
+    },
+    {
+     "label": "라이스페이퍼 새우롤",
+     "id": "dish-raiseupeipeo-saeurol"
+    },
+    {
+     "label": "새우 속을 채운 리치와 감자튀김",
+     "id": "dish-saeu-sokeul-chaeun-richiwa-gamjatwigim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "고추기름이 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "떠먹는 송편",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "라이스페이퍼 새우롤",
+     "반찬",
+     "약간"
+    ],
+    [
+     "새우 속을 채운 리치와 감자튀김",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "돼지고기 수육 부추부침",
+     "반찬",
+     "1g"
+    ],
+    [
+     "시금치 볶음 쌀국수",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "두부곤약조림",
+     "반찬",
+     "10g"
+    ],
+    [
+     "오색볶음면",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "칠리새우",
+     "반찬",
+     "3g"
+    ],
+    [
+     "오이초절임",
+     "반찬",
+     "40g"
+    ],
+    [
+     "산호두부",
+     "반찬",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "생강",
+     "4"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "녹말",
+     "3"
+    ],
+    [
+     "새우",
+     "3"
+    ],
+    [
+     "두부",
+     "2"
+    ],
+    [
+     "두반장",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-tteomeokneun-songpyeon",
+ "related": [
+  "ing-saenggang",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

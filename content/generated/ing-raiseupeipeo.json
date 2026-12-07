@@ -1,0 +1,172 @@
+{
+ "id": "ing-raiseupeipeo",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "raiseupeipeo",
+ "title": "라이스페이퍼 들어가는 요리 10가지",
+ "title_key": "재료 라이스페이퍼",
+ "question": "라이스페이퍼는 어떤 요리에 쓰나요?",
+ "answer": "라이스페이퍼는 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·파프리카와 자주 함께 쓰입니다.",
+ "keywords": [
+  "라이스페이퍼"
+ ],
+ "unique_keys": [
+  "ing:라이스페이퍼"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "라이스페이퍼",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "라면월남쌈튀김",
+     "id": "dish-ramyeonwolnamssamtwigim"
+    },
+    {
+     "label": "오이냉국을 곁들인 오색쌈밥",
+     "id": "dish-oinaenggukeul-gyeotdeulin-osaekssambap"
+    },
+    {
+     "label": "감태샐러드말이와 버섯말이깐풍",
+     "id": "dish-gamtaesaelreodeumaliwa-beoseotmalikkanpung"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "라이스페이퍼가 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "라면월남쌈튀김",
+     "반찬",
+     "8g"
+    ],
+    [
+     "오이냉국을 곁들인 오색쌈밥",
+     "밥 요리",
+     "5장"
+    ],
+    [
+     "감태샐러드말이와 버섯말이깐풍",
+     "반찬",
+     "60g"
+    ],
+    [
+     "라이스페이퍼 새우롤",
+     "반찬",
+     "20g 양파 5g"
+    ],
+    [
+     "블루베리냉스프",
+     "한 그릇 요리",
+     "1장"
+    ],
+    [
+     "닭고기월남쌈",
+     "반찬",
+     "20g"
+    ],
+    [
+     "닭가슴살 채소쌈",
+     "한 그릇 요리",
+     "7장"
+    ],
+    [
+     "라이스페이퍼 야채롤",
+     "반찬",
+     "3장"
+    ],
+    [
+     "옥음밥",
+     "밥 요리",
+     "1장"
+    ],
+    [
+     "수제새우소시지",
+     "반찬",
+     "8장"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "6"
+    ],
+    [
+     "파프리카",
+     "3"
+    ],
+    [
+     "홍고추",
+     "3"
+    ],
+    [
+     "달걀",
+     "2"
+    ],
+    [
+     "저염간장",
+     "2"
+    ],
+    [
+     "블루베리",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-ramyeonwolnamssamtwigim",
+ "related": [
+  "ing-yangpa",
+  "ing-papeurika"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

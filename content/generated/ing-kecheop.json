@@ -1,0 +1,196 @@
+{
+ "id": "ing-kecheop",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "kecheop",
+ "title": "케첩 들어가는 요리 14가지",
+ "title_key": "재료 케첩",
+ "question": "케첩은 어떤 요리에 쓰나요?",
+ "answer": "케첩은 이 사이트의 식약처 레시피 970개 중 14개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "케첩"
+ ],
+ "unique_keys": [
+  "ing:케첩"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "케첩",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "골뱅이과일무침",
+     "id": "dish-golbaengigwailmuchim"
+    },
+    {
+     "label": "닭고기채소스파게티",
+     "id": "dish-dakgogichaesoseupageti"
+    },
+    {
+     "label": "리코타치즈돈가스",
+     "id": "dish-rikotachijeudongaseu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "케첩이 들어가는 요리",
+   "caption": "14개 중 14개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "골뱅이과일무침",
+     "반찬",
+     "20g"
+    ],
+    [
+     "닭고기채소스파게티",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "리코타치즈돈가스",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "닭강정",
+     "반찬",
+     "10g"
+    ],
+    [
+     "토마토떡볶이",
+     "반찬",
+     "20g"
+    ],
+    [
+     "목살스테이크",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "순창 고추장 두부강정",
+     "반찬",
+     "45g"
+    ],
+    [
+     "닭고기라이스롤",
+     "반찬",
+     "20g"
+    ],
+    [
+     "닭고기 바비큐",
+     "반찬",
+     "9g"
+    ],
+    [
+     "한우굴라쉬",
+     "국물 요리",
+     "9g"
+    ],
+    [
+     "단호박닭꼬치",
+     "반찬",
+     "20g"
+    ],
+    [
+     "토마토덮밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "칠리새우",
+     "반찬",
+     "4g"
+    ],
+    [
+     "케첩 완자",
+     "반찬",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "9"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "12"
+    ],
+    [
+     "당근",
+     "7"
+    ],
+    [
+     "토마토",
+     "6"
+    ],
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "파프리카",
+     "4"
+    ],
+    [
+     "고추장",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-golbaengigwailmuchim",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

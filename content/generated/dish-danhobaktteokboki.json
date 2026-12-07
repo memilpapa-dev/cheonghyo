@@ -1,0 +1,188 @@
+{
+ "id": "dish-danhobaktteokboki",
+ "type": "dish",
+ "section": "food",
+ "slug": "danhobaktteokboki",
+ "title": "단호박떡볶이 만드는 법과 재료",
+ "title_key": "단호박떡볶이",
+ "question": "단호박떡볶이는 어떻게 만드나요?",
+ "answer": "단호박떡볶이는 떡볶이떡·단호박·브로콜리로 볶아서 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 79.6kcal, 나트륨은 72.8mg입니다.",
+ "keywords": [
+  "단호박떡볶이",
+  "떡볶이떡",
+  "단호박",
+  "브로콜리"
+ ],
+ "unique_keys": [
+  "cookrcp01:3095"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "떡볶이떡",
+     "id": "ing-tteokbokitteok"
+    },
+    {
+     "label": "단호박",
+     "id": "ing-danhobak"
+    },
+    {
+     "label": "브로콜리",
+     "id": "ing-beurokolri"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "단호박떡볶이",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3095",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "떡볶이떡",
+     "26g"
+    ],
+    [
+     "단호박",
+     "14.5 g"
+    ],
+    [
+     "브로콜리",
+     "1.6g"
+    ],
+    [
+     "우유",
+     "4ml"
+    ],
+    [
+     "생크림",
+     "2.6g"
+    ],
+    [
+     "검정깨",
+     "0.01g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3095",
+   "items": [
+    "떡볶이 떡은 물에 넣어 한 개씩 떼어 놓는다.",
+    "단호박은 반으로 잘라 쪄서 속만 파낸다.",
+    "브로콜리는 데쳐서 작게 썰어 준비해 둔다.",
+    "삶은 단호박, 생크림, 우유를 넣고 간다.",
+    "④에 물을 넣고 끓이다가 떡과 브로콜리를 넣어 익힌다.",
+    "검정깨를 뿌려 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3095",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "79.6",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "16.2",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "1.7",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.9",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "72.8",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "고추장, 간장 대신 단호박, 유제품으로만 맛을 냈어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "브로컬리 단호박스프와 완두콩퓨레",
+     "브로콜리, 우유, 단호박, 생크림"
+    ],
+    [
+     "호박 고구마 스프",
+     "단호박, 우유"
+    ],
+    [
+     "단호박닭꼬치",
+     "우유, 떡볶이떡, 단호박"
+    ],
+    [
+     "단호박크림파스타",
+     "단호박, 우유, 생크림"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-beurokeolri-danhobakseupeuwa-wandukongpyure",
+ "related": [
+  "dish-hobak-goguma-seupeu",
+  "dish-danhobakdakkkochi",
+  "ing-tteokbokitteok"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3095"
+}

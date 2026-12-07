@@ -1,0 +1,196 @@
+{
+ "id": "ing-jeonbok",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "jeonbok",
+ "title": "전복 들어가는 요리 14가지",
+ "title_key": "재료 전복",
+ "question": "전복은 어떤 요리에 쓰나요?",
+ "answer": "전복은 이 사이트의 식약처 레시피 970개 중 14개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "전복"
+ ],
+ "unique_keys": [
+  "ing:전복"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "전복",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "아귀나가사키조림",
+     "id": "dish-agwinagasakijorim"
+    },
+    {
+     "label": "멸치 전복 저염국수",
+     "id": "dish-myeolchi-jeonbok-jeoyeomguksu"
+    },
+    {
+     "label": "낙전새 카레볶음밥",
+     "id": "dish-nakjeonsae-karebokeumbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "전복이 들어가는 요리",
+   "caption": "14개 중 14개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "아귀나가사키조림",
+     "반찬",
+     "30g"
+    ],
+    [
+     "멸치 전복 저염국수",
+     "한 그릇 요리",
+     "2개"
+    ],
+    [
+     "낙전새 카레볶음밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "모듬해물찜",
+     "반찬",
+     "200g"
+    ],
+    [
+     "전복내장밥",
+     "밥 요리",
+     "100g"
+    ],
+    [
+     "해물들깨탕",
+     "국물 요리",
+     "100g"
+    ],
+    [
+     "룰룰랄라",
+     "반찬",
+     "1개"
+    ],
+    [
+     "효종갱",
+     "국물 요리",
+     "100g"
+    ],
+    [
+     "전복리조또",
+     "밥 요리",
+     "1개"
+    ],
+    [
+     "간장소스를 곁들인 새우전복찜",
+     "반찬",
+     "2개"
+    ],
+    [
+     "전복죽",
+     "밥 요리",
+     "50g"
+    ],
+    [
+     "겨자소스를 곁들인 새우롤과 전복샐러드",
+     "반찬",
+     "2개"
+    ],
+    [
+     "바다향이 풍부한 전복죽",
+     "밥 요리",
+     "100g"
+    ],
+    [
+     "미역전복죽",
+     "밥 요리",
+     "100g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "6"
+    ],
+    [
+     "반찬",
+     "5"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "8"
+    ],
+    [
+     "당근",
+     "7"
+    ],
+    [
+     "저염간장",
+     "5"
+    ],
+    [
+     "새우",
+     "3"
+    ],
+    [
+     "찹쌀",
+     "3"
+    ],
+    [
+     "흰후추",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-agwinagasakijorim",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

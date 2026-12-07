@@ -1,0 +1,161 @@
+{
+ "id": "ing-nakji",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "nakji",
+ "title": "낙지 들어가는 요리 7가지",
+ "title_key": "재료 낙지",
+ "question": "낙지는 어떤 요리에 쓰나요?",
+ "answer": "낙지는 이 사이트의 식약처 레시피 970개 중 7개 요리에 들어갑니다. 주로 반찬에 쓰이고, 고춧가루·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "낙지"
+ ],
+ "unique_keys": [
+  "ing:낙지"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "낙지",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "낙지볶음면",
+     "id": "dish-nakjibokeummyeon"
+    },
+    {
+     "label": "낙전새 카레볶음밥",
+     "id": "dish-nakjeonsae-karebokeumbap"
+    },
+    {
+     "label": "낙지모듬초말이",
+     "id": "dish-nakjimodeumchomali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "낙지가 들어가는 요리",
+   "caption": "7개 중 7개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "낙지볶음면",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "낙전새 카레볶음밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "낙지모듬초말이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "낙지 잣소스 냉채",
+     "반찬",
+     "50g"
+    ],
+    [
+     "낙지강회",
+     "반찬",
+     "50g"
+    ],
+    [
+     "낙지묵은지콩나물국",
+     "국물 요리",
+     "50g"
+    ],
+    [
+     "낙지브로콜리볶음",
+     "반찬",
+     "70g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "고춧가루",
+     "4"
+    ],
+    [
+     "양파",
+     "3"
+    ],
+    [
+     "브로콜리",
+     "2"
+    ],
+    [
+     "올리브유",
+     "2"
+    ],
+    [
+     "표고버섯",
+     "2"
+    ],
+    [
+     "홍피망",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-nakjibokeummyeon",
+ "related": [
+  "ing-gochutgaru",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

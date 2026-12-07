@@ -1,0 +1,143 @@
+{
+ "id": "ing-mepssal",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "mepssal",
+ "title": "멥쌀 들어가는 요리 5가지",
+ "title_key": "재료 멥쌀",
+ "question": "멥쌀은 어떤 요리에 쓰나요?",
+ "answer": "멥쌀은 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 현미·자색고구마와 자주 함께 쓰입니다.",
+ "keywords": [
+  "멥쌀"
+ ],
+ "unique_keys": [
+  "ing:멥쌀"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "멥쌀",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "참치비빔밥롤",
+     "id": "dish-chamchibibimbaprol"
+    },
+    {
+     "label": "파프리카 물김치",
+     "id": "dish-papeurika-mulgimchi"
+    },
+    {
+     "label": "봄나물밥",
+     "id": "dish-bomnamulbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "멥쌀이 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "참치비빔밥롤",
+     "밥 요리",
+     "60g"
+    ],
+    [
+     "파프리카 물김치",
+     "반찬",
+     "10g(2작은술"
+    ],
+    [
+     "봄나물밥",
+     "밥 요리",
+     "60g"
+    ],
+    [
+     "양배추롤",
+     "반찬",
+     "50g"
+    ],
+    [
+     "치즈리조또",
+     "밥 요리",
+     "60g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "반찬",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "현미",
+     "2"
+    ],
+    [
+     "자색고구마",
+     "1"
+    ],
+    [
+     "무",
+     "1"
+    ],
+    [
+     "배",
+     "1"
+    ],
+    [
+     "배추",
+     "1"
+    ],
+    [
+     "부추",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-chamchibibimbaprol",
+ "related": [
+  "ing-hyeonmi",
+  "ing-mu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

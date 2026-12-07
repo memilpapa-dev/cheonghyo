@@ -1,0 +1,197 @@
+{
+ "id": "ing-painaepeul",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "painaepeul",
+ "title": "파인애플 들어가는 요리 22가지",
+ "title_key": "재료 파인애플",
+ "question": "파인애플은 어떤 요리에 쓰나요?",
+ "answer": "파인애플은 이 사이트의 식약처 레시피 970개 중 22개 요리에 들어갑니다. 주로 반찬에 쓰이고, 당근·파프리카와 자주 함께 쓰입니다.",
+ "keywords": [
+  "파인애플"
+ ],
+ "unique_keys": [
+  "ing:파인애플"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "파인애플",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "골뱅이과일무침",
+     "id": "dish-golbaengigwailmuchim"
+    },
+    {
+     "label": "과일퓨레수제함박스테이크",
+     "id": "dish-gwailpyuresujehambakseuteikeu"
+    },
+    {
+     "label": "파프리카볶음밥",
+     "id": "dish-papeurikabokeumbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "파인애플이 들어가는 요리",
+   "caption": "22개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "골뱅이과일무침",
+     "반찬",
+     "20g"
+    ],
+    [
+     "과일퓨레수제함박스테이크",
+     "반찬",
+     "6.6g"
+    ],
+    [
+     "파프리카볶음밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "라면월남쌈튀김",
+     "반찬",
+     "15g"
+    ],
+    [
+     "황태탕수육",
+     "반찬",
+     "30g"
+    ],
+    [
+     "소고기꼬치구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "과일삼겹살조림&파채무침",
+     "반찬",
+     "1.5g"
+    ],
+    [
+     "등심채소롤",
+     "반찬",
+     "30g"
+    ],
+    [
+     "두부 비빔호박쌈",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "두부스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "파프리카더덕소고기깻잎롤",
+     "반찬",
+     "50g"
+    ],
+    [
+     "깐풍주먹밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "새싹참치김밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "리코타소스 연어샐러드",
+     "반찬",
+     "50g"
+    ],
+    [
+     "삼색꼬치구이",
+     "반찬",
+     "30g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "17"
+    ],
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "당근",
+     "8"
+    ],
+    [
+     "파프리카",
+     "7"
+    ],
+    [
+     "달걀",
+     "7"
+    ],
+    [
+     "저염간장",
+     "7"
+    ],
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "레몬",
+     "7"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-golbaengigwailmuchim",
+ "related": [
+  "ing-danggeun",
+  "ing-papeurika"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

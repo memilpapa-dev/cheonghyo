@@ -1,0 +1,153 @@
+{
+ "id": "dish-miyeok-misoguk",
+ "type": "dish",
+ "section": "food",
+ "slug": "miyeok-misoguk",
+ "title": "미역 미소국 만드는 법과 재료",
+ "title_key": "미역 미소국",
+ "question": "미역 미소국은 어떻게 만드나요?",
+ "answer": "미역 미소국은 건미역·가다랑어포·미소된장으로 끓여서 만드는 국물 요리입니다. 재료 5가지, 6단계이고 1인분 열량은 15.1kcal, 나트륨은 196.8mg입니다.",
+ "keywords": [
+  "미역 미소국",
+  "건미역",
+  "가다랑어포",
+  "미소된장"
+ ],
+ "unique_keys": [
+  "cookrcp01:3013"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "건미역",
+     "id": "ing-geonmiyeok"
+    },
+    {
+     "label": "가다랑어포",
+     "id": "ing-gadarangeopo"
+    },
+    {
+     "label": "미소된장"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "미역 미소국",
+     "me": true
+    },
+    {
+     "label": "국물 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3013",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "건미역",
+     "2g"
+    ],
+    [
+     "가다랑어포",
+     "0.3g"
+    ],
+    [
+     "미소된장",
+     "3g"
+    ],
+    [
+     "미향",
+     "0.3g"
+    ],
+    [
+     "물",
+     "350g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3013",
+   "items": [
+    "건미역을 물에 불린다.",
+    "불린 미역을 잘게 썬다.",
+    "냄비에 물(350g)과 가다랑어포를 넣어 우려내 육수를 만든다.",
+    "육수에 미소된장을 곱게 푼다.",
+    "국에 미역을 넣어 한소끔 끓인다.",
+    "미향을 넣어 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 국물 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 국물 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3013",
+   "columns": [
+    "성분",
+    "이 요리",
+    "국물 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "15.1",
+     "120.3",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "2.8",
+     "5.3",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.9",
+     "5.3",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0",
+     "1.7",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "196.8",
+     "280.4",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "•가다랑어포로 우려낸 육수는 소금을 넣지 않아도 간이 맞아요."
+   ]
+  }
+ ],
+ "next_question": "ing-geonmiyeok",
+ "related": [
+  "ing-geonmiyeok"
+ ],
+ "brand_relation": "none",
+ "category": "국&찌개",
+ "status": "draft",
+ "generated_from": "cookrcp01:3013"
+}

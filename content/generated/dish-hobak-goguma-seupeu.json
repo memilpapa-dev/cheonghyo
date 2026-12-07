@@ -1,0 +1,181 @@
+{
+ "id": "dish-hobak-goguma-seupeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "hobak-goguma-seupeu",
+ "title": "호박 고구마 스프 만드는 법과 재료",
+ "title_key": "호박 고구마 스프",
+ "question": "호박 고구마 스프는 어떻게 만드나요?",
+ "answer": "호박 고구마 스프는 고구마·단호박·우유로 끓여서 만드는 한 그릇 요리입니다. 재료 5가지, 3단계이고 1인분 열량은 165kcal, 나트륨은 77mg입니다.",
+ "keywords": [
+  "호박 고구마 스프",
+  "고구마",
+  "단호박",
+  "우유"
+ ],
+ "unique_keys": [
+  "cookrcp01:40"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "고구마",
+     "id": "ing-goguma"
+    },
+    {
+     "label": "단호박",
+     "id": "ing-danhobak"
+    },
+    {
+     "label": "우유",
+     "id": "ing-uyu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "호박 고구마 스프",
+     "me": true
+    },
+    {
+     "label": "한 그릇 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:40",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "고구마",
+     "70g(1/2개"
+    ],
+    [
+     "단호박",
+     "30g(4×6cm"
+    ],
+    [
+     "우유",
+     "100ml(1/2컵"
+    ],
+    [
+     "설탕",
+     "2g(1/3작은술"
+    ],
+    [
+     "물",
+     "50ml(1/4컵"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:40",
+   "items": [
+    "고구마와 단호박을 찜기에 10~20분 동안 익힌 후 껍질을 제거하고 으깨어 체에 거른 다.",
+    "냄비에 고구마, 단호박, 우유, 설탕을 넣고 잘 저어주며 끓인다.",
+    "스프의 농도를 보면서 물을 조금씩 넣어가며 걸쭉하게 끓여준다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 한 그릇 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 한 그릇 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:40",
+   "columns": [
+    "성분",
+    "이 요리",
+    "한 그릇 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "165",
+     "273",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "26",
+     "25",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "4",
+     "12.7",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "5",
+     "8",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "77",
+     "215.4",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "단호박은 애호박에 비해 칼륨 함량이 2배 정도 많으며, 고구마 역시 칼륨 함량이 높아 나트륨 배설을 도와줘요. 지방의 섭취를 줄여야 하는 경우 우유 대신 저지방 우유를 사용해 보세요. 체 대신 믹서기를 이용할 때는 우유와 고구마, 단호박을 같이 넣으면 잘 갈려요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "야채 과일 돌구이",
+     "단호박, 고구마"
+    ],
+    [
+     "브로컬리 단호박스프와 완두콩퓨레",
+     "우유, 단호박, 고구마"
+    ],
+    [
+     "단호박 스프",
+     "단호박, 고구마, 우유"
+    ],
+    [
+     "치즈리조또",
+     "단호박, 우유"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yachae-gwail-dolgui",
+ "related": [
+  "dish-beurokeolri-danhobakseupeuwa-wandukongpyure",
+  "dish-danhobak-seupeu",
+  "ing-goguma"
+ ],
+ "brand_relation": "none",
+ "category": "일품",
+ "status": "draft",
+ "generated_from": "cookrcp01:40"
+}

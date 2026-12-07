@@ -1,0 +1,193 @@
+{
+ "id": "dish-yachaebokeum",
+ "type": "dish",
+ "section": "food",
+ "slug": "yachaebokeum",
+ "title": "야채볶음 만드는 법과 재료",
+ "title_key": "야채볶음",
+ "question": "야채볶음은 어떻게 만드나요?",
+ "answer": "야채볶음은 감자·양송이버섯·당근으로 볶아서 만드는 반찬입니다. 재료 9가지, 6단계이고 1인분 열량은 91kcal, 나트륨은 10mg입니다.",
+ "keywords": [
+  "야채볶음",
+  "감자",
+  "양송이버섯",
+  "당근"
+ ],
+ "unique_keys": [
+  "cookrcp01:941"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "감자",
+     "id": "ing-gamja"
+    },
+    {
+     "label": "양송이버섯",
+     "id": "ing-yangsongibeoseot"
+    },
+    {
+     "label": "당근",
+     "id": "ing-danggeun"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "야채볶음",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:941",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "감자",
+     "20g"
+    ],
+    [
+     "양송이버섯",
+     "15g"
+    ],
+    [
+     "당근",
+     "15g"
+    ],
+    [
+     "건목이버섯",
+     "5g"
+    ],
+    [
+     "산마",
+     "10g"
+    ],
+    [
+     "참기름",
+     "1g"
+    ],
+    [
+     "물전분",
+     "6g"
+    ],
+    [
+     "식용유",
+     "2g"
+    ],
+    [
+     "소금",
+     "적당량"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:941",
+   "items": [
+    "당근과 감자를 2cm 주사위모양으로 자르고 버섯은 4등분한다.",
+    "산마를 끓는 물에 데친다.",
+    "기름을 두른 팬을 가열한 후 당근, 감자, 데친 마를 넣고 볶은 뒤 육수를 넣는다",
+    "육수가 끓으면 양송이버섯과 목이버섯을 넣고 소금으로 간한다.",
+    "물 전분을 넣어 농도를 맞춘다.",
+    "참기름을 넣어 향을 낸다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:941",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "91",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "15.4",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "2.4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "3.1",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "10",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "함박스테이크&토마토카레소스",
+     "양송이버섯, 당근, 감자"
+    ],
+    [
+     "콩나물부추볶음",
+     "당근, 감자"
+    ],
+    [
+     "송이 미역국",
+     "양송이버섯, 당근"
+    ],
+    [
+     "방울토마토를 곁들인 너비아니구이와 쌈밥",
+     "감자, 당근, 양송이버섯"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hambakseuteikeu-tomatokaresoseu",
+ "related": [
+  "dish-kongnamulbuchubokeum",
+  "dish-songi-miyeokguk",
+  "ing-gamja"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:941"
+}

@@ -1,0 +1,201 @@
+{
+ "id": "ing-pa",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "pa",
+ "title": "파 들어가는 요리 40가지",
+ "title_key": "재료 파",
+ "question": "파는 어떤 요리에 쓰나요?",
+ "answer": "파는 이 사이트의 식약처 레시피 970개 중 40개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·달걀와 자주 함께 쓰입니다.",
+ "keywords": [
+  "파"
+ ],
+ "unique_keys": [
+  "ing:파"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "파",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "근대쌈밥과 멸치견과류쌈장",
+     "id": "dish-geundaessambapgwa-myeolchigyeongwaryussamjang"
+    },
+    {
+     "label": "삼겹선",
+     "id": "dish-samgyeopseon"
+    },
+    {
+     "label": "함초 냉이 국수",
+     "id": "dish-hamcho-naengi-guksu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "파가 들어가는 요리",
+   "caption": "40개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "근대쌈밥과 멸치견과류쌈장",
+     "밥 요리",
+     "2.5g"
+    ],
+    [
+     "삼겹선",
+     "반찬",
+     "10g"
+    ],
+    [
+     "함초 냉이 국수",
+     "한 그릇 요리",
+     "140g(1/2개"
+    ],
+    [
+     "토마토 채소 가지롤",
+     "반찬",
+     "30g"
+    ],
+    [
+     "대하마늘볶음밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "두부해물완자",
+     "반찬",
+     "2g"
+    ],
+    [
+     "새뱅이찌개",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "양배추버섯말이",
+     "반찬",
+     "10g"
+    ],
+    [
+     "백김치주꾸미샐러드",
+     "반찬",
+     "10g"
+    ],
+    [
+     "함박스테이크 볼 밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "인삼갈비탕",
+     "국물 요리",
+     "30g"
+    ],
+    [
+     "롤 삼계탕",
+     "국물 요리",
+     "15g(1큰술"
+    ],
+    [
+     "양배추롤&참치두부쌈장",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "구기자모듬장조림",
+     "반찬",
+     "10g"
+    ],
+    [
+     "포두부채소잡채",
+     "반찬",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "24"
+    ],
+    [
+     "국물 요리",
+     "9"
+    ],
+    [
+     "밥 요리",
+     "4"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "21"
+    ],
+    [
+     "달걀",
+     "7"
+    ],
+    [
+     "저염간장",
+     "7"
+    ],
+    [
+     "고춧가루",
+     "7"
+    ],
+    [
+     "표고버섯",
+     "6"
+    ],
+    [
+     "당근",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-geundaessambapgwa-myeolchigyeongwaryussamjang",
+ "related": [
+  "ing-yangpa",
+  "ing-dalgyal"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

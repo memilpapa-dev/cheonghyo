@@ -1,0 +1,201 @@
+{
+ "id": "ing-ssal",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "ssal",
+ "title": "쌀 들어가는 요리 49가지",
+ "title_key": "재료 쌀",
+ "question": "쌀은 어떤 요리에 쓰나요?",
+ "answer": "쌀은 이 사이트의 식약처 레시피 970개 중 49개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "쌀"
+ ],
+ "unique_keys": [
+  "ing:쌀"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "쌀",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "청국장볶음밥",
+     "id": "dish-cheonggukjangbokeumbap"
+    },
+    {
+     "label": "곤드레 밥버거",
+     "id": "dish-gondeure-bapbeogeo"
+    },
+    {
+     "label": "근대쌈밥과 멸치견과류쌈장",
+     "id": "dish-geundaessambapgwa-myeolchigyeongwaryussamjang"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "쌀이 들어가는 요리",
+   "caption": "49개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "청국장볶음밥",
+     "밥 요리",
+     "100g"
+    ],
+    [
+     "곤드레 밥버거",
+     "밥 요리",
+     "80g"
+    ],
+    [
+     "근대쌈밥과 멸치견과류쌈장",
+     "밥 요리",
+     "70g"
+    ],
+    [
+     "연어스테이크",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "오이냉국을 곁들인 오색쌈밥",
+     "밥 요리",
+     "200g"
+    ],
+    [
+     "채소비빔밥",
+     "밥 요리",
+     "150g"
+    ],
+    [
+     "삼겹선",
+     "반찬",
+     "50g"
+    ],
+    [
+     "영양밥",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "채소초밥",
+     "한 그릇 요리",
+     "40g"
+    ],
+    [
+     "한식풍닭가슴살스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "200g"
+    ],
+    [
+     "근채류주먹밥",
+     "밥 요리",
+     "100g"
+    ],
+    [
+     "닭고기라이스롤",
+     "반찬",
+     "50g"
+    ],
+    [
+     "두부 비빔호박쌈",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "200g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "40"
+    ],
+    [
+     "한 그릇 요리",
+     "5"
+    ],
+    [
+     "반찬",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "24"
+    ],
+    [
+     "당근",
+     "21"
+    ],
+    [
+     "애호박",
+     "9"
+    ],
+    [
+     "표고버섯",
+     "9"
+    ],
+    [
+     "올리브유",
+     "7"
+    ],
+    [
+     "대추",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-cheonggukjangbokeumbap",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,201 @@
+{
+ "id": "ing-saenggangjeup",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "saenggangjeup",
+ "title": "생강즙 들어가는 요리 23가지",
+ "title_key": "재료 생강즙",
+ "question": "생강즙은 어떤 요리에 쓰나요?",
+ "answer": "생강즙은 이 사이트의 식약처 레시피 970개 중 23개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·홍고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "생강즙"
+ ],
+ "unique_keys": [
+  "ing:생강즙"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "생강즙",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "골뱅이과일무침",
+     "id": "dish-golbaengigwailmuchim"
+    },
+    {
+     "label": "누룽닭",
+     "id": "dish-nurungdak"
+    },
+    {
+     "label": "황태볶음면",
+     "id": "dish-hwangtaebokeummyeon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "생강즙이 들어가는 요리",
+   "caption": "23개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "골뱅이과일무침",
+     "반찬",
+     "5g"
+    ],
+    [
+     "누룽닭",
+     "반찬",
+     "5g"
+    ],
+    [
+     "황태볶음면",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "삼겹선",
+     "반찬",
+     "10g"
+    ],
+    [
+     "토마토소스닭갈비",
+     "반찬",
+     "10g"
+    ],
+    [
+     "민어매운탕",
+     "국물 요리",
+     "0.5g"
+    ],
+    [
+     "닭날개튀김",
+     "반찬",
+     "10g"
+    ],
+    [
+     "골뱅이무침",
+     "반찬",
+     "1g"
+    ],
+    [
+     "별미병어조림",
+     "반찬",
+     "1g"
+    ],
+    [
+     "금태찜",
+     "반찬",
+     "3g"
+    ],
+    [
+     "오징어토마토초무침",
+     "반찬",
+     "10g"
+    ],
+    [
+     "멸치 찹쌀양념 튀김",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "생선살 완자 찹쌀 찜",
+     "반찬",
+     "2g"
+    ],
+    [
+     "배추된장국",
+     "국물 요리",
+     "0.5g"
+    ],
+    [
+     "고등어된장구이",
+     "반찬",
+     "1.25g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "19"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "11"
+    ],
+    [
+     "홍고추",
+     "8"
+    ],
+    [
+     "고춧가루",
+     "7"
+    ],
+    [
+     "당근",
+     "7"
+    ],
+    [
+     "고추장",
+     "6"
+    ],
+    [
+     "녹말",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-golbaengigwailmuchim",
+ "related": [
+  "ing-yangpa",
+  "ing-honggochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

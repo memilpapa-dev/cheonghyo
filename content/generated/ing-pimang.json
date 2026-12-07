@@ -1,0 +1,197 @@
+{
+ "id": "ing-pimang",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "pimang",
+ "title": "피망 들어가는 요리 43가지",
+ "title_key": "재료 피망",
+ "question": "피망은 어떤 요리에 쓰나요?",
+ "answer": "피망은 이 사이트의 식약처 레시피 970개 중 43개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "피망"
+ ],
+ "unique_keys": [
+  "ing:피망"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "피망",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "된장크림소스 잡곡 오므라이스",
+     "id": "dish-doenjangkeurimsoseu-japgok-omeuraiseu"
+    },
+    {
+     "label": "과일퓨레수제함박스테이크",
+     "id": "dish-gwailpyuresujehambakseuteikeu"
+    },
+    {
+     "label": "돼지고기말이튀김",
+     "id": "dish-dwaejigogimalitwigim"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "피망이 들어가는 요리",
+   "caption": "43개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "된장크림소스 잡곡 오므라이스",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "과일퓨레수제함박스테이크",
+     "반찬",
+     "2.3g"
+    ],
+    [
+     "돼지고기말이튀김",
+     "반찬",
+     "20g"
+    ],
+    [
+     "퀴노아닭가슴살샐러드",
+     "반찬",
+     "34g"
+    ],
+    [
+     "해산물 완자볼을 곁들인 양장피 콩국수",
+     "한 그릇 요리",
+     "45g"
+    ],
+    [
+     "연어주먹밥튀김",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "깐풍파스타",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "냉잡채",
+     "반찬",
+     "3g"
+    ],
+    [
+     "묵은지가지말이",
+     "반찬",
+     "15g"
+    ],
+    [
+     "닭가슴살리조또",
+     "밥 요리",
+     "50g"
+    ],
+    [
+     "단호박피자",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "연어차우더스프",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "토마토카레 채소볶음밥",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "오징어불고기김밥",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "계만두",
+     "반찬",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "28"
+    ],
+    [
+     "한 그릇 요리",
+     "8"
+    ],
+    [
+     "밥 요리",
+     "7"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "26"
+    ],
+    [
+     "당근",
+     "16"
+    ],
+    [
+     "올리브유",
+     "11"
+    ],
+    [
+     "파프리카",
+     "11"
+    ],
+    [
+     "홍피망",
+     "9"
+    ],
+    [
+     "달걀",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-doenjangkeurimsoseu-japgok-omeuraiseu",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

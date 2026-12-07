@@ -1,0 +1,188 @@
+{
+ "id": "ing-twigimgaru",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "twigimgaru",
+ "title": "튀김가루 들어가는 요리 14가지",
+ "title_key": "재료 튀김가루",
+ "question": "튀김가루는 어떤 요리에 쓰나요?",
+ "answer": "튀김가루는 이 사이트의 식약처 레시피 970개 중 14개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·달걀와 자주 함께 쓰입니다.",
+ "keywords": [
+  "튀김가루"
+ ],
+ "unique_keys": [
+  "ing:튀김가루"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "튀김가루",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "순창 고추장 두부강정",
+     "id": "dish-sunchang-gochujang-dubugangjeong"
+    },
+    {
+     "label": "애호박전 멘보샤와 콩국뇨끼",
+     "id": "dish-aehobakjeon-menbosyawa-kongguknyokki"
+    },
+    {
+     "label": "단호박 생선탕수, 키위소스",
+     "id": "dish-danhobak-saengseontangsu-kiwisoseu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "튀김가루가 들어가는 요리",
+   "caption": "14개 중 14개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "순창 고추장 두부강정",
+     "반찬",
+     "200g"
+    ],
+    [
+     "애호박전 멘보샤와 콩국뇨끼",
+     "한 그릇 요리",
+     "200g"
+    ],
+    [
+     "단호박 생선탕수, 키위소스",
+     "반찬",
+     "10g"
+    ],
+    [
+     "생선까스&타르타르소스",
+     "반찬",
+     "20g"
+    ],
+    [
+     "삼치튀김, 타르타르소스",
+     "반찬",
+     "30g"
+    ],
+    [
+     "알록달록연근튀김",
+     "반찬",
+     "4.25g"
+    ],
+    [
+     "맛살 미역줄기전",
+     "반찬",
+     "½컵"
+    ],
+    [
+     "누룽지새우튀김",
+     "반찬",
+     "100g"
+    ],
+    [
+     "머스터드튤립치킨",
+     "반찬",
+     "100g"
+    ],
+    [
+     "연근고구마샌드위치",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "가지 탕수육",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "소고기 김말이",
+     "반찬",
+     "20g"
+    ],
+    [
+     "잎채소튀김",
+     "반찬",
+     "10g"
+    ],
+    [
+     "바지락매생이전",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "11"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "달걀",
+     "6"
+    ],
+    [
+     "녹말",
+     "5"
+    ],
+    [
+     "홍고추",
+     "3"
+    ],
+    [
+     "새우",
+     "2"
+    ],
+    [
+     "어린잎",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-sunchang-gochujang-dubugangjeong",
+ "related": [
+  "ing-yangpa",
+  "ing-dalgyal"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

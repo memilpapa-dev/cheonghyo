@@ -1,0 +1,163 @@
+{
+ "id": "ing-remonjuseu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "remonjuseu",
+ "title": "레몬주스 들어가는 요리 9가지",
+ "title_key": "재료 레몬주스",
+ "question": "레몬주스는 어떤 요리에 쓰나요?",
+ "answer": "레몬주스는 이 사이트의 식약처 레시피 970개 중 9개 요리에 들어갑니다. 주로 반찬에 쓰이고, 올리브유·식빵와 자주 함께 쓰입니다.",
+ "keywords": [
+  "레몬주스"
+ ],
+ "unique_keys": [
+  "ing:레몬주스"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "레몬주스",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "수퍼 브리또",
+     "id": "dish-supeo-beuritto"
+    },
+    {
+     "label": "태국식 불고기 샐러드",
+     "id": "dish-taeguksik-bulgogi-saelreodeu"
+    },
+    {
+     "label": "시저 샐러드",
+     "id": "dish-sijeo-saelreodeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "레몬주스가 들어가는 요리",
+   "caption": "9개 중 9개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "수퍼 브리또",
+     "반찬",
+     "2g"
+    ],
+    [
+     "태국식 불고기 샐러드",
+     "반찬",
+     "3g"
+    ],
+    [
+     "시저 샐러드",
+     "반찬",
+     "3g"
+    ],
+    [
+     "산마드래싱과 실곤약 샐러드",
+     "반찬",
+     "3g"
+    ],
+    [
+     "커리향이 들어간 치킨샐러드 샌드위치",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "미니 그라탕",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "과일 요구르트 샐러드",
+     "반찬",
+     "5g"
+    ],
+    [
+     "아보카도 달걀 샌드위치",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "레몬, 파슬리 빵가루를 입힌 도미",
+     "반찬",
+     "3g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "식빵",
+     "3"
+    ],
+    [
+     "사과",
+     "2"
+    ],
+    [
+     "오렌지",
+     "2"
+    ],
+    [
+     "오렌지주스",
+     "2"
+    ],
+    [
+     "빵가루",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-supeo-beuritto",
+ "related": [
+  "ing-olribeuyu",
+  "ing-sikppang"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

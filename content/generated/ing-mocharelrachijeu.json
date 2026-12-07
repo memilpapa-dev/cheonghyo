@@ -1,0 +1,192 @@
+{
+ "id": "ing-mocharelrachijeu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "mocharelrachijeu",
+ "title": "모차렐라치즈 들어가는 요리 14가지",
+ "title_key": "재료 모차렐라치즈",
+ "question": "모차렐라치즈는 어떤 요리에 쓰나요?",
+ "answer": "모차렐라치즈는 이 사이트의 식약처 레시피 970개 중 14개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 양파·우유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "모차렐라치즈"
+ ],
+ "unique_keys": [
+  "ing:모차렐라치즈"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "모차렐라치즈",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "파프리카볶음밥",
+     "id": "dish-papeurikabokeumbap"
+    },
+    {
+     "label": "크림닭",
+     "id": "dish-keurimdak"
+    },
+    {
+     "label": "리코타치즈돈가스",
+     "id": "dish-rikotachijeudongaseu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "모차렐라치즈가 들어가는 요리",
+   "caption": "14개 중 14개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "파프리카볶음밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "크림닭",
+     "반찬",
+     "20g"
+    ],
+    [
+     "리코타치즈돈가스",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "버섯을 넣은 가지 라자냐",
+     "한 그릇 요리",
+     "7g"
+    ],
+    [
+     "깻잎 쌈두부 라자냐",
+     "반찬",
+     "1컵=100g"
+    ],
+    [
+     "단호박피자",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "닭고기파스타",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "크림치즈떡볶이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "호박 프리타타",
+     "반찬",
+     "30g"
+    ],
+    [
+     "닭고기 찰깨빵",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "치즈 단호박",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "펌킨크로켓",
+     "반찬",
+     "10g"
+    ],
+    [
+     "가지토마토구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "치즈 두부 튀김",
+     "한 그릇 요리",
+     "15g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "7"
+    ],
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "9"
+    ],
+    [
+     "우유",
+     "7"
+    ],
+    [
+     "달걀",
+     "6"
+    ],
+    [
+     "파슬리가루",
+     "6"
+    ],
+    [
+     "밀가루",
+     "5"
+    ],
+    [
+     "빵가루",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-papeurikabokeumbap",
+ "related": [
+  "ing-yangpa",
+  "ing-uyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

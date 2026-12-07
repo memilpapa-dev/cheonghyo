@@ -1,0 +1,192 @@
+{
+ "id": "dish-gimchibapgeuratang",
+ "type": "dish",
+ "section": "food",
+ "slug": "gimchibapgeuratang",
+ "title": "김치밥그라탕 만드는 법과 재료",
+ "title_key": "김치밥그라탕",
+ "question": "김치밥그라탕은 어떻게 만드나요?",
+ "answer": "김치밥그라탕은 밥·양파·생표고버섯으로 구워서 만드는 밥 요리입니다. 재료 7가지, 6단계이고 1인분 열량은 515.1kcal, 나트륨은 679.8mg입니다.",
+ "keywords": [
+  "김치밥그라탕",
+  "밥",
+  "양파",
+  "생표고버섯"
+ ],
+ "unique_keys": [
+  "cookrcp01:748"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "밥",
+     "id": "ing-bap"
+    },
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    },
+    {
+     "label": "생표고버섯",
+     "id": "ing-saengpyogobeoseot"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "김치밥그라탕",
+     "me": true
+    },
+    {
+     "label": "밥 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:748",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "밥",
+     "180"
+    ],
+    [
+     "양파",
+     "20"
+    ],
+    [
+     "생 표고버섯",
+     "40"
+    ],
+    [
+     "방울토마토",
+     "200"
+    ],
+    [
+     "올리브유",
+     "12"
+    ],
+    [
+     "간장",
+     "4"
+    ],
+    [
+     "다진 실파",
+     "5"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:748",
+   "items": [
+    "김치, 양파, 버섯은 다진다.",
+    "방울토마토는 4등분한다.",
+    "팬에 올리브유를 두르고 김치, 양파, 버섯, 토마토를 볶는다.",
+    "밥을 넣어 볶은 뒤 간장으로 간한다.",
+    "3, 4를 그릇에 담고 피자치즈를 올려 전자렌지에 치즈가 녹을 정도로 익힌다.",
+    "실파를 뿌려 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 밥 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 밥 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:748",
+   "columns": [
+    "성분",
+    "이 요리",
+    "밥 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "515.1",
+     "346.1",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "69.3",
+     "45.6",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "14.5",
+     "9.6",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "18.9",
+     "5.6",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "679.8",
+     "191.4",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "김치는 흰 줄기부분만 사용하면 씹히는 맛이 있어 볶음밥에 더 잘 어울린다. 실파 대신 다진 파슬리나 바질 등의 허브를 뿌려내도 잘 어울린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "낙지브로콜리볶음",
+     "방울토마토, 양파, 올리브유"
+    ],
+    [
+     "구운 닭고기 샐러드와 저나트륨 과일 드레싱",
+     "방울토마토, 양파, 올리브유"
+    ],
+    [
+     "냉토마토파스타",
+     "올리브유, 양파, 방울토마토"
+    ],
+    [
+     "치커리샐러드와 올리브 마늘 소스",
+     "양파, 올리브유"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-nakjibeurokolribokeum",
+ "related": [
+  "dish-guun-dakgogi-saelreodeuwa-jeonateuryum-gwail-deuresing",
+  "dish-naengtomatopaseuta",
+  "ing-bap"
+ ],
+ "brand_relation": "none",
+ "category": "밥",
+ "status": "draft",
+ "generated_from": "cookrcp01:748"
+}

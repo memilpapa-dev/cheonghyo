@@ -1,0 +1,195 @@
+{
+ "id": "dish-baemulgimchi",
+ "type": "dish",
+ "section": "food",
+ "slug": "baemulgimchi",
+ "title": "배물김치 만드는 법과 재료",
+ "title_key": "배물김치",
+ "question": "배물김치는 어떻게 만드나요?",
+ "answer": "배물김치는 배·미나리·청홍고추로 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 27.9kcal, 나트륨은 3.4mg입니다.",
+ "keywords": [
+  "배물김치",
+  "배",
+  "미나리",
+  "청홍고추"
+ ],
+ "unique_keys": [
+  "cookrcp01:3167"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "배",
+     "id": "ing-bae"
+    },
+    {
+     "label": "미나리",
+     "id": "ing-minari"
+    },
+    {
+     "label": "청홍고추"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "배물김치",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3167",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "배",
+     "30g"
+    ],
+    [
+     "미나리",
+     "1g"
+    ],
+    [
+     "청홍고추",
+     "0.2g"
+    ],
+    [
+     "감자",
+     "4g"
+    ],
+    [
+     "설탕",
+     "3g"
+    ],
+    [
+     "마늘",
+     "2g"
+    ],
+    [
+     "생강",
+     "1g"
+    ],
+    [
+     "물",
+     "100ml"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3167",
+   "items": [
+    "감자를 삶아 물과 함께 갈아 감자풀을 만든다.",
+    "배는 나박썬다.",
+    "청홍고추는 어슷썬다.",
+    "미나리는 고추와 비슷한 크기로 썰어준다.",
+    "준비된 재료에 감자 전분물, 설탕, 마늘, 생강을 넣고 섞어 물김치를 만든다.",
+    "하루 정도 숙성시킨 다음 먹는다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3167",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "27.9",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "6.4",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.1",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "3.4",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "칼륨이 풍부한 감자를 사용해 나트륨 배출을 도왔어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "성주참외동치미",
+     "배, 생강"
+    ],
+    [
+     "퓨전떡갈비",
+     "배, 생강"
+    ],
+    [
+     "달콤과일깍두기",
+     "배, 생강"
+    ],
+    [
+     "낙지 잣소스 냉채",
+     "미나리, 배"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-seongjuchamoedongchimi",
+ "related": [
+  "dish-pyujeontteokgalbi",
+  "dish-dalkomgwailkkakdugi",
+  "ing-bae"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3167"
+}

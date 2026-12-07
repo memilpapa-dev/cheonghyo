@@ -1,0 +1,183 @@
+{
+ "id": "dish-gogumasundeulkkaenamul",
+ "type": "dish",
+ "section": "food",
+ "slug": "gogumasundeulkkaenamul",
+ "title": "고구마순들깨나물 만드는 법과 재료",
+ "title_key": "고구마순들깨나물",
+ "question": "고구마순들깨나물은 어떻게 만드나요?",
+ "answer": "고구마순들깨나물은 고구마순·들깨가루·다시마로 만드는 반찬입니다. 재료 5가지, 6단계이고 1인분 열량은 118.4kcal, 나트륨은 341.9mg입니다.",
+ "keywords": [
+  "고구마순들깨나물",
+  "고구마순",
+  "들깨가루",
+  "다시마"
+ ],
+ "unique_keys": [
+  "cookrcp01:3180"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "고구마순"
+    },
+    {
+     "label": "들깨가루",
+     "id": "ing-deulkkaegaru"
+    },
+    {
+     "label": "다시마",
+     "id": "ing-dasima"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "고구마순들깨나물",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3180",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "고구마순",
+     "60g"
+    ],
+    [
+     "들깨가루",
+     "20g"
+    ],
+    [
+     "다시마",
+     "2g"
+    ],
+    [
+     "소금",
+     "1g"
+    ],
+    [
+     "참기름",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3180",
+   "items": [
+    "고구마순을 끓는 물에 삶아 씻어둔다.",
+    "물과 다시마를 약불에 10분정도 우려 다시물을 낸다.",
+    "고구마순을 팬으로 옮기고 다시물을 넣어 삶는다.",
+    "다시물이 반쯤 줄어들면 소금과 들깻가루를 넣는다.",
+    "물기가 없게 볶아준 후 참기름을 넣는다.",
+    "접시에 담아서 완성한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3180",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "118.4",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "7.3",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "5.4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "7.5",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "341.9",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "칼륨이 많은 고구마순은 나트륨 배출을 도와줘요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "뿌리채소들깨수제비",
+     "다시마, 들깨가루"
+    ],
+    [
+     "산나물된장찌개",
+     "고구마순, 다시마, 들깨가루"
+    ],
+    [
+     "들깨칼국수",
+     "들깨가루, 다시마"
+    ],
+    [
+     "오징어김치찌개",
+     "다시마, 들깨가루"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-ppurichaesodeulkkaesujebi",
+ "related": [
+  "dish-sannamuldoenjangjjigae",
+  "dish-deulkkaekalguksu",
+  "ing-deulkkaegaru"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3180"
+}

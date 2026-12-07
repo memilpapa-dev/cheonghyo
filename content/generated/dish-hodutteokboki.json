@@ -1,0 +1,170 @@
+{
+ "id": "dish-hodutteokboki",
+ "type": "dish",
+ "section": "food",
+ "slug": "hodutteokboki",
+ "title": "호두떡볶이 만드는 법과 재료",
+ "title_key": "호두떡볶이",
+ "question": "호두떡볶이는 어떻게 만드나요?",
+ "answer": "호두떡볶이는 호두·올리브유·떡볶이떡으로 끓여서 만드는 반찬입니다. 재료 5가지, 6단계이고 1인분 열량은 383.1kcal, 나트륨은 219.7mg입니다.",
+ "keywords": [
+  "호두떡볶이",
+  "호두",
+  "올리브유",
+  "떡볶이떡"
+ ],
+ "unique_keys": [
+  "cookrcp01:759"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "호두",
+     "id": "ing-hodu"
+    },
+    {
+     "label": "올리브유",
+     "id": "ing-olribeuyu"
+    },
+    {
+     "label": "떡볶이떡",
+     "id": "ing-tteokbokitteok"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "호두떡볶이",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:759",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "호두",
+     "15"
+    ],
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "떡볶이 떡",
+     "80"
+    ],
+    [
+     "올리고당",
+     "20"
+    ],
+    [
+     "간장",
+     "1.5"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:759",
+   "items": [
+    "호두는 굵게 다진다.",
+    "다진 호두는 마른 팬에 살짝 볶는다.",
+    "팬에 기름을 두르고 떡이 말랑해질 때까지 볶는다.",
+    "떡이 익으면 올리고당과 간장을 넣어 살짝 볶는다.",
+    "호두를 넣어 맛이 어우러지도록 조금 더 볶는다.",
+    "검은깨를 뿌려내 완성한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:759",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "383.1",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "57.1",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "5.8",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "15",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "219.7",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "떡을 볶을 때는 약불로 볶아야 간장이 타지 않는다. 올리고당 대신 꿀을 넣어도 맛있다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "광어스테이크",
+     "호두, 올리브유"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gwangeoseuteikeu",
+ "related": [
+  "ing-hodu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:759"
+}

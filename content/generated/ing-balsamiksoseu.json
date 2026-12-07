@@ -1,0 +1,153 @@
+{
+ "id": "ing-balsamiksoseu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "balsamiksoseu",
+ "title": "발사믹소스 들어가는 요리 7가지",
+ "title_key": "재료 발사믹소스",
+ "question": "발사믹소스는 어떤 요리에 쓰나요?",
+ "answer": "발사믹소스는 이 사이트의 식약처 레시피 970개 중 7개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "발사믹소스"
+ ],
+ "unique_keys": [
+  "ing:발사믹소스"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "발사믹소스",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "새우와스테이크",
+     "id": "dish-saeuwaseuteikeu"
+    },
+    {
+     "label": "머쉬룸 닭스테이크",
+     "id": "dish-meoswirum-dakseuteikeu"
+    },
+    {
+     "label": "발사믹소스를 곁들인 오리스테이크",
+     "id": "dish-balsamiksoseureul-gyeotdeulin-oriseuteikeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "발사믹소스가 들어가는 요리",
+   "caption": "7개 중 7개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "새우와스테이크",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "머쉬룸 닭스테이크",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "발사믹소스를 곁들인 오리스테이크",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "야채찜을 곁들인 광어스테이크",
+     "한 그릇 요리",
+     "50g"
+    ],
+    [
+     "스테이크카나페",
+     "반찬",
+     "20g"
+    ],
+    [
+     "훈제오리가슴살 샐러드",
+     "반찬",
+     "50g"
+    ],
+    [
+     "연어샐러드",
+     "반찬",
+     "50g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "반찬",
+     "3"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "가지",
+     "3"
+    ],
+    [
+     "토마토",
+     "3"
+    ],
+    [
+     "올리브유",
+     "3"
+    ],
+    [
+     "로즈마리",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-saeuwaseuteikeu",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

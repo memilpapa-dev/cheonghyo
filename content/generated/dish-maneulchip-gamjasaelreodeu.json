@@ -1,0 +1,196 @@
+{
+ "id": "dish-maneulchip-gamjasaelreodeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "maneulchip-gamjasaelreodeu",
+ "title": "마늘칩 감자샐러드 만드는 법과 재료",
+ "title_key": "마늘칩 감자샐러드",
+ "question": "마늘칩 감자샐러드는 어떻게 만드나요?",
+ "answer": "마늘칩 감자샐러드는 감자·양파·마요네즈로 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 80.1kcal, 나트륨은 51.8mg입니다.",
+ "keywords": [
+  "마늘칩 감자샐러드",
+  "감자",
+  "양파",
+  "마요네즈"
+ ],
+ "unique_keys": [
+  "cookrcp01:2999"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "감자",
+     "id": "ing-gamja"
+    },
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    },
+    {
+     "label": "마요네즈",
+     "id": "ing-mayonejeu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "마늘칩 감자샐러드",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:2999",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "감자",
+     "50g"
+    ],
+    [
+     "마늘",
+     "5g"
+    ],
+    [
+     "양파",
+     "5g"
+    ],
+    [
+     "마요네즈",
+     "10g"
+    ],
+    [
+     "플레인요거트",
+     "5g"
+    ],
+    [
+     "머스터드",
+     "1g"
+    ],
+    [
+     "설탕",
+     "2g"
+    ],
+    [
+     "파슬리",
+     "1g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:2999",
+   "items": [
+    "감자는 깨끗이 씻어 껍질째 한입 크기로 깍둑썰기 한 뒤 삶는다.",
+    "마늘은 얇게 편으로 썬다.",
+    "양파는 굵게 다진다.",
+    "팬에 식용유를 두르고 다진양파를 볶은 뒤 마늘은 바삭하게 굽는다.",
+    "마요네즈, 머스터드, 플레인요거트, 설탕을 섞어 드레싱을 만든다.",
+    "감자와 볶은 양파, 드레싱을 골고루 버무리고 마늘칩과 파슬리를 뿌린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:2999",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "80.1",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "10.2",
+     "11.5",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "1.2",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "3.9",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "51.8",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "머스터드, 마요네즈, 플레인요거트를 이용한 드레싱으로 나트륨을 줄일 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "머스터드튤립치킨",
+     "파슬리, 머스터드, 양파"
+    ],
+    [
+     "매운요거트 토마토샐러드",
+     "양파, 감자, 플레인요거트"
+    ],
+    [
+     "된장국",
+     "감자, 양파"
+    ],
+    [
+     "콩나물부추볶음",
+     "양파, 감자"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-meoseuteodeutyulripchikin",
+ "related": [
+  "dish-maeunyogeoteu-tomatosaelreodeu",
+  "dish-doenjangguk",
+  "ing-gamja"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:2999"
+}

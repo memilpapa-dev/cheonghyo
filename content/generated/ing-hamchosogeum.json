@@ -1,0 +1,182 @@
+{
+ "id": "ing-hamchosogeum",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "hamchosogeum",
+ "title": "함초소금 들어가는 요리 12가지",
+ "title_key": "재료 함초소금",
+ "question": "함초소금은 어떤 요리에 쓰나요?",
+ "answer": "함초소금은 이 사이트의 식약처 레시피 970개 중 12개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·청양고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "함초소금"
+ ],
+ "unique_keys": [
+  "ing:함초소금"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "함초소금",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "닭가슴살리조또",
+     "id": "dish-dakgaseumsalrijotto"
+    },
+    {
+     "label": "로제파스타",
+     "id": "dish-rojepaseuta"
+    },
+    {
+     "label": "근채류주먹밥",
+     "id": "dish-geunchaeryujumeokbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함초소금이 들어가는 요리",
+   "caption": "12개 중 12개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "닭가슴살리조또",
+     "밥 요리",
+     "2g"
+    ],
+    [
+     "로제파스타",
+     "한 그릇 요리",
+     "2g"
+    ],
+    [
+     "근채류주먹밥",
+     "밥 요리",
+     "2g"
+    ],
+    [
+     "토마토스프파스타",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "토마토소고기찜",
+     "반찬",
+     "1g"
+    ],
+    [
+     "코다리맑은찜",
+     "반찬",
+     "1g"
+    ],
+    [
+     "함초떡갈비",
+     "반찬",
+     "1g"
+    ],
+    [
+     "브로콜리스프",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "저염 동치미",
+     "반찬",
+     "2g"
+    ],
+    [
+     "계란만두&토마토소스",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "매실동치미",
+     "반찬",
+     "2g"
+    ],
+    [
+     "더덕비트물김치",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "9"
+    ],
+    [
+     "청양고추",
+     "3"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "함초",
+     "3"
+    ],
+    [
+     "흰후추",
+     "3"
+    ],
+    [
+     "청고추",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-dakgaseumsalrijotto",
+ "related": [
+  "ing-yangpa",
+  "ing-cheongyanggochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

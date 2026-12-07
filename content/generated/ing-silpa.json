@@ -1,0 +1,197 @@
+{
+ "id": "ing-silpa",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "silpa",
+ "title": "실파 들어가는 요리 17가지",
+ "title_key": "재료 실파",
+ "question": "실파는 어떤 요리에 쓰나요?",
+ "answer": "실파는 이 사이트의 식약처 레시피 970개 중 17개 요리에 들어갑니다. 주로 반찬에 쓰이고, 당근·홍고추와 자주 함께 쓰입니다.",
+ "keywords": [
+  "실파"
+ ],
+ "unique_keys": [
+  "ing:실파"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "실파",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "해산물 옥수수 오븐구이",
+     "id": "dish-haesanmul-oksusu-obeungui"
+    },
+    {
+     "label": "새우 속을 채운 리치와 감자튀김",
+     "id": "dish-saeu-sokeul-chaeun-richiwa-gamjatwigim"
+    },
+    {
+     "label": "호박 프리타타",
+     "id": "dish-hobak-peuritata"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "실파가 들어가는 요리",
+   "caption": "17개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "해산물 옥수수 오븐구이",
+     "반찬",
+     "2g"
+    ],
+    [
+     "새우 속을 채운 리치와 감자튀김",
+     "반찬",
+     "5g"
+    ],
+    [
+     "호박 프리타타",
+     "반찬",
+     "20g"
+    ],
+    [
+     "단호박 새우찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "다시마전",
+     "반찬",
+     "2g"
+    ],
+    [
+     "콜라비물김치",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "나박김치",
+     "반찬",
+     "5g"
+    ],
+    [
+     "전복영양밥과 부추양념장",
+     "밥 요리",
+     "2.5g"
+    ],
+    [
+     "바지락수제비볶음",
+     "반찬",
+     "5"
+    ],
+    [
+     "멸치 찹쌀양념 튀김",
+     "반찬",
+     "5g"
+    ],
+    [
+     "파프리카깍두기(어린이용)",
+     "반찬",
+     "0.5g"
+    ],
+    [
+     "오미자저염나박김치",
+     "반찬",
+     "1g"
+    ],
+    [
+     "굴 두부 국",
+     "국물 요리",
+     "2g"
+    ],
+    [
+     "낙지강회",
+     "반찬",
+     "30g"
+    ],
+    [
+     "알록달록 시금치 당근 수제비",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "15"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "당근",
+     "6"
+    ],
+    [
+     "홍고추",
+     "5"
+    ],
+    [
+     "밀가루",
+     "4"
+    ],
+    [
+     "고춧가루",
+     "4"
+    ],
+    [
+     "무",
+     "3"
+    ],
+    [
+     "콜라비",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-haesanmul-oksusu-obeungui",
+ "related": [
+  "ing-danggeun",
+  "ing-honggochu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

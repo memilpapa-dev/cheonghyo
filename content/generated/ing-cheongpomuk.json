@@ -1,0 +1,147 @@
+{
+ "id": "ing-cheongpomuk",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "cheongpomuk",
+ "title": "청포묵 들어가는 요리 5가지",
+ "title_key": "재료 청포묵",
+ "question": "청포묵은 어떤 요리에 쓰나요?",
+ "answer": "청포묵은 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 달걀·오이와 자주 함께 쓰입니다.",
+ "keywords": [
+  "청포묵"
+ ],
+ "unique_keys": [
+  "ing:청포묵"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "청포묵",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼색묵냉국",
+     "id": "dish-samsaekmuknaengguk"
+    },
+    {
+     "label": "오이냉국을 곁들인 오색쌈밥",
+     "id": "dish-oinaenggukeul-gyeotdeulin-osaekssambap"
+    },
+    {
+     "label": "콩가루비빔밥",
+     "id": "dish-konggarubibimbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "청포묵이 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼색묵냉국",
+     "국물 요리",
+     "50g"
+    ],
+    [
+     "오이냉국을 곁들인 오색쌈밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "콩가루비빔밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "닭가슴살청포묵비빔밥",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "탕평채",
+     "반찬",
+     "150g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "반찬",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "달걀",
+     "4"
+    ],
+    [
+     "오이",
+     "3"
+    ],
+    [
+     "숙주",
+     "2"
+    ],
+    [
+     "쌀",
+     "2"
+    ],
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "당근",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samsaekmuknaengguk",
+ "related": [
+  "ing-dalgyal",
+  "ing-oi"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,172 @@
+{
+ "id": "dish-silchioi-chojeolim",
+ "type": "dish",
+ "section": "food",
+ "slug": "silchioi-chojeolim",
+ "title": "실치오이 초절임 만드는 법과 재료",
+ "title_key": "실치오이 초절임",
+ "question": "실치오이 초절임은 어떻게 만드나요?",
+ "answer": "실치오이 초절임은 매실액·실치·오이로 끓여서 만드는 반찬입니다. 재료 4가지, 3단계이고 1인분 열량은 36.9kcal, 나트륨은 59.1mg입니다.",
+ "keywords": [
+  "실치오이 초절임",
+  "매실액",
+  "실치",
+  "오이"
+ ],
+ "unique_keys": [
+  "cookrcp01:145"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "매실액",
+     "id": "ing-maesilaek"
+    },
+    {
+     "label": "실치"
+    },
+    {
+     "label": "오이",
+     "id": "ing-oi"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "실치오이 초절임",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:145",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "매실액",
+     "10g(2작은술"
+    ],
+    [
+     "실치",
+     "40g(1컵"
+    ],
+    [
+     "식초",
+     "20g(1⅓큰술"
+    ],
+    [
+     "오이",
+     "80g(1/2개"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:145",
+   "items": [
+    "실치는 끓는 물에 데친다.",
+    "오이는 반달 모양으로 슬라이스하고 식초에 절인 후 물기를 제거하고 매실액을 넣는다.",
+    "데쳐낸 실치와 오이를 함께 버무려 완성한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:145",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "36.9",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "6.1",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "3",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "59.1",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "실치는 고칼슘 식품으로 뼈의 건강에 도움을 준다. 실치의 염분은 데쳐서 뺀 후에 사용하고 식초를 이용하여 신맛을 더한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "오이 짱아지 무침",
+     "오이, 매실액"
+    ],
+    [
+     "주꾸미돌나물무침",
+     "오이, 매실액"
+    ],
+    [
+     "떡갈비통치미국수",
+     "오이, 매실액"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-oi-jjangaji-muchim",
+ "related": [
+  "dish-jukkumidolnamulmuchim",
+  "dish-tteokgalbitongchimiguksu",
+  "ing-maesilaek"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:145"
+}

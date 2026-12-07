@@ -1,0 +1,195 @@
+{
+ "id": "dish-nurungjisangchusaelreodeu-yujadeuresing",
+ "type": "dish",
+ "section": "food",
+ "slug": "nurungjisangchusaelreodeu-yujadeuresing",
+ "title": "누룽지상추샐러드&유자드레싱 만드는 법과 재료",
+ "title_key": "누룽지상추샐러드&유자드레싱",
+ "question": "누룽지상추샐러드&유자드레싱은 어떻게 만드나요?",
+ "answer": "누룽지상추샐러드&유자드레싱은 누룽지·로메인상추·유자청으로 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 105.6kcal, 나트륨은 8.3mg입니다.",
+ "keywords": [
+  "누룽지상추샐러드&유자드레싱",
+  "누룽지",
+  "로메인상추",
+  "유자청"
+ ],
+ "unique_keys": [
+  "cookrcp01:3176"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "누룽지",
+     "id": "ing-nurungji"
+    },
+    {
+     "label": "로메인상추"
+    },
+    {
+     "label": "유자청",
+     "id": "ing-yujacheong"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "누룽지상추샐러드&유자드레싱",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3176",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "누룽지",
+     "5g"
+    ],
+    [
+     "로메인상추",
+     "7.5g"
+    ],
+    [
+     "유자청",
+     "7.5g"
+    ],
+    [
+     "식용유",
+     "500g"
+    ],
+    [
+     "올리브유",
+     "3.5g"
+    ],
+    [
+     "레몬즙",
+     "1g"
+    ],
+    [
+     "식초",
+     "1g"
+    ],
+    [
+     "후추",
+     "0.1g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3176",
+   "items": [
+    "로메인 상추를 한 입 크기로 썬다.",
+    "파프리카는 사방 0.3cm 크기로 썬다.",
+    "누룽지를 튀긴 후 으깬다.",
+    "유자청, 레몬즙, 올리브유, 식초, 후추를 섞어 드레싱을 만든다.",
+    "로메인 상추 위에 파프리카와 튀긴 누룽지를 고명으로 올린다.",
+    "드레싱을 얹어 낸다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3176",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "105.6",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "19.5",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.7",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "2.8",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "8.3",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "과일의 상큼한 맛과 튀긴 누룽지의 고소한 맛으로 싱거운 맛을 보완했어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "가지연어구이",
+     "올리브유, 유자청, 레몬즙"
+    ],
+    [
+     "치즈두부샐러드",
+     "유자청, 레몬즙, 올리브유"
+    ],
+    [
+     "유자샐러드라면",
+     "레몬즙, 유자청, 올리브유"
+    ],
+    [
+     "오징어와사비마요무침",
+     "유자청, 레몬즙"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gajiyeoneogui",
+ "related": [
+  "dish-chijeudubusaelreodeu",
+  "dish-yujasaelreodeuramyeon",
+  "ing-nurungji"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3176"
+}

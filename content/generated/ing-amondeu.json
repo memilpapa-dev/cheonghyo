@@ -1,0 +1,197 @@
+{
+ "id": "ing-amondeu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "amondeu",
+ "title": "아몬드 들어가는 요리 15가지",
+ "title_key": "재료 아몬드",
+ "question": "아몬드는 어떤 요리에 쓰나요?",
+ "answer": "아몬드는 이 사이트의 식약처 레시피 970개 중 15개 요리에 들어갑니다. 주로 반찬에 쓰이고, 땅콩·우유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "아몬드"
+ ],
+ "unique_keys": [
+  "ing:아몬드"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "아몬드",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "견과류통삼겹살찜",
+     "id": "dish-gyeongwaryutongsamgyeopsaljjim"
+    },
+    {
+     "label": "묵은지고등어와 새우말이꼬치",
+     "id": "dish-mukeunjigodeungeowa-saeumalikkochi"
+    },
+    {
+     "label": "아몬드치킨볼",
+     "id": "dish-amondeuchikinbol"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "아몬드가 들어가는 요리",
+   "caption": "15개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "견과류통삼겹살찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "묵은지고등어와 새우말이꼬치",
+     "반찬",
+     "20g"
+    ],
+    [
+     "아몬드치킨볼",
+     "반찬",
+     "5g"
+    ],
+    [
+     "단호박리조또",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "견과류문어떡갈비",
+     "반찬",
+     "3g"
+    ],
+    [
+     "닭고기또띠아",
+     "반찬",
+     "10g"
+    ],
+    [
+     "서양식 씨리얼(뮤즐리)",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "곤약 가스",
+     "한 그릇 요리",
+     "100g"
+    ],
+    [
+     "해산물샐러드와 미나리소스",
+     "반찬",
+     "5개"
+    ],
+    [
+     "칠곡석류국수",
+     "한 그릇 요리",
+     "4g(1작은술"
+    ],
+    [
+     "광어스테이크",
+     "반찬",
+     "20g"
+    ],
+    [
+     "커리향이 들어간 치킨샐러드 샌드위치",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "마늘드레싱을 곁들인 키위샐러드",
+     "반찬",
+     "10g(6알"
+    ],
+    [
+     "시금치 우유 소스와 그린매쉬드포테이토",
+     "반찬",
+     "2g(1알"
+    ],
+    [
+     "흑마늘견과류조림",
+     "반찬",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "10"
+    ],
+    [
+     "한 그릇 요리",
+     "4"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "땅콩",
+     "5"
+    ],
+    [
+     "우유",
+     "5"
+    ],
+    [
+     "호두",
+     "5"
+    ],
+    [
+     "오이",
+     "3"
+    ],
+    [
+     "파프리카",
+     "3"
+    ],
+    [
+     "밀가루",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gyeongwaryutongsamgyeopsaljjim",
+ "related": [
+  "ing-ttangkong",
+  "ing-uyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

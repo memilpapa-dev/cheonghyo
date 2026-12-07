@@ -1,0 +1,147 @@
+{
+ "id": "ing-jogae",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "jogae",
+ "title": "조개 들어가는 요리 5가지",
+ "title_key": "재료 조개",
+ "question": "조개는 어떤 요리에 쓰나요?",
+ "answer": "조개는 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 양파·새우와 자주 함께 쓰입니다.",
+ "keywords": [
+  "조개"
+ ],
+ "unique_keys": [
+  "ing:조개"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "조개",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "아귀나가사키조림",
+     "id": "dish-agwinagasakijorim"
+    },
+    {
+     "label": "로제소스라면",
+     "id": "dish-rojesoseuramyeon"
+    },
+    {
+     "label": "해산물리조또",
+     "id": "dish-haesanmulrijotto"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "조개가 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "아귀나가사키조림",
+     "반찬",
+     "30g"
+    ],
+    [
+     "로제소스라면",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "해산물리조또",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "조개크림파스타",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "해산물누들볶음",
+     "한 그릇 요리",
+     "30g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "3"
+    ],
+    [
+     "반찬",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "새우",
+     "4"
+    ],
+    [
+     "우유",
+     "3"
+    ],
+    [
+     "생크림",
+     "3"
+    ],
+    [
+     "파슬리가루",
+     "3"
+    ],
+    [
+     "홍합",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-agwinagasakijorim",
+ "related": [
+  "ing-yangpa",
+  "ing-saeu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

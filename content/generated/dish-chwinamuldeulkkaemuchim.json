@@ -1,0 +1,182 @@
+{
+ "id": "dish-chwinamuldeulkkaemuchim",
+ "type": "dish",
+ "section": "food",
+ "slug": "chwinamuldeulkkaemuchim",
+ "title": "취나물들깨무침 만드는 법과 재료",
+ "title_key": "취나물들깨무침",
+ "question": "취나물들깨무침은 어떻게 만드나요?",
+ "answer": "취나물들깨무침은 참취·다진파·들기름으로 만드는 반찬입니다. 재료 7가지, 6단계이고 1인분 열량은 83.4kcal, 나트륨은 256.1mg입니다.",
+ "keywords": [
+  "취나물들깨무침",
+  "참취",
+  "다진파",
+  "들기름"
+ ],
+ "unique_keys": [
+  "cookrcp01:768"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "참취"
+    },
+    {
+     "label": "다진파",
+     "id": "ing-dajinpa"
+    },
+    {
+     "label": "들기름",
+     "id": "ing-deulgireum"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "취나물들깨무침",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:768",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "참취",
+     "70g"
+    ],
+    [
+     "간장",
+     "1.5g"
+    ],
+    [
+     "소금",
+     "0.5g"
+    ],
+    [
+     "다진 파",
+     "2.25g"
+    ],
+    [
+     "다진 마늘",
+     "1g"
+    ],
+    [
+     "들기름",
+     "3g"
+    ],
+    [
+     "거피들깨가루",
+     "6g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:768",
+   "items": [
+    "취나물을 끓는 물에 살짝 데친다.",
+    "데친 취나물은 찬물에 헹군다.",
+    "취나물을 가볍게 짜서 물기를 제거하고 5cm 길이로 자른다.",
+    "나머지 재료를 모두 섞어 양념장을 준비한다.",
+    "볼에 취나물을 담고 양념장을 넣어 조물조물 무쳐낸다.",
+    "무쳐낸 나물을 그릇에 담아 마무리한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:768",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "83.4",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "5.5",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "3.5",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "5.7",
+     "6.2",
+     "비슷"
+    ],
+    [
+     "나트륨(mg)",
+     "256.1",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "어린 취나물은 줄기째 쓰고 늙은 취나물은 줄기를 제거하고 잎만 사용한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "냉머위들깨나물",
+     "들기름, 다진파"
+    ],
+    [
+     "버섯콩불고기",
+     "들기름, 다진파"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-naengmeowideulkkaenamul",
+ "related": [
+  "dish-beoseotkongbulgogi",
+  "ing-dajinpa"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:768"
+}

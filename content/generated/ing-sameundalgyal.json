@@ -1,0 +1,152 @@
+{
+ "id": "ing-sameundalgyal",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "sameundalgyal",
+ "title": "삶은달걀 들어가는 요리 6가지",
+ "title_key": "재료 삶은달걀",
+ "question": "삶은달걀은 어떤 요리에 쓰나요?",
+ "answer": "삶은달걀은 이 사이트의 식약처 레시피 970개 중 6개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 마요네즈·피클와 자주 함께 쓰입니다.",
+ "keywords": [
+  "삶은달걀"
+ ],
+ "unique_keys": [
+  "ing:삶은달걀"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "삶은달걀",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "샐러드돈가스",
+     "id": "dish-saelreodeudongaseu"
+    },
+    {
+     "label": "깻잎장아찌롤",
+     "id": "dish-kkaetipjangajjirol"
+    },
+    {
+     "label": "깻잎장아찌롤",
+     "id": "dish-kkaetipjangajjirol-776"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "삶은달걀이 들어가는 요리",
+   "caption": "6개 중 6개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "샐러드돈가스",
+     "반찬",
+     "50g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "60g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "60g"
+    ],
+    [
+     "클럽 샌드위치",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "생선까스&타르타르소스",
+     "반찬",
+     "1/2개"
+    ],
+    [
+     "토마토 비빔국수",
+     "한 그릇 요리",
+     "1개"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "2"
+    ],
+    [
+     "반찬",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "마요네즈",
+     "5"
+    ],
+    [
+     "피클",
+     "3"
+    ],
+    [
+     "쌀",
+     "2"
+    ],
+    [
+     "깻잎장아찌",
+     "2"
+    ],
+    [
+     "김",
+     "2"
+    ],
+    [
+     "새싹",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-saelreodeudongaseu",
+ "related": [
+  "ing-mayonejeu",
+  "ing-pikeul"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

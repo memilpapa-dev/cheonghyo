@@ -1,0 +1,149 @@
+{
+ "id": "ing-yeongyeoja",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "yeongyeoja",
+ "title": "연겨자 들어가는 요리 7가지",
+ "title_key": "재료 연겨자",
+ "question": "연겨자는 어떤 요리에 쓰나요?",
+ "answer": "연겨자는 이 사이트의 식약처 레시피 970개 중 7개 요리에 들어갑니다. 주로 반찬에 쓰이고, 파프리카·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "연겨자"
+ ],
+ "unique_keys": [
+  "ing:연겨자"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "연겨자",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "차돌박이볶음",
+     "id": "dish-chadolbakibokeum"
+    },
+    {
+     "label": "과일겨자채",
+     "id": "dish-gwailgyeojachae"
+    },
+    {
+     "label": "함초소고기말이",
+     "id": "dish-hamchosogogimali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "연겨자가 들어가는 요리",
+   "caption": "7개 중 7개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "차돌박이볶음",
+     "반찬",
+     "5g"
+    ],
+    [
+     "과일겨자채",
+     "반찬",
+     "1.25g"
+    ],
+    [
+     "함초소고기말이",
+     "반찬",
+     "10g"
+    ],
+    [
+     "코다리맑은찜",
+     "반찬",
+     "7g"
+    ],
+    [
+     "초계샐러드",
+     "반찬",
+     "15g"
+    ],
+    [
+     "무오색쌈",
+     "반찬",
+     "0.28g"
+    ],
+    [
+     "두부선과 저나트륨 겨자 간장소스",
+     "반찬",
+     "0.5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "파프리카",
+     "2"
+    ],
+    [
+     "양파",
+     "2"
+    ],
+    [
+     "배",
+     "2"
+    ],
+    [
+     "함초",
+     "2"
+    ],
+    [
+     "달걀",
+     "2"
+    ],
+    [
+     "오이",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-chadolbakibokeum",
+ "related": [
+  "ing-papeurika",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

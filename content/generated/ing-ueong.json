@@ -1,0 +1,196 @@
+{
+ "id": "ing-ueong",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "ueong",
+ "title": "우엉 들어가는 요리 14가지",
+ "title_key": "재료 우엉",
+ "question": "우엉은 어떤 요리에 쓰나요?",
+ "answer": "우엉은 이 사이트의 식약처 레시피 970개 중 14개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·들기름와 자주 함께 쓰입니다.",
+ "keywords": [
+  "우엉"
+ ],
+ "unique_keys": [
+  "ing:우엉"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "우엉",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "청국장볶음밥",
+     "id": "dish-cheonggukjangbokeumbap"
+    },
+    {
+     "label": "코다리 뿌리채소 들깨탕",
+     "id": "dish-kodari-ppurichaeso-deulkkaetang"
+    },
+    {
+     "label": "뿌리채소두부선",
+     "id": "dish-ppurichaesodubuseon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "우엉이 들어가는 요리",
+   "caption": "14개 중 14개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "청국장볶음밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "코다리 뿌리채소 들깨탕",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "뿌리채소두부선",
+     "반찬",
+     "30g"
+    ],
+    [
+     "채소초밥",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "근채류주먹밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "해물볶음밥",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "장어찜",
+     "반찬",
+     "25g"
+    ],
+    [
+     "장어구이",
+     "반찬",
+     "60g"
+    ],
+    [
+     "오! 푸룻한 뿌리채소",
+     "반찬",
+     "25g"
+    ],
+    [
+     "먹물소스를 곁들인 토마토피클",
+     "반찬",
+     "50g"
+    ],
+    [
+     "버섯 들깨탕",
+     "국물 요리",
+     "15g"
+    ],
+    [
+     "미역 조랭이 떡국",
+     "국물 요리",
+     "20g"
+    ],
+    [
+     "유부 우엉 잡채",
+     "반찬",
+     "20g"
+    ],
+    [
+     "우엉들깨무침",
+     "반찬",
+     "25g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ],
+    [
+     "밥 요리",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "들기름",
+     "5"
+    ],
+    [
+     "연근",
+     "4"
+    ],
+    [
+     "쌀",
+     "3"
+    ],
+    [
+     "감자",
+     "3"
+    ],
+    [
+     "당근",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-cheonggukjangbokeumbap",
+ "related": [
+  "ing-yangpa",
+  "ing-deulgireum"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

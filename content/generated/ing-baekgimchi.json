@@ -1,0 +1,158 @@
+{
+ "id": "ing-baekgimchi",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "baekgimchi",
+ "title": "백김치 들어가는 요리 8가지",
+ "title_key": "재료 백김치",
+ "question": "백김치는 어떤 요리에 쓰나요?",
+ "answer": "백김치는 이 사이트의 식약처 레시피 970개 중 8개 요리에 들어갑니다. 주로 반찬에 쓰이고, 고구마·우유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "백김치"
+ ],
+ "unique_keys": [
+  "ing:백김치"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "백김치",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "백김치닭살샐러드",
+     "id": "dish-baekgimchidaksalsaelreodeu"
+    },
+    {
+     "label": "장어구이",
+     "id": "dish-jangeogui"
+    },
+    {
+     "label": "백김치주꾸미샐러드",
+     "id": "dish-baekgimchijukkumisaelreodeu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "백김치가 들어가는 요리",
+   "caption": "8개 중 8개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "백김치닭살샐러드",
+     "반찬",
+     "100g"
+    ],
+    [
+     "장어구이",
+     "반찬",
+     "25g"
+    ],
+    [
+     "백김치주꾸미샐러드",
+     "반찬",
+     "100g"
+    ],
+    [
+     "닭가슴살카나페",
+     "반찬",
+     "40g"
+    ],
+    [
+     "곤약 백김치 말이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "족발수육",
+     "반찬",
+     "50g"
+    ],
+    [
+     "곤약백김치말이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "백김치콩비지찌개",
+     "국물 요리",
+     "100g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "7"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "고구마",
+     "2"
+    ],
+    [
+     "우유",
+     "2"
+    ],
+    [
+     "발사믹식초",
+     "2"
+    ],
+    [
+     "월계수잎",
+     "2"
+    ],
+    [
+     "통후추",
+     "2"
+    ],
+    [
+     "양상추",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-baekgimchidaksalsaelreodeu",
+ "related": [
+  "ing-goguma",
+  "ing-uyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

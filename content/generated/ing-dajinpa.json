@@ -1,0 +1,201 @@
+{
+ "id": "ing-dajinpa",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "dajinpa",
+ "title": "다진파 들어가는 요리 46가지",
+ "title_key": "재료 다진파",
+ "question": "다진파는 어떤 요리에 쓰나요?",
+ "answer": "다진파는 이 사이트의 식약처 레시피 970개 중 46개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·고춧가루와 자주 함께 쓰입니다.",
+ "keywords": [
+  "다진파"
+ ],
+ "unique_keys": [
+  "ing:다진파"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "다진파",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "나가사키부대찌개",
+     "id": "dish-nagasakibudaejjigae"
+    },
+    {
+     "label": "버섯콩불고기",
+     "id": "dish-beoseotkongbulgogi"
+    },
+    {
+     "label": "삼색소고기만두",
+     "id": "dish-samsaeksogogimandu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "다진파가 들어가는 요리",
+   "caption": "46개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "나가사키부대찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "버섯콩불고기",
+     "반찬",
+     "5g"
+    ],
+    [
+     "삼색소고기만두",
+     "반찬",
+     "20g"
+    ],
+    [
+     "맑은부대찌개",
+     "국물 요리",
+     "10g"
+    ],
+    [
+     "라면월남쌈튀김",
+     "반찬",
+     "5g"
+    ],
+    [
+     "쇠고기표고찜",
+     "반찬",
+     "1g"
+    ],
+    [
+     "돼지수육맑은전골",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "곤약잡채",
+     "반찬",
+     "2g"
+    ],
+    [
+     "과일갈비찜",
+     "반찬",
+     "10g"
+    ],
+    [
+     "멸치 전복 저염국수",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "채소비빔밥",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "홍합 쌀옹심이국",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "들깨삼겹살과 참외쌈장",
+     "반찬",
+     "1ts"
+    ],
+    [
+     "해초갈비찜",
+     "반찬",
+     "5g"
+    ],
+    [
+     "불고기덮밥",
+     "밥 요리",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "26"
+    ],
+    [
+     "국물 요리",
+     "8"
+    ],
+    [
+     "한 그릇 요리",
+     "7"
+    ],
+    [
+     "밥 요리",
+     "5"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "20"
+    ],
+    [
+     "고춧가루",
+     "11"
+    ],
+    [
+     "당근",
+     "11"
+    ],
+    [
+     "저염간장",
+     "9"
+    ],
+    [
+     "홍고추",
+     "9"
+    ],
+    [
+     "달걀",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-nagasakibudaejjigae",
+ "related": [
+  "ing-yangpa",
+  "ing-gochutgaru"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

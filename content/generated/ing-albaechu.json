@@ -1,0 +1,172 @@
+{
+ "id": "ing-albaechu",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "albaechu",
+ "title": "알배추 들어가는 요리 10가지",
+ "title_key": "재료 알배추",
+ "question": "알배추는 어떤 요리에 쓰나요?",
+ "answer": "알배추는 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·꿀와 자주 함께 쓰입니다.",
+ "keywords": [
+  "알배추"
+ ],
+ "unique_keys": [
+  "ing:알배추"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "알배추",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "소고기찜과 검은콩수제비",
+     "id": "dish-sogogijjimgwa-geomeunkongsujebi"
+    },
+    {
+     "label": "토마토 해물누룽지탕",
+     "id": "dish-tomato-haemulnurungjitang"
+    },
+    {
+     "label": "베이컨밀푀유",
+     "id": "dish-beikeonmilpoeyu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "알배추가 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "소고기찜과 검은콩수제비",
+     "한 그릇 요리",
+     "½개"
+    ],
+    [
+     "토마토 해물누룽지탕",
+     "국물 요리",
+     "40g"
+    ],
+    [
+     "베이컨밀푀유",
+     "국물 요리",
+     "8장(200g"
+    ],
+    [
+     "토마토제철나물 샐러드",
+     "반찬",
+     "30g"
+    ],
+    [
+     "배추겉절이",
+     "반찬",
+     "23g"
+    ],
+    [
+     "통삼겹맥적구이",
+     "반찬",
+     "35g"
+    ],
+    [
+     "두가지묵샐러드",
+     "반찬",
+     "20g"
+    ],
+    [
+     "함초김치",
+     "반찬",
+     "50g"
+    ],
+    [
+     "무염 겉절이",
+     "반찬",
+     "50g"
+    ],
+    [
+     "토마토맑은장국",
+     "국물 요리",
+     "25g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "6"
+    ],
+    [
+     "국물 요리",
+     "3"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "5"
+    ],
+    [
+     "꿀",
+     "3"
+    ],
+    [
+     "맛간장",
+     "3"
+    ],
+    [
+     "레몬즙",
+     "3"
+    ],
+    [
+     "팽이버섯",
+     "3"
+    ],
+    [
+     "무",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-sogogijjimgwa-geomeunkongsujebi",
+ "related": [
+  "ing-yangpa",
+  "ing-kkul"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

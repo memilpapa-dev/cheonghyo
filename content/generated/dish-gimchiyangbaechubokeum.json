@@ -1,0 +1,199 @@
+{
+ "id": "dish-gimchiyangbaechubokeum",
+ "type": "dish",
+ "section": "food",
+ "slug": "gimchiyangbaechubokeum",
+ "title": "김치양배추볶음 만드는 법과 재료",
+ "title_key": "김치양배추볶음",
+ "question": "김치양배추볶음은 어떻게 만드나요?",
+ "answer": "김치양배추볶음은 배추김치·양배추·양파로 볶아서 만드는 반찬입니다. 재료 9가지, 6단계이고 1인분 열량은 34.2kcal, 나트륨은 159.3mg입니다.",
+ "keywords": [
+  "김치양배추볶음",
+  "배추김치",
+  "양배추",
+  "양파"
+ ],
+ "unique_keys": [
+  "cookrcp01:3000"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "배추김치"
+    },
+    {
+     "label": "양배추",
+     "id": "ing-yangbaechu"
+    },
+    {
+     "label": "양파",
+     "id": "ing-yangpa"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "김치양배추볶음",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3000",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "배추김치",
+     "18g"
+    ],
+    [
+     "양배추",
+     "15g"
+    ],
+    [
+     "양파",
+     "10g"
+    ],
+    [
+     "대파",
+     "1g"
+    ],
+    [
+     "간장",
+     "0.2g"
+    ],
+    [
+     "보리새우",
+     "0.1g"
+    ],
+    [
+     "마늘",
+     "0.5g"
+    ],
+    [
+     "흑임자",
+     "0.1g"
+    ],
+    [
+     "들기름",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3000",
+   "items": [
+    "배추김치는 양념을 헹궈내 짠맛을 제거한 뒤 채 썬다.",
+    "양배추, 양파는 곱게 채 썰고 대파는 어슷썬다.",
+    "보리새우와 마늘은 곱게 간다.",
+    "팬에 들기름을 두르고 김치를 볶다가 양배추와 양파를 넣고 볶는다.",
+    "양배추의 숨이 죽으면 간장과 3을 넣어 간을 한다.",
+    "흑임자를 뿌린다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3000",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "34.2",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "2.8",
+     "11.5",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "0.9",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "2.2",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "159.3",
+     "176.1",
+     "비슷"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "소금대신 보리새우를 갈아 이용해 간을 맞췄어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "돈불고기 파인애플볶음",
+     "양배추, 양파"
+    ],
+    [
+     "고구마순나물",
+     "양파, 흑임자"
+    ],
+    [
+     "코울슬로샐러드",
+     "양배추, 양파"
+    ],
+    [
+     "애호박들깨볶음",
+     "양파, 들기름"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-donbulgogi-painaepeulbokeum",
+ "related": [
+  "dish-gogumasunnamul",
+  "dish-koulseulrosaelreodeu",
+  "ing-yangbaechu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3000"
+}

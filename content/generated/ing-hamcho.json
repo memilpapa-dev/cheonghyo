@@ -1,0 +1,176 @@
+{
+ "id": "ing-hamcho",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "hamcho",
+ "title": "함초 들어가는 요리 10가지",
+ "title_key": "재료 함초",
+ "question": "함초는 어떤 요리에 쓰나요?",
+ "answer": "함초는 이 사이트의 식약처 레시피 970개 중 10개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·무와 자주 함께 쓰입니다.",
+ "keywords": [
+  "함초"
+ ],
+ "unique_keys": [
+  "ing:함초"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "함초",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "삼계부대찌개",
+     "id": "dish-samgyebudaejjigae"
+    },
+    {
+     "label": "채소비빔밥",
+     "id": "dish-chaesobibimbap"
+    },
+    {
+     "label": "함초소고기말이",
+     "id": "dish-hamchosogogimali"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함초가 들어가는 요리",
+   "caption": "10개 중 10개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "삼계부대찌개",
+     "국물 요리",
+     "20g"
+    ],
+    [
+     "채소비빔밥",
+     "밥 요리",
+     "25g"
+    ],
+    [
+     "함초소고기말이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "함초 냉이 국수",
+     "한 그릇 요리",
+     "3g(1/2작은술"
+    ],
+    [
+     "코다리맑은찜",
+     "반찬",
+     "25g"
+    ],
+    [
+     "함초떡갈비",
+     "반찬",
+     "30g"
+    ],
+    [
+     "황태두부무국",
+     "국물 요리",
+     "25g"
+    ],
+    [
+     "저염 동치미",
+     "반찬",
+     "25g"
+    ],
+    [
+     "함초김치",
+     "반찬",
+     "25g"
+    ],
+    [
+     "함초타락죽",
+     "밥 요리",
+     "15g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "5"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "6"
+    ],
+    [
+     "무",
+     "5"
+    ],
+    [
+     "흰후추",
+     "4"
+    ],
+    [
+     "청고추",
+     "3"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "함초소금",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-samgyebudaejjigae",
+ "related": [
+  "ing-yangpa",
+  "ing-mu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,188 @@
+{
+ "id": "dish-ojingeotwigim-ttalgijjaem",
+ "type": "dish",
+ "section": "food",
+ "slug": "ojingeotwigim-ttalgijjaem",
+ "title": "오징어튀김&딸기쨈 만드는 법과 재료",
+ "title_key": "오징어튀김&딸기쨈",
+ "question": "오징어튀김&딸기쨈은 어떻게 만드나요?",
+ "answer": "오징어튀김&딸기쨈은 오징어·밀가루·달걀로 튀겨서 만드는 반찬입니다. 재료 6가지, 6단계이고 1인분 열량은 591.6kcal, 나트륨은 135.9mg입니다.",
+ "keywords": [
+  "오징어튀김&딸기쨈",
+  "오징어",
+  "밀가루",
+  "달걀"
+ ],
+ "unique_keys": [
+  "cookrcp01:3086"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "오징어",
+     "id": "ing-ojingeo"
+    },
+    {
+     "label": "밀가루",
+     "id": "ing-milgaru"
+    },
+    {
+     "label": "달걀",
+     "id": "ing-dalgyal"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "오징어튀김&딸기쨈",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:3086",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "오징어",
+     "35g"
+    ],
+    [
+     "밀가루",
+     "70g"
+    ],
+    [
+     "물",
+     "50g"
+    ],
+    [
+     "계란",
+     "32.5g 후추 0.1g"
+    ],
+    [
+     "식용유",
+     "500g"
+    ],
+    [
+     "딸기쨈",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:3086",
+   "items": [
+    "오징어를 먹기 좋은 크기로 썬다.",
+    "오징어를 살짝 데친 후 물기를 제거한다.",
+    "밀가루에 물, 계란, 후추를 넣어 튀김반죽을 만든다.",
+    "오징어에 튀김 반죽을 묻혀 식용유에 튀긴다.",
+    "키친타올에 올려 기름을 제거한다.",
+    "딸기잼과 같이 곁들여 낸다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:3086",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "591.6",
+     "175",
+     "많은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "39.6",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "17",
+     "10.1",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "40.6",
+     "6.2",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "135.9",
+     "176.1",
+     "적은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "초간장 대신 딸기잼으로 소스를 대체했어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "오징어말이 케첩조림",
+     "오징어, 달걀, 밀가루"
+    ],
+    [
+     "오징어 가라아게&칠리소스",
+     "오징어, 밀가루"
+    ],
+    [
+     "닭순대",
+     "달걀, 밀가루"
+    ],
+    [
+     "양송이구이",
+     "달걀, 밀가루"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-ojingeomali-kecheopjorim",
+ "related": [
+  "dish-ojingeo-garaage-chilrisoseu",
+  "dish-daksundae",
+  "ing-ojingeo"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:3086"
+}

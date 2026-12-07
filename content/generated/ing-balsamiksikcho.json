@@ -1,0 +1,201 @@
+{
+ "id": "ing-balsamiksikcho",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "balsamiksikcho",
+ "title": "발사믹식초 들어가는 요리 18가지",
+ "title_key": "재료 발사믹식초",
+ "question": "발사믹식초는 어떤 요리에 쓰나요?",
+ "answer": "발사믹식초는 이 사이트의 식약처 레시피 970개 중 18개 요리에 들어갑니다. 주로 반찬에 쓰이고, 올리브유·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "발사믹식초"
+ ],
+ "unique_keys": [
+  "ing:발사믹식초"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "발사믹식초",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "김말이두부스테이크",
+     "id": "dish-gimmalidubuseuteikeu"
+    },
+    {
+     "label": "관자해장국",
+     "id": "dish-gwanjahaejangguk"
+    },
+    {
+     "label": "바비큐리조또",
+     "id": "dish-babikyurijotto"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "발사믹식초가 들어가는 요리",
+   "caption": "18개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "김말이두부스테이크",
+     "반찬",
+     "15g"
+    ],
+    [
+     "관자해장국",
+     "국물 요리",
+     "13g"
+    ],
+    [
+     "바비큐리조또",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "계란숙샐러드",
+     "반찬",
+     "15g"
+    ],
+    [
+     "웰빙꼬치",
+     "반찬",
+     "100g"
+    ],
+    [
+     "니고랭",
+     "한 그릇 요리",
+     "1g"
+    ],
+    [
+     "백김치닭살샐러드",
+     "반찬",
+     "20g"
+    ],
+    [
+     "유자 대구조림",
+     "반찬",
+     "10g(2작은술"
+    ],
+    [
+     "함초떡갈비",
+     "반찬",
+     "30g"
+    ],
+    [
+     "장어구이",
+     "반찬",
+     "30g"
+    ],
+    [
+     "돼지고기 수육 부추부침",
+     "반찬",
+     "10g"
+    ],
+    [
+     "곤약 가스",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "스테이크 샐러드",
+     "반찬",
+     "4g"
+    ],
+    [
+     "카레감자전",
+     "반찬",
+     "30g"
+    ],
+    [
+     "연두부 토마토",
+     "한 그릇 요리",
+     "5g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "13"
+    ],
+    [
+     "한 그릇 요리",
+     "3"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "올리브유",
+     "8"
+    ],
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "방울토마토",
+     "5"
+    ],
+    [
+     "통후추",
+     "5"
+    ],
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "흰후추",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gimmalidubuseuteikeu",
+ "related": [
+  "ing-olribeuyu",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

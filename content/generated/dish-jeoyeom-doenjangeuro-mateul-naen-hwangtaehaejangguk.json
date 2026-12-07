@@ -1,0 +1,189 @@
+{
+ "id": "dish-jeoyeom-doenjangeuro-mateul-naen-hwangtaehaejangguk",
+ "type": "dish",
+ "section": "food",
+ "slug": "jeoyeom-doenjangeuro-mateul-naen-hwangtaehaejangguk",
+ "title": "저염 된장으로 맛을 낸 황태해장국 만드는 법과 재료",
+ "title_key": "저염 된장으로 맛을 낸 황태해장국",
+ "question": "저염 된장으로 맛을 낸 황태해장국은 어떻게 만드나요?",
+ "answer": "저염 된장으로 맛을 낸 황태해장국은 황태·콩나물·무로 끓여서 만드는 국물 요리입니다. 재료 7가지, 3단계이고 1인분 열량은 100kcal, 나트륨은 361mg입니다.",
+ "keywords": [
+  "저염 된장으로 맛을 낸 황태해장국",
+  "황태",
+  "콩나물",
+  "무"
+ ],
+ "unique_keys": [
+  "cookrcp01:36"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "황태",
+     "id": "ing-hwangtae"
+    },
+    {
+     "label": "콩나물",
+     "id": "ing-kongnamul"
+    },
+    {
+     "label": "무",
+     "id": "ing-mu"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "저염 된장으로 맛을 낸 황태해장국",
+     "me": true
+    },
+    {
+     "label": "국물 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:36",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "황태",
+     "채) 15g(10개"
+    ],
+    [
+     "콩나물",
+     "30g(1/6봉지"
+    ],
+    [
+     "무",
+     "30g(5×3×2cm"
+    ],
+    [
+     "저염된장",
+     "10g(2작은술"
+    ],
+    [
+     "물",
+     "300ml(1½컵"
+    ],
+    [
+     "청양고추",
+     "5g(1/2개"
+    ],
+    [
+     "다진 마늘",
+     "2g(1/3작은술"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:36",
+   "items": [
+    "황태는 손질하여 물에 헹궈 건져 놓고 콩나물은 다듬어 씻고 청양고추는 어슷썰기 한다.",
+    "냄비에 물을 붓고 황태와 무를 넣고 끓인 후 육수에서 물을 건져내고 저염 된장을 푼다.",
+    "콩나물, 다진 마늘, 청양고추를 넣고 뚜껑을 덮어 김이 나게 끓 여준다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 국물 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 국물 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:36",
+   "columns": [
+    "성분",
+    "이 요리",
+    "국물 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "100",
+     "120.3",
+     "비슷"
+    ],
+    [
+     "탄수화물(g)",
+     "12",
+     "5.3",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "13",
+     "5.3",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "0",
+     "1.7",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "361",
+     "280.4",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "황태해장국을 조리할 때 소금 대신 저염된장을 사용하면 덜 짜고 감칠맛 나는 황태해장국을 맛 볼 수 있어요. 황태는 빛이 누렇고 살이 연한 것이 좋은 상품이며, 황태는 냉동실에 보관하거나 잘 밀봉하여 건조하고 서늘한 곳에 보관하는 것이 좋아요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "부대된장찌개",
+     "무, 저염된장, 청양고추"
+    ],
+    [
+     "대구지리탕",
+     "청양고추, 콩나물, 무"
+    ],
+    [
+     "양지해장국",
+     "청양고추, 콩나물"
+    ],
+    [
+     "바지락 맑은국",
+     "청양고추, 무"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-budaedoenjangjjigae",
+ "related": [
+  "dish-daegujiritang",
+  "dish-yangjihaejangguk",
+  "ing-hwangtae"
+ ],
+ "brand_relation": "none",
+ "category": "국&찌개",
+ "status": "draft",
+ "generated_from": "cookrcp01:36"
+}

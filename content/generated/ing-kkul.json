@@ -1,0 +1,197 @@
+{
+ "id": "ing-kkul",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "kkul",
+ "title": "꿀 들어가는 요리 50가지",
+ "title_key": "재료 꿀",
+ "question": "꿀은 어떤 요리에 쓰나요?",
+ "answer": "꿀은 이 사이트의 식약처 레시피 970개 중 50개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·올리브유와 자주 함께 쓰입니다.",
+ "keywords": [
+  "꿀"
+ ],
+ "unique_keys": [
+  "ing:꿀"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "꿀",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "소고기찜과 검은콩수제비",
+     "id": "dish-sogogijjimgwa-geomeunkongsujebi"
+    },
+    {
+     "label": "참치비빔밥롤",
+     "id": "dish-chamchibibimbaprol"
+    },
+    {
+     "label": "닭봉주먹밥",
+     "id": "dish-dakbongjumeokbap"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "꿀이 들어가는 요리",
+   "caption": "50개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "소고기찜과 검은콩수제비",
+     "한 그릇 요리",
+     "1Ts"
+    ],
+    [
+     "참치비빔밥롤",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "닭봉주먹밥",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "연어주먹밥튀김",
+     "밥 요리",
+     "10g"
+    ],
+    [
+     "닭가슴살샌드스테이크",
+     "반찬",
+     "30g"
+    ],
+    [
+     "콩고기샐러드",
+     "반찬",
+     "5g"
+    ],
+    [
+     "닭강정",
+     "반찬",
+     "10g"
+    ],
+    [
+     "양배추롤",
+     "반찬",
+     "10g"
+    ],
+    [
+     "과일겨자채",
+     "반찬",
+     "3.5g"
+    ],
+    [
+     "니고랭",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "순창 고추장 두부강정",
+     "반찬",
+     "15g"
+    ],
+    [
+     "간장곤약볶음국수",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "토마토제철나물 샐러드",
+     "반찬",
+     "15g"
+    ],
+    [
+     "오렌지마리네이드 돼지고기",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "버섯구이와 두부타르타르 소스",
+     "반찬",
+     "2g(1/3작은술"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "35"
+    ],
+    [
+     "한 그릇 요리",
+     "10"
+    ],
+    [
+     "밥 요리",
+     "5"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "15"
+    ],
+    [
+     "올리브유",
+     "14"
+    ],
+    [
+     "레몬즙",
+     "13"
+    ],
+    [
+     "당근",
+     "10"
+    ],
+    [
+     "사과",
+     "8"
+    ],
+    [
+     "두부",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-sogogijjimgwa-geomeunkongsujebi",
+ "related": [
+  "ing-yangpa",
+  "ing-olribeuyu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

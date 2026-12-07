@@ -1,0 +1,158 @@
+{
+ "id": "ing-saessak",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "saessak",
+ "title": "새싹 들어가는 요리 8가지",
+ "title_key": "재료 새싹",
+ "question": "새싹은 어떤 요리에 쓰나요?",
+ "answer": "새싹은 이 사이트의 식약처 레시피 970개 중 8개 요리에 들어갑니다. 주로 밥 요리에 쓰이고, 쌀·깻잎장아찌와 자주 함께 쓰입니다.",
+ "keywords": [
+  "새싹"
+ ],
+ "unique_keys": [
+  "ing:새싹"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "새싹",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "깻잎장아찌롤",
+     "id": "dish-kkaetipjangajjirol"
+    },
+    {
+     "label": "꽁치채소말이",
+     "id": "dish-kkongchichaesomali"
+    },
+    {
+     "label": "깻잎장아찌롤",
+     "id": "dish-kkaetipjangajjirol-776"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "새싹이 들어가는 요리",
+   "caption": "8개 중 8개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "꽁치채소말이",
+     "반찬",
+     "8g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "겨자아욱쌈밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "먹물소스를 곁들인 토마토피클",
+     "반찬",
+     "10g"
+    ],
+    [
+     "닭가슴살카나페",
+     "반찬",
+     "1g"
+    ],
+    [
+     "연어비트 절임샐러드",
+     "반찬",
+     "20g"
+    ],
+    [
+     "와사비 연어초밥",
+     "밥 요리",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "밥 요리",
+     "4"
+    ],
+    [
+     "반찬",
+     "4"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "쌀",
+     "3"
+    ],
+    [
+     "깻잎장아찌",
+     "2"
+    ],
+    [
+     "김",
+     "2"
+    ],
+    [
+     "밥밑간참기름",
+     "2"
+    ],
+    [
+     "허브타르타르드레싱양파",
+     "2"
+    ],
+    [
+     "피클",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-kkaetipjangajjirol",
+ "related": [
+  "ing-ssal",
+  "ing-gim"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

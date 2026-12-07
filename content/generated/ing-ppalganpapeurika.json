@@ -1,0 +1,197 @@
+{
+ "id": "ing-ppalganpapeurika",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "ppalganpapeurika",
+ "title": "빨간파프리카 들어가는 요리 21가지",
+ "title_key": "재료 빨간파프리카",
+ "question": "빨간파프리카는 어떤 요리에 쓰나요?",
+ "answer": "빨간파프리카는 이 사이트의 식약처 레시피 970개 중 21개 요리에 들어갑니다. 주로 반찬에 쓰이고, 노란파프리카·양파와 자주 함께 쓰입니다.",
+ "keywords": [
+  "빨간파프리카"
+ ],
+ "unique_keys": [
+  "ing:빨간파프리카"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "빨간파프리카",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "채소말이와 고구마가지구이",
+     "id": "dish-chaesomaliwa-gogumagajigui"
+    },
+    {
+     "label": "양배추롤",
+     "id": "dish-yangbaechurol-536"
+    },
+    {
+     "label": "고추장 가스파초 물쫄면",
+     "id": "dish-gochujang-gaseupacho-muljjolmyeon"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "빨간파프리카가 들어가는 요리",
+   "caption": "21개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "채소말이와 고구마가지구이",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "양배추롤",
+     "반찬",
+     "20g"
+    ],
+    [
+     "고추장 가스파초 물쫄면",
+     "한 그릇 요리",
+     "60g"
+    ],
+    [
+     "베이컨 가지 말이",
+     "반찬",
+     "50g(1/2개"
+    ],
+    [
+     "파인애플볶음밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "미니버섯탕수",
+     "반찬",
+     "20g"
+    ],
+    [
+     "구운채소와 간장레몬 소스",
+     "반찬",
+     "3g(3×1cm"
+    ],
+    [
+     "해산물누들볶음",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "유자 대구조림",
+     "반찬",
+     "10g(1/10개"
+    ],
+    [
+     "곤약냉면",
+     "한 그릇 요리",
+     "20g"
+    ],
+    [
+     "딸기소스닭가슴살채소무침",
+     "반찬",
+     "3g"
+    ],
+    [
+     "탕평채",
+     "반찬",
+     "20g"
+    ],
+    [
+     "주꾸미돌나물무침",
+     "반찬",
+     "5g"
+    ],
+    [
+     "유자향의 곤약 냉채",
+     "반찬",
+     "10g(5ⅹ3cm"
+    ],
+    [
+     "잣소스새송이볶음",
+     "반찬",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "14"
+    ],
+    [
+     "한 그릇 요리",
+     "5"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "노란파프리카",
+     "13"
+    ],
+    [
+     "양파",
+     "7"
+    ],
+    [
+     "오이",
+     "6"
+    ],
+    [
+     "올리브유",
+     "4"
+    ],
+    [
+     "당근",
+     "4"
+    ],
+    [
+     "달걀",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-chaesomaliwa-gogumagajigui",
+ "related": [
+  "ing-noranpapeurika",
+  "ing-yangpa"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

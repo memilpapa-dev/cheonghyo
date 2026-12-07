@@ -1,0 +1,182 @@
+{
+ "id": "ing-yangpadajingeot",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "yangpadajingeot",
+ "title": "양파다진것 들어가는 요리 12가지",
+ "title_key": "재료 양파다진것",
+ "question": "양파다진것은 어떤 요리에 쓰나요?",
+ "answer": "양파다진것은 이 사이트의 식약처 레시피 970개 중 12개 요리에 들어갑니다. 주로 한 그릇 요리에 쓰이고, 밀가루·달걀와 자주 함께 쓰입니다.",
+ "keywords": [
+  "양파다진것"
+ ],
+ "unique_keys": [
+  "ing:양파다진것"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "양파다진것",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "미니버거",
+     "id": "dish-minibeogeo"
+    },
+    {
+     "label": "감자 팬케익",
+     "id": "dish-gamja-paenkeik"
+    },
+    {
+     "label": "인도식만두구이(사모사)",
+     "id": "dish-indosikmandugui-samosa"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "양파다진것이 들어가는 요리",
+   "caption": "12개 중 12개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "미니버거",
+     "한 그릇 요리",
+     "3g"
+    ],
+    [
+     "감자 팬케익",
+     "반찬",
+     "15g"
+    ],
+    [
+     "인도식만두구이(사모사)",
+     "한 그릇 요리",
+     "15g"
+    ],
+    [
+     "채소 팬케익",
+     "반찬",
+     "10g"
+    ],
+    [
+     "검은콩 스프",
+     "한 그릇 요리",
+     "7g"
+    ],
+    [
+     "대구 크림스튜",
+     "반찬",
+     "10g"
+    ],
+    [
+     "밥스틱",
+     "밥 요리",
+     "15g"
+    ],
+    [
+     "지중해 소스를 곁들인 도미스테이크",
+     "한 그릇 요리",
+     "5g"
+    ],
+    [
+     "오징어말이 케첩조림",
+     "반찬",
+     "1.1g"
+    ],
+    [
+     "참치 쇠고기 양상추 쌈",
+     "반찬",
+     "3g"
+    ],
+    [
+     "차가운 당근 수프",
+     "한 그릇 요리",
+     "10g"
+    ],
+    [
+     "완두콩 스프",
+     "한 그릇 요리",
+     "10g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "한 그릇 요리",
+     "6"
+    ],
+    [
+     "반찬",
+     "5"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "밀가루",
+     "3"
+    ],
+    [
+     "달걀",
+     "3"
+    ],
+    [
+     "토마토",
+     "3"
+    ],
+    [
+     "생크림",
+     "3"
+    ],
+    [
+     "달걀흰자",
+     "2"
+    ],
+    [
+     "레몬주수",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-minibeogeo",
+ "related": [
+  "ing-milgaru",
+  "ing-dalgyal"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

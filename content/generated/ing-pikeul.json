@@ -1,0 +1,143 @@
+{
+ "id": "ing-pikeul",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "pikeul",
+ "title": "피클 들어가는 요리 5가지",
+ "title_key": "재료 피클",
+ "question": "피클은 어떤 요리에 쓰나요?",
+ "answer": "피클은 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 반찬에 쓰이고, 삶은달걀·마요네즈와 자주 함께 쓰입니다.",
+ "keywords": [
+  "피클"
+ ],
+ "unique_keys": [
+  "ing:피클"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "피클",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "쇠고기표고찜",
+     "id": "dish-soegogipyogojjim"
+    },
+    {
+     "label": "샐러드돈가스",
+     "id": "dish-saelreodeudongaseu"
+    },
+    {
+     "label": "깻잎장아찌롤",
+     "id": "dish-kkaetipjangajjirol"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "피클이 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "쇠고기표고찜",
+     "반찬",
+     "10g"
+    ],
+    [
+     "샐러드돈가스",
+     "반찬",
+     "20g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "깻잎장아찌롤",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "훈제연어롤",
+     "반찬",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "3"
+    ],
+    [
+     "밥 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "삶은달걀",
+     "3"
+    ],
+    [
+     "마요네즈",
+     "3"
+    ],
+    [
+     "쌀",
+     "2"
+    ],
+    [
+     "깻잎장아찌",
+     "2"
+    ],
+    [
+     "김",
+     "2"
+    ],
+    [
+     "새싹",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-soegogipyogojjim",
+ "related": [
+  "ing-sameundalgyal",
+  "ing-mayonejeu"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

@@ -1,0 +1,174 @@
+{
+ "id": "dish-mindeulre-saelreodeu",
+ "type": "dish",
+ "section": "food",
+ "slug": "mindeulre-saelreodeu",
+ "title": "민들레 샐러드 만드는 법과 재료",
+ "title_key": "민들레 샐러드",
+ "question": "민들레 샐러드는 어떻게 만드나요?",
+ "answer": "민들레 샐러드는 민들레잎·비트·오렌지로 만드는 반찬입니다. 재료 7가지, 3단계이고 1인분 열량은 53.9kcal, 나트륨은 874.2mg입니다.",
+ "keywords": [
+  "민들레 샐러드",
+  "민들레잎",
+  "비트",
+  "오렌지"
+ ],
+ "unique_keys": [
+  "cookrcp01:201"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "민들레잎"
+    },
+    {
+     "label": "비트",
+     "id": "ing-biteu"
+    },
+    {
+     "label": "오렌지",
+     "id": "ing-orenji"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "민들레 샐러드",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:201",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "민들레 잎",
+     "40g"
+    ],
+    [
+     "비트",
+     "5g(1작은술"
+    ],
+    [
+     "오렌지",
+     "껍질) 40g(1/5개"
+    ],
+    [
+     "간장",
+     "20g(1⅓큰술"
+    ],
+    [
+     "다진 홍고추",
+     "10g(1개"
+    ],
+    [
+     "레몬즙",
+     "60g(4큰술"
+    ],
+    [
+     "설탕",
+     "6g(1작은술"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:201",
+   "items": [
+    "간장, 레몬즙, 설탕, 다진 홍고추를 섞어 드레싱을 만든다.",
+    "민들레 잎은 4×4cm로 썰고, 비트는 채 썰고 물에 담가 색을 뺀다.",
+    "오렌지는 씻어 껍질만 발라 채 썰고 민들레 잎, 비트, 오렌지 껍질을 섞어 접시에 담고 드레싱을 곁들인다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:201",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "53.9",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "10.9",
+     "11.5",
+     "비슷"
+    ],
+    [
+     "단백질(g)",
+     "2.4",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "874.2",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "간장에 생수를 희석하여 염도를 낮추고 레몬의 상큼함을 강조한다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "연어비트 절임샐러드",
+     "비트, 오렌지"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-yeoneobiteu-jeolimsaelreodeu",
+ "related": [
+  "ing-biteu"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:201"
+}

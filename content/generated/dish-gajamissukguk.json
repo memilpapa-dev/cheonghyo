@@ -1,0 +1,181 @@
+{
+ "id": "dish-gajamissukguk",
+ "type": "dish",
+ "section": "food",
+ "slug": "gajamissukguk",
+ "title": "가자미쑥국 만드는 법과 재료",
+ "title_key": "가자미쑥국",
+ "question": "가자미쑥국은 어떻게 만드나요?",
+ "answer": "가자미쑥국은 가자미·모시조개·쑥으로 끓여서 만드는 국물 요리입니다. 재료 7가지, 6단계이고 1인분 열량은 123.4kcal, 나트륨은 567.7mg입니다.",
+ "keywords": [
+  "가자미쑥국",
+  "가자미",
+  "모시조개",
+  "쑥"
+ ],
+ "unique_keys": [
+  "cookrcp01:763"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "가자미"
+    },
+    {
+     "label": "모시조개",
+     "id": "ing-mosijogae"
+    },
+    {
+     "label": "쑥"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "가자미쑥국",
+     "me": true
+    },
+    {
+     "label": "국물 요리",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:763",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "가자미",
+     "50"
+    ],
+    [
+     "모시조개",
+     "15"
+    ],
+    [
+     "쑥",
+     "20"
+    ],
+    [
+     "물",
+     "200"
+    ],
+    [
+     "된장",
+     "9"
+    ],
+    [
+     "대파",
+     "4"
+    ],
+    [
+     "들깨가루",
+     "6"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:763",
+   "items": [
+    "가자미는 비늘, 내장, 지느러미를 제거하고 3등분 한다.",
+    "물에 된장을 풀어 끓인다.",
+    "가자미와 모시조개를 넣고 20분 더 끓인다.",
+    "쑥을 넣고 5분간 팔팔 끓인다.",
+    "대파와 들깨가루를 넣어 살짝 끓여낸다.",
+    "그릇에 가자미, 쑥을 우선 담고 국믈을 곁에 부어주며 담아낸다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 국물 요리와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 국물 요리 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:763",
+   "columns": [
+    "성분",
+    "이 요리",
+    "국물 요리 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "123.4",
+     "120.3",
+     "비슷"
+    ],
+    [
+     "탄수화물(g)",
+     "3.7",
+     "5.3",
+     "적은 편"
+    ],
+    [
+     "단백질(g)",
+     "15.2",
+     "5.3",
+     "많은 편"
+    ],
+    [
+     "지방(g)",
+     "4.9",
+     "1.7",
+     "많은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "567.7",
+     "280.4",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "가자미 대신 도다리를 넣으면 맛이 한결 담백하다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "황태미역 곤약스프",
+     "들깨가루, 된장"
+    ],
+    [
+     "들깨된장육개장",
+     "들깨가루, 된장"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-hwangtaemiyeok-gonyakseupeu",
+ "related": [
+  "dish-deulkkaedoenjangyukgaejang",
+  "ing-mosijogae"
+ ],
+ "brand_relation": "none",
+ "category": "국&찌개",
+ "status": "draft",
+ "generated_from": "cookrcp01:763"
+}

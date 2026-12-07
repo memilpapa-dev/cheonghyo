@@ -1,0 +1,147 @@
+{
+ "id": "ing-gyepigaru",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "gyepigaru",
+ "title": "계피가루 들어가는 요리 5가지",
+ "title_key": "재료 계피가루",
+ "question": "계피가루는 어떤 요리에 쓰나요?",
+ "answer": "계피가루는 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 반찬에 쓰이고, 대추·밀가루와 자주 함께 쓰입니다.",
+ "keywords": [
+  "계피가루"
+ ],
+ "unique_keys": [
+  "ing:계피가루"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "계피가루",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "녹차와 대추밀전병",
+     "id": "dish-nokchawa-daechumiljeonbyeong"
+    },
+    {
+     "label": "감자 팬케익",
+     "id": "dish-gamja-paenkeik"
+    },
+    {
+     "label": "서양식 씨리얼(뮤즐리)",
+     "id": "dish-seoyangsik-ssirieol-myujeulri"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "계피가루가 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "녹차와 대추밀전병",
+     "반찬",
+     "10g"
+    ],
+    [
+     "감자 팬케익",
+     "반찬",
+     "0.1g"
+    ],
+    [
+     "서양식 씨리얼(뮤즐리)",
+     "한 그릇 요리",
+     "적당량"
+    ],
+    [
+     "단호박약식",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "연근부각",
+     "반찬",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "3"
+    ],
+    [
+     "밥 요리",
+     "1"
+    ],
+    [
+     "한 그릇 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "대추",
+     "2"
+    ],
+    [
+     "밀가루",
+     "2"
+    ],
+    [
+     "사과",
+     "2"
+    ],
+    [
+     "미니단호박",
+     "1"
+    ],
+    [
+     "찹쌀",
+     "1"
+    ],
+    [
+     "밤",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-nokchawa-daechumiljeonbyeong",
+ "related": [
+  "ing-daechu",
+  "ing-milgaru"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

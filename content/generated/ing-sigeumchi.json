@@ -1,0 +1,201 @@
+{
+ "id": "ing-sigeumchi",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "sigeumchi",
+ "title": "시금치 들어가는 요리 58가지",
+ "title_key": "재료 시금치",
+ "question": "시금치는 어떤 요리에 쓰나요?",
+ "answer": "시금치는 이 사이트의 식약처 레시피 970개 중 58개 요리에 들어갑니다. 주로 반찬에 쓰이고, 양파·당근와 자주 함께 쓰입니다.",
+ "keywords": [
+  "시금치"
+ ],
+ "unique_keys": [
+  "ing:시금치"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "시금치",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "청국장볶음밥",
+     "id": "dish-cheonggukjangbokeumbap"
+    },
+    {
+     "label": "누룽닭",
+     "id": "dish-nurungdak"
+    },
+    {
+     "label": "삼색소고기만두",
+     "id": "dish-samsaeksogogimandu"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "시금치가 들어가는 요리",
+   "caption": "58개 중 15개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "청국장볶음밥",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "누룽닭",
+     "반찬",
+     "20g"
+    ],
+    [
+     "삼색소고기만두",
+     "반찬",
+     "30g"
+    ],
+    [
+     "두유 마 떡갈비",
+     "반찬",
+     "30g"
+    ],
+    [
+     "떡갈비와 미니잡곡밥",
+     "밥 요리",
+     "30g"
+    ],
+    [
+     "닭가슴살샌드스테이크",
+     "반찬",
+     "30g"
+    ],
+    [
+     "해산물리조또",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "샌드스테이크",
+     "반찬",
+     "20g"
+    ],
+    [
+     "미역소스와 타르타르",
+     "한 그릇 요리",
+     "30g"
+    ],
+    [
+     "참깨가지말이밥",
+     "밥 요리",
+     "5g"
+    ],
+    [
+     "토마토시금치 닭볶음탕",
+     "반찬",
+     "5g"
+    ],
+    [
+     "된장시금치옹심이",
+     "국물 요리",
+     "150g"
+    ],
+    [
+     "등심채소롤",
+     "반찬",
+     "30g"
+    ],
+    [
+     "꽃밥",
+     "밥 요리",
+     "20g"
+    ],
+    [
+     "떡갈비주먹밥",
+     "밥 요리",
+     "20g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "36"
+    ],
+    [
+     "밥 요리",
+     "11"
+    ],
+    [
+     "한 그릇 요리",
+     "9"
+    ],
+    [
+     "국물 요리",
+     "2"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "양파",
+     "20"
+    ],
+    [
+     "당근",
+     "17"
+    ],
+    [
+     "달걀",
+     "15"
+    ],
+    [
+     "생크림",
+     "11"
+    ],
+    [
+     "감자",
+     "10"
+    ],
+    [
+     "우유",
+     "9"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-cheonggukjangbokeumbap",
+ "related": [
+  "ing-yangpa",
+  "ing-danggeun"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

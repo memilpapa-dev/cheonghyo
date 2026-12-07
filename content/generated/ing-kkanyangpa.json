@@ -1,0 +1,143 @@
+{
+ "id": "ing-kkanyangpa",
+ "type": "ingredient",
+ "section": "ingredients",
+ "slug": "kkanyangpa",
+ "title": "깐양파 들어가는 요리 5가지",
+ "title_key": "재료 깐양파",
+ "question": "깐양파는 어떤 요리에 쓰나요?",
+ "answer": "깐양파는 이 사이트의 식약처 레시피 970개 중 5개 요리에 들어갑니다. 주로 반찬에 쓰이고, 국간장·고춧가루와 자주 함께 쓰입니다.",
+ "keywords": [
+  "깐양파"
+ ],
+ "unique_keys": [
+  "ing:깐양파"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "이 재료가 들어가는 요리",
+   "nodes": [
+    {
+     "label": "깐양파",
+     "me": true
+    }
+   ],
+   "to": [
+    {
+     "label": "과일퓨레수제함박스테이크",
+     "id": "dish-gwailpyuresujehambakseuteikeu"
+    },
+    {
+     "label": "저염보쌈김치",
+     "id": "dish-jeoyeombossamgimchi"
+    },
+    {
+     "label": "꽃게바지락찌개",
+     "id": "dish-kkotgebajirakjjigae"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "깐양파가 들어가는 요리",
+   "caption": "5개 중 5개 표시 · 양은 각 레시피 원문",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "종류",
+    "이 요리에서 쓰는 양"
+   ],
+   "rows": [
+    [
+     "과일퓨레수제함박스테이크",
+     "반찬",
+     "9.5g"
+    ],
+    [
+     "저염보쌈김치",
+     "반찬",
+     "1.1g"
+    ],
+    [
+     "꽃게바지락찌개",
+     "국물 요리",
+     "5g"
+    ],
+    [
+     "과일삼겹살조림&파채무침",
+     "반찬",
+     "2g"
+    ],
+    [
+     "검은콩부추전",
+     "반찬",
+     "3.7g"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "요리 종류별로 보면",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "종류",
+    "요리 수"
+   ],
+   "rows": [
+    [
+     "반찬",
+     "4"
+    ],
+    [
+     "국물 요리",
+     "1"
+    ]
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "함께 자주 쓰는 재료",
+   "caption": "같은 레시피에 함께 나온 횟수 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "재료",
+    "함께 나온 요리 수"
+   ],
+   "rows": [
+    [
+     "국간장",
+     "3"
+    ],
+    [
+     "고춧가루",
+     "3"
+    ],
+    [
+     "배",
+     "3"
+    ],
+    [
+     "당근",
+     "3"
+    ],
+    [
+     "애호박",
+     "2"
+    ],
+    [
+     "국멸치",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-gwailpyuresujehambakseuteikeu",
+ "related": [
+  "ing-gukganjang",
+  "ing-gochutgaru"
+ ],
+ "brand_relation": "none",
+ "status": "draft",
+ "generated_from": "cookrcp01:derived"
+}

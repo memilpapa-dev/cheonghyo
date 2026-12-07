@@ -1,0 +1,195 @@
+{
+ "id": "dish-sokchaeundaejeotomatobaekgimchi",
+ "type": "dish",
+ "section": "food",
+ "slug": "sokchaeundaejeotomatobaekgimchi",
+ "title": "속채운대저토마토백김치 만드는 법과 재료",
+ "title_key": "속채운대저토마토백김치",
+ "question": "속채운대저토마토백김치는 어떻게 만드나요?",
+ "answer": "속채운대저토마토백김치는 토마토·배춧잎·오이로 만드는 반찬입니다. 재료 8가지, 6단계이고 1인분 열량은 76kcal, 나트륨은 278.5mg입니다.",
+ "keywords": [
+  "속채운대저토마토백김치",
+  "토마토",
+  "배춧잎",
+  "오이"
+ ],
+ "unique_keys": [
+  "cookrcp01:555"
+ ],
+ "blocks": [
+  {
+   "kind": "relation",
+   "heading": "주재료 → 요리",
+   "from": [
+    {
+     "label": "토마토",
+     "id": "ing-tomato"
+    },
+    {
+     "label": "배춧잎"
+    },
+    {
+     "label": "오이",
+     "id": "ing-oi"
+    }
+   ],
+   "nodes": [
+    {
+     "label": "속채운대저토마토백김치",
+     "me": true
+    },
+    {
+     "label": "반찬",
+     "href": "/food/"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "role": "ingredients",
+   "heading": "들어가는 재료",
+   "caption": "식약처 레시피 원문 분량",
+   "source": "cookrcp01:555",
+   "columns": [
+    "재료",
+    "양"
+   ],
+   "rows": [
+    [
+     "토마토",
+     "100g"
+    ],
+    [
+     "배춧잎",
+     "2장"
+    ],
+    [
+     "오이",
+     "50g"
+    ],
+    [
+     "무",
+     "50g"
+    ],
+    [
+     "양파",
+     "30g"
+    ],
+    [
+     "마늘",
+     "10g"
+    ],
+    [
+     "생강",
+     "5g"
+    ],
+    [
+     "소금",
+     "2g"
+    ]
+   ]
+  },
+  {
+   "kind": "steps",
+   "heading": "만드는 순서",
+   "source": "cookrcp01:555",
+   "items": [
+    "토마토는 윗부분을 자르고 속을 파낸다.",
+    "오이는 소금에 깨끗이 씻는다.",
+    "소금을 팬에 볶은 후 배추를 절인다.",
+    "절인 배추에 오이와 무를 넣고 돌돌만다.",
+    "?를 속을 파낸 토마토 안에 넣는다.",
+    "?번을 통에 담아 소금 국물을 붓고 양파와 마늘 생강을 넣는다."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "영양: 다른 반찬와 비교",
+   "caption": "1인분 기준. 비교값은 이 사이트에 실린 반찬 전체의 중앙값(식약처 레시피로 계산)",
+   "source": "cookrcp01:555",
+   "columns": [
+    "성분",
+    "이 요리",
+    "반찬 중앙값",
+    "비교"
+   ],
+   "rows": [
+    [
+     "열량(kcal)",
+     "76",
+     "175",
+     "적은 편"
+    ],
+    [
+     "탄수화물(g)",
+     "15.1",
+     "11.5",
+     "많은 편"
+    ],
+    [
+     "단백질(g)",
+     "3.5",
+     "10.1",
+     "적은 편"
+    ],
+    [
+     "지방(g)",
+     "0.2",
+     "6.2",
+     "적은 편"
+    ],
+    [
+     "나트륨(mg)",
+     "278.5",
+     "176.1",
+     "많은 편"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "heading": "덜 짜게 만드는 팁 (식약처)",
+   "paras": [
+    "소금을 볶아서 김치 국물로 사용하면, 나트륨 함량은 줄이고 단 맛을 느낄 수 있어요."
+   ]
+  },
+  {
+   "kind": "table",
+   "heading": "같은 재료로 만드는 다른 요리",
+   "caption": "주재료가 겹치는 레시피 (기본양념 제외)",
+   "source": "cookrcp01:derived",
+   "columns": [
+    "요리",
+    "겹치는 재료"
+   ],
+   "rows": [
+    [
+     "토마토주스를곁들인컵토마토",
+     "토마토, 오이, 양파"
+    ],
+    [
+     "닭고기스테이크",
+     "생강, 오이, 토마토"
+    ],
+    [
+     "토마토채소스프와 연어소바찜",
+     "토마토, 무, 양파"
+    ],
+    [
+     "토마토돼지고기해장국",
+     "양파, 토마토, 무"
+    ]
+   ]
+  }
+ ],
+ "next_question": "dish-tomatojuseureulgyeotdeulinkeoptomato",
+ "related": [
+  "dish-dakgogiseuteikeu",
+  "dish-tomatochaesoseupeuwa-yeoneosobajjim",
+  "ing-tomato"
+ ],
+ "brand_relation": "none",
+ "category": "반찬",
+ "status": "draft",
+ "generated_from": "cookrcp01:555"
+}

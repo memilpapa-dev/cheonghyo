@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [site-system]
-    paths: ['scripts/fetch-cookrcp01.mjs', '.github/workflows/fetch-cookrcp01.yml']
+    paths: ['scripts/fetch-cookrcp01.mjs', '.github/workflows/fetch-cookrcp01.yml', 'data/source/cookrcp01.json']
 permissions:
   contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FOODSAFETY_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,6 +20,7 @@ jobs:
         env:
           FOODSAFETY_KEY: ${{ secrets.FOODSAFETY_KEY }}
       - name: Commit data
+        if: ${{ env.HAS_KEY == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

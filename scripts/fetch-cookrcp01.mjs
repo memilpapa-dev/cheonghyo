@@ -14,6 +14,15 @@ async function get(s, e) {
   throw new Error(`실패 ${s}-${e}`);
 }
 const first = await get(1, step);
+// 인증키가 없으면 공식 샘플 5건으로 저장소 사본(data/source/cookrcp01.json)을 대조만 한다
+if (key === 'sample') {
+  const local = JSON.parse(fs.readFileSync('data/source/cookrcp01.json', 'utf8'));
+  const bySeq = new Map(local.rows.map(r => [r.RCP_SEQ, r]));
+  let ok = 0; const bad = [];
+  for (const r of first.row || []) { const l = bySeq.get(r.RCP_SEQ); const same = l && ['RCP_NM', 'RCP_PARTS_DTLS', 'INFO_ENG', 'INFO_NA', 'MANUAL01'].every(k => (l[k] || '').trim() === (r[k] || '').trim()); same ? ok++ : bad.push(r.RCP_SEQ); }
+  console.log(`공식 total_count=${first.total_count} 사본=${local.rows.length} · 샘플 ${(first.row || []).length}건 중 일치 ${ok}${bad.length ? ' 불일치 ' + bad.join(',') : ''}`);
+  process.exit(bad.length || Number(first.total_count) !== local.rows.length ? 1 : 0);
+}
 const total = Number(first.total_count);
 const rows = [...(first.row || [])];
 for (let s = 1 + step; s <= total; s += step) {
