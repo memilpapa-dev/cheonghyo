@@ -12,7 +12,11 @@ function block(ctx, b, st) {
   const dl = name => { const t = dish.get(name); return t ? `${ctx.base}${urlOf(t)}` : null; };
   const role = roleOf(b);
   switch (role) {
-    case 'text': return h(b.heading) + b.paras.map(p => `<p>${esc(p)}</p>`).join('');
+    case 'text': {
+      const html = h(b.heading) + b.paras.map(p => `<p>${esc(p)}</p>`).join('');
+      // 검수용 빌드에서만: 직접 쓴(AI 초안 포함) 문단을 표시해 검수자가 원천과 구분하게 한다
+      return ctx.mode !== 'production' && b.origin === 'written' ? `<div class="slot written"><small class="meta">검수용 표시 · 직접 쓴 글 (AI 초안)</small>${html}</div>` : html;
+    }
     case 'ingredients': return h(b.heading, `<small>${b.rows.length}가지</small>`) + `<ul class="shop">${b.rows.map(([n, a]) => { const t = ing.get(n); const nm = t ? `<a class="nm" href="${ctx.base}${urlOf(t)}">${esc(n)}</a>` : `<span class="nm">${esc(n)}</span>`; return `<li>${nm}<span class="dots" aria-hidden="true"></span><span class="am">${esc(a || '')}</span></li>`; }).join('')}</ul>${b.caption ? `<p class="note">${esc(b.caption)}</p>` : ''}`;
     case 'nutrition': return h(b.heading) + nutritionBars(b);
     case 'by_type': return h(b.heading) + countBars(b);

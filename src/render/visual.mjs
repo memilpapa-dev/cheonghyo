@@ -50,7 +50,16 @@ export function facts(r) {
 }
 
 // 표 원본 (그래프 아래 "표로 보기")
-export const plainTable = (b, numCols = []) => `<div class="tscroll"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${b.columns.map((c, i) => `<th scope="col"${numCols.includes(i) ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${numCols.includes(i) ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// 숫자 칸(값·가격·비율·순위)은 오른쪽 정렬·줄바꿈 금지
+const isNum = c => /^[-+▲▼]?\s*[\d,.]+\s*(원|원\/㎏|㎏|kg|g|mg|kcal|%|배|건|마리|위|개|두)?(\s*\(.+\))?$/.test(String(c).trim()) || /^[\d,.]+\s*~\s*[\d,.]+/.test(String(c).trim());
+// 표: 넓은 표는 좁은 폰(600px 미만)에서 행마다 카드로 쌓는다(.stack). 칸마다 열 이름(data-l)을 붙여 둔다.
+export const plainTable = (b, numCols = []) => {
+  const nc = i => numCols.includes(i) || (i > 0 && b.rows.length && b.rows.every(r => r[i] == null || r[i] === '' || r[i] === '-' || isNum(r[i])));
+  // 5열 이상, 또는 4열인데 글자 칸이 섞이면 쌓기. 4열 이하 숫자표(월별 가격 등)는 표 그대로가 더 읽기 쉽다
+  const stack = b.columns.length >= 5 || (b.columns.length === 4 && b.rows.some(r => r.slice(1).some(c => !/^[-+]?[\d,.]+\s*[%배원]?$/.test(String(c ?? '').trim()))));
+  const cls = i => (nc(i) ? ' class="n"' : '');
+  return `<div class="tscroll${stack ? ' st' : ''}"><table${stack ? ' class="stack"' : ''}>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${b.columns.map((c, i) => `<th scope="col"${cls(i)}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${cls(i)} data-l="${esc(b.columns[i] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
 const tv = (b, numCols) => `<details class="tv"><summary>표로 보기</summary>${plainTable(b, numCols)}</details>`;
 
 // 많음 ▲ 빨강, 적음 ▼ 파랑 — 색과 기호를 항상 같이 (범이 규칙)

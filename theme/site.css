@@ -184,3 +184,25 @@ footer a{color:var(--sub)}
 .recent:empty{display:none}
 @media (forced-colors:active){.bar .f{background:CanvasText}.map .ln{stroke:CanvasText}}
 @media print{.top,.botnav,.toc,.next{display:none}body{padding:0;background:#fff}}
+
+/* 표: 숫자는 쪼개지 않는다. 열 4개 이상은 좁은 폰에서 행마다 카드로 쌓는다 */
+table{word-break:keep-all;overflow-wrap:normal}
+td.n,th.n{white-space:nowrap}
+tbody th{font-weight:700}
+@media(max-width:599px){
+  table:not(.stack){font-size:14px}
+  table:not(.stack) th,table:not(.stack) td{padding:9px 8px}
+  .tscroll.st{background:none;border:0;border-radius:0;overflow:visible}
+  table.stack caption{display:block;padding:0 0 8px}
+  table.stack thead{display:none}
+  table.stack,table.stack tbody{display:block}
+  table.stack tr{display:block;background:var(--card);border:1px solid var(--cardline);border-radius:var(--r-card);padding:10px var(--cardpad) 6px;margin-bottom:8px}
+  table.stack tbody th{display:block;border:0;padding:0 0 6px;font-size:var(--fs-body);border-bottom:1px solid var(--line);margin-bottom:2px}
+  table.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;border-bottom:1px dashed var(--line);padding:7px 0;text-align:right}
+  table.stack td:last-child{border-bottom:0}
+  table.stack td::before{content:attr(data-l);color:var(--sub);font-size:var(--fs-min);text-align:left;white-space:normal;flex:1 1 auto}
+  table.stack td:empty{display:none}
+  table.stack td.n{white-space:normal}
+}
+@media(max-width:399px){table:not(.stack) th,table:not(.stack) td{padding:8px 5px}table:not(.stack) th:first-child,table:not(.stack) td:first-child{padding-left:10px}}
+.slot.written{border-style:dashed;color:var(--fg)}
