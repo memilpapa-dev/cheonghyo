@@ -61,7 +61,25 @@ export function romanize(str) {
 //   content/private   : 직접 쓴 원고·AI 초안처럼 출시 전 노출되면 안 되는 레코드 (git에 올리지 않음)
 // data/schedule/plan.json 의 결정(계층·공개 순번·승인)을 덮어쓴다. LAUNCH_DATE 가 있으면 순번을 날짜로 바꾼다.
 export function loadRecords(root) {
-  const recs = ['content/records', 'content/generated', 'content/private'].flatMap(d => loadDir(path.join(root, d)));
+  // CONTENT_PRIVATE_DIR: 저장소 밖에 둔 원고 폴더(예: 프로젝트 파일). content/private 와 같은 형식.
+  const privDirs = [path.join(root, 'content/private'), ...(process.env.CONTENT_PRIVATE_DIR ? process.env.CONTENT_PRIVATE_DIR.split(':') : [])];
+  const priv = privDirs.flatMap(d => loadDir(d));
+  let recs = ['content/records', 'content/generated'].flatMap(d => loadDir(path.join(root, d)));
+  // 원고 파일이 patch:true 이면 같은 id 레코드에 직접 쓴 블록을 덧붙인다 (생성 페이지 보강용).
+  // 덧붙이는 자리: after 칸의 블록 종류 뒤 (기본 steps). 원고의 title·answer·question 이 있으면 그것으로 바꾼다.
+  const patches = new Map(priv.filter(p => p.patch).map(p => [p.id, p]));
+  recs = recs.map(r => {
+    const p = patches.get(r.id);
+    if (!p) return r;
+    const blocks = [...r.blocks];
+    const add = (p.blocks || []).map(b => ({ origin: 'written', ...b }));
+    let at = -1; blocks.forEach((b, i) => { if (b.kind === (p.after || 'steps')) at = i; });
+    blocks.splice(at < 0 ? blocks.length : at + 1, 0, ...add);
+    const out = { ...r, blocks, drafted_by: p.drafted_by, draft_status: p.draft_status };
+    for (const k of ['title', 'question', 'answer', 'next_question', 'related', 'keywords']) if (p[k]) out[k] = p[k];
+    return out;
+  });
+  recs.push(...priv.filter(p => !p.patch));
   const planFile = path.join(root, 'data/schedule/plan.json');
   const plan = fs.existsSync(planFile) ? readJson(planFile).pages || {} : {};
   const launch = process.env.LAUNCH_DATE || (fs.existsSync(planFile) ? readJson(planFile).launch_date : null) || null;
