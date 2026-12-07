@@ -72,9 +72,9 @@ for (const g of groups.values()) {
   const originRows = Object.entries(byOrigin).map(([o, v]) => [o, `${v.length}건`, fmt(avg(v, 'kcal')), fmt(avg(v, 'prot')), fmt(avg(v, 'fat')), fmt(avg(v, 'carb')), fmt(avg(v, 'na'), 0)]);
   const slug = `${romanize(g.name)}-yeongyang`;
   const blocks = [];
-  blocks.push({ kind: 'table', heading: '나트륨 낮은 순으로 본 변형', caption: `${unit} 기준. 같은 이름 음식의 변형·측정 방식별 값`, source: SRC, origin: 'source', columns: ['변형', '측정', '열량(kcal)', '단백질(g)', '나트륨(mg)'],
+  blocks.push({ kind: 'table', heading: '나트륨 낮은 순으로 본 자료', caption: `${unit} 기준. 같은 이름 음식의 변형·측정 방식별 값`, source: SRC, origin: 'source', columns: ['변형', '측정', '열량(kcal)', '단백질(g)', '나트륨(mg)'],
     rows: use.slice(0, 14).map(r => [label(r), [...r.origins].join('·'), fmt(r.kcal), fmt(r.prot), fmt(r.na, 0)]) });
-  blocks.push({ kind: 'table', heading: '가장 낮은 값과 가장 높은 값', caption: `변형 ${use.length}가지 가운데`, source: `${SRC}:derived`, origin: 'derived', columns: ['항목', '가장 낮은 쪽', '가장 높은 쪽', '높은 쪽 ÷ 낮은 쪽'],
+  blocks.push({ kind: 'table', heading: '가장 낮은 값과 가장 높은 값', caption: `자료 ${use.length}건 가운데`, source: `${SRC}:derived`, origin: 'derived', columns: ['항목', '가장 낮은 쪽', '가장 높은 쪽', '높은 쪽 ÷ 낮은 쪽'],
     rows: [
       ['나트륨(mg)', `${fmt(Math.min(...naVals), 0)} (${label(lo)})`, `${fmt(Math.max(...naVals), 0)} (${label(hi)})`, naVals.some(v => v === 0) ? '-' : `${(Math.max(...naVals) / Math.min(...naVals)).toFixed(1)}배`],
       ['열량(kcal)', fmt(Math.min(...kcalVals)), fmt(Math.max(...kcalVals)), Math.min(...kcalVals) > 0 ? `${(Math.max(...kcalVals) / Math.min(...kcalVals)).toFixed(1)}배` : '-'],
@@ -84,9 +84,9 @@ for (const g of groups.values()) {
   const lowNa = fmt(lo.na, 0), hiNa = fmt(hi.na, 0);
   records.push({
     id: `dish-nut-${slug}`, type: 'dish', section: 'food', slug,
-    title: `${g.name} 영양, 변형 ${use.length}가지를 견주면`, title_key: ["순두부찌개", "열무 된장국"].includes(g.name) ? `${g.name} 열량 비교표` : `${g.name} 영양`,
-    question: `${g.name}은 변형마다 열량과 나트륨이 얼마나 다른가요?`,
-    answer: `${g.name}은 식약처 영양 자료에 변형 ${use.length}가지가 있고 ${unit} 기준 나트륨이 ${lowNa}mg에서 ${hiNa}mg까지 벌어집니다. 열량은 ${fmt(Math.min(...kcalVals))}~${fmt(Math.max(...kcalVals))}kcal입니다.`,
+    title: `${g.name} 영양, 자료 ${use.length}건을 견주면`, title_key: ["순두부찌개", "열무 된장국"].includes(g.name) ? `${g.name} 열량 비교표` : `${g.name} 영양`,
+    question: `${g.name}은 자료마다 열량과 나트륨이 얼마나 다른가요?`,
+    answer: `${g.name}은 식약처 영양 자료에 ${use.length}건이 있고 ${unit} 기준 나트륨이 ${lowNa}mg에서 ${hiNa}mg까지 벌어집니다. 열량은 ${fmt(Math.min(...kcalVals))}~${fmt(Math.max(...kcalVals))}kcal입니다.`,
     keywords: [`${g.name} 영양`, `${g.name} 나트륨`, `${g.name} 칼로리`], unique_keys: [`mfds:nut:${g.name}`],
     blocks, _med: med(naVals), _kcal: med(kcalVals), _unit: unit, related: [], brand_relation: /곰탕|설렁탕|갈비탕|사골|꼬리/.test(g.name) ? 'indirect' : 'none',
     category: g.cat, status: 'draft', generated_from: `${SRC}:derived`, _variants: use.length,
