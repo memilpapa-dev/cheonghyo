@@ -1,0 +1,26 @@
+# 식약처 레시피 원천을 받아 site-system 브랜치에 커밋한다. 사이트 공개와는 무관.
+name: Fetch COOKRCP01
+on:
+  workflow_dispatch:
+  push:
+    branches: [site-system]
+    paths: ['scripts/fetch-cookrcp01.mjs', '.github/workflows/fetch-cookrcp01.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/fetch-cookrcp01.mjs
+        env:
+          FOODSAFETY_KEY: ${{ secrets.FOODSAFETY_KEY }}
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source/cookrcp01.json
+          git diff --cached --quiet || git commit -m "data: COOKRCP01 원천 갱신"
+          git push
