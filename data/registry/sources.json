@@ -83,9 +83,9 @@
     "ekape-hanwoo-auction-2026-10": {
       "name": "쇠고기 부분육 경락가격 (2026-10, 품종·성별·등급·부위별)",
       "url": "data.go.kr 파일데이터(대표가 내려받음, 원 주소·이용허락범위 대표 확인 필요)",
-      "license": "미확인 — data.go.kr 해당 데이터 페이지의 '이용허락범위' 확인 전",
-      "commercial_ok": null,
-      "checked_at": null,
+      "license": "제한 없음 — 대표 확인(owner attestation 2026-12-08), data.go.kr 무료",
+      "commercial_ok": true,
+      "checked_at": "2026-12-08",
       "notes": "원본 CSV는 저장소 밖(/mnt/project-files/site-content/data). 페이지 표는 값 그대로 또는 사칙연산만."
     },
     "ekape-hanwoo-consumer-2026": {
@@ -98,9 +98,9 @@
     },
     "mfds-food-nutrition": {
       "name": "식약처 통합식품영양성분정보(음식) CSV 19,669행",
-      "license": "식약처 자료는 이용허락 확인 필요(행 97개는 농진청 국가표준식품성분표 출처라 비상업 제한 가능 → 제외)",
-      "commercial_ok": null,
-      "checked_at": null,
+      "license": "제한 없음 — 대표 확인(owner attestation 2026-12-08). 농진청 출처 97행·프랜차이즈 업체 제공 15,156행은 제외",
+      "commercial_ok": true,
+      "checked_at": "2026-12-08",
       "notes": "외식 프랜차이즈 업체 제공 15,156행은 쓰지 않음"
     }
   }
