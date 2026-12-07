@@ -1,0 +1,243 @@
+// 청효 소식판 Worker: 손님은 읽기만, 대표만 /admin 에서 글을 쓴다. 공개 글쓰기·댓글 없음.
+import { BOARDS, boardById, riskyWords } from './boards.js';
+import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
+import { adminEmail, sameOrigin } from './auth.js';
+import { fetchDay, SOURCE_NAME } from './prices.js';
+import { page, html } from './render.js';
+
+const SITE = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
+const nowIso = () => new Date().toISOString();
+const notFound = () => html(page({ title: '찾을 수 없음', noindex: true, body: '<h1>찾을 수 없는 글입니다</h1><p><a href="/news/">소식판으로</a></p>' }), 404);
+const PUBLISHED = `status='published' AND publish_at <= ?`;
+
+async function latest(env, board, limit = 20, before = null) {
+  const args = [nowIso()];
+  let sql = `SELECT id, board, slug, title, body, publish_at, noindex, status FROM posts WHERE ${PUBLISHED}`;
+  if (board) { sql += ' AND board = ?'; args.push(board); }
+  if (before) { sql += ' AND publish_at < ?'; args.push(before); }
+  sql += ' ORDER BY publish_at DESC LIMIT ?'; args.push(limit);
+  return (await env.DB.prepare(sql).bind(...args).all()).results || [];
+}
+
+function listHtml(posts) {
+  if (!posts.length) return '<p class="lead">아직 올라온 글이 없습니다.</p>';
+  return `<div class="list">${posts.map((p) => `<div class="card"><a class="item" href="${postPath(p)}"><b>${esc(p.title)}</b><span class="meta">${esc(boardById(p.board)?.name || '')} · ${kst(p.publish_at)}</span><br><span>${esc(summary(p.body, 70))}</span></a></div>`).join('')}</div>`;
+}
+
+async function priceBlock(env) {
+  const days = (await env.DB.prepare('SELECT DISTINCT survey_date FROM prices ORDER BY survey_date DESC LIMIT 2').all()).results || [];
+  if (!days.length) return `<div class="card"><p class="lead">시세 자동 수집을 준비하고 있습니다. 첫 자료가 들어오면 이 자리에 매일 바뀌어 보입니다.</p></div>`;
+  const [d0, d1] = days.map((r) => r.survey_date);
+  const rows = (await env.DB.prepare('SELECT a.label, a.price, a.heads, b.price AS prev FROM prices a LEFT JOIN prices b ON b.series = a.series AND b.survey_date = ? WHERE a.survey_date = ? ORDER BY a.price DESC').bind(d1 || '', d0).all()).results || [];
+  return `<div class="card"><p class="meta">${esc(d0)} 경매 기준 · 원/kg(도체) · 출처 ${esc(SOURCE_NAME)}</p><table><thead><tr><th>구분</th><th>경락 평균</th><th>전 거래일 대비</th></tr></thead><tbody>${rows.map((r) => { const c = change(r.price, r.prev); return `<tr><td>${esc(r.label)}</td><td><span class="key">${r.price.toLocaleString('ko-KR')}원</span></td><td class="${c.cls}">${esc(c.text)}</td></tr>`; }).join('')}</tbody></table><p class="meta">경락가격은 도매(경매) 값이라 정육점·마트 소비자가격과 다릅니다.</p></div>`;
+}
+
+async function boardPage(env, req, b) {
+  const posts = await latest(env, b.id, 30);
+  const top = b.id === 'price' ? await priceBlock(env) : '';
+  return html(page({ title: `${b.name} | 청효 소식판`, description: b.lead, canonical: `${SITE(env, req)}/news/${b.id}/`, current: b.id, body: `<h1>${esc(b.name)}</h1><p class="lead">${esc(b.lead)}</p>${top}<h2>글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
+}
+
+async function postPage(env, req, b, id) {
+  const p = await env.DB.prepare(`SELECT * FROM posts WHERE id = ? AND board = ? AND ${PUBLISHED}`).bind(id, b.id, nowIso()).first();
+  if (!p) return notFound();
+  const want = postPath(p);
+  let got = new URL(req.url).pathname;
+  try { got = decodeURIComponent(got); } catch { /* 잘못된 주소는 아래에서 바로잡는다 */ }
+  if (got !== want) return Response.redirect(SITE(env, req) + encodeURI(want), 301);
+  const media = (await env.DB.prepare('SELECT key, alt, width, height FROM media WHERE post_id = ? ORDER BY ord').bind(p.id).all()).results || [];
+  const url = SITE(env, req) + want;
+  const noindex = shouldNoindex(p);
+  const figs = media.map((m) => `<figure><img src="/media/${esc(m.key)}" alt="${esc(m.alt)}" ${m.width ? `width="${m.width}" height="${m.height}"` : ''} loading="lazy"></figure>`).join('');
+  const jsonld = noindex ? null : { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.publish_at, dateModified: p.updated_at, mainEntityOfPage: url, author: { '@type': 'Organization', name: '청효' }, publisher: { '@type': 'Organization', name: '청효' }, ...(media[0] ? { image: `${SITE(env, req)}/media/${media[0].key}` } : {}) };
+  const body = `<p class="meta"><a href="/news/${b.id}/">${esc(b.name)}</a> · ${kst(p.publish_at)}</p><h1>${esc(p.title)}</h1>${figs}${paragraphs(p.body)}${p.updated_at > p.publish_at ? `<p class="meta">고친 때: ${kst(p.updated_at)}</p>` : ''}`;
+  return html(page({ title: `${p.title} | 청효 소식판`, description: summary(p.body), canonical: url, noindex, current: b.id, body, jsonld }), 200, { 'cache-control': 'public, max-age=60' });
+}
+
+async function sitemap(env, req) {
+  const site = SITE(env, req);
+  const rows = (await env.DB.prepare(`SELECT id, board, slug, body, status, noindex, publish_at, updated_at FROM posts WHERE ${PUBLISHED} ORDER BY publish_at DESC LIMIT 5000`).bind(nowIso()).all()).results || [];
+  const urls = [`${site}/news/`, ...BOARDS.map((b) => `${site}/news/${b.id}/`)].map((u) => `<url><loc>${esc(u)}</loc></url>`);
+  for (const p of rows) if (!shouldNoindex(p)) urls.push(`<url><loc>${esc(site + postPath(p))}</loc><lastmod>${esc(p.updated_at.slice(0, 10))}</lastmod></url>`);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
+async function feed(env, req) {
+  const site = SITE(env, req);
+  const rows = (await latest(env, null, 30)).filter((p) => !shouldNoindex(p));
+  const items = rows.map((p) => `<item><title>${esc(p.title)}</title><link>${esc(site + postPath(p))}</link><guid>${esc(site + postPath(p))}</guid><pubDate>${new Date(p.publish_at).toUTCString()}</pubDate><description>${esc(summary(p.body, 200))}</description></item>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>청효 소식판</title><link>${esc(site)}/news/</link><description>청효 대표가 올리는 소식</description>${items}</channel></rss>`, { headers: { 'content-type': 'application/rss+xml; charset=utf-8' } });
+}
+
+/** 새 글이 공개되면 네이버·빙에 바로 알림(IndexNow). 실제 도메인이 정해진 뒤에만 보낸다. */
+async function indexNow(env, urls) {
+  const site = String(env.SITE_URL || '');
+  if (!env.INDEXNOW_KEY || !site.startsWith('https://') || site.includes('workers.dev') || !urls.length) return;
+  const host = new URL(site).host;
+  const body = JSON.stringify({ host, key: env.INDEXNOW_KEY, keyLocation: `${site}/${env.INDEXNOW_KEY}.txt`, urlList: urls });
+  await Promise.allSettled(['https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow'].map((u) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body })));
+}
+
+/* ---------------- 관리자 ---------------- */
+function adminForm(post = null, warn = []) {
+  const p = post || { board: 'notice', title: '', body: '', status: 'published', noindex: 0 };
+  const opts = BOARDS.map((b) => `<option value="${b.id}"${p.board === b.id ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
+  return `<form method="post" action="/admin/save" enctype="multipart/form-data" id="pf">
+${p.id ? `<input type="hidden" name="id" value="${p.id}">` : ''}
+<label for="board">게시판</label><select id="board" name="board">${opts}</select>
+<label for="title">제목</label><input id="title" name="title" required maxlength="80" value="${esc(p.title)}">
+<label for="body">본문 (빈 줄 = 문단 나눔)</label><textarea id="body" name="body" required maxlength="8000">${esc(p.body)}</textarea>
+<label for="photos">사진 (3장까지, 위치 정보는 지워서 올립니다)</label><input id="photos" type="file" accept="image/*" multiple>
+<label for="publish_at">예약 시각 (비우면 바로 공개)</label><input id="publish_at" name="publish_at" type="datetime-local">
+<div class="row"><input id="draft" type="checkbox" name="draft"${p.status === 'draft' ? ' checked' : ''}><label for="draft" style="margin:0">초안으로만 저장</label></div>
+<div class="row"><input id="noindex" type="checkbox" name="noindex"${p.noindex ? ' checked' : ''}><label for="noindex" style="margin:0">검색에 안 보이게</label></div>
+${warn.length ? `<p class="warn">광고법에 걸릴 수 있는 말: ${esc(warn.join(', '))}</p><div class="row"><input id="force" type="checkbox" name="force"><label for="force" style="margin:0">확인했고 그래도 올리기</label></div>` : ''}
+<p><button class="btn" type="submit">저장</button></p></form>
+<script>
+// 사진: 긴 변 1600px 로 줄여 JPEG 로 다시 만든다. 다시 만들면 위치(GPS) 같은 사진 정보가 빠진다.
+document.getElementById('pf').addEventListener('submit', async (e) => {
+  const f = e.target, files = [...document.getElementById('photos').files].slice(0, 3);
+  e.preventDefault();
+  const fd = new FormData(f);
+  const t = fd.get('publish_at'); if (t) fd.set('publish_at', new Date(t).toISOString());
+  for (const [i, file] of files.entries()) {
+    const bmp = await createImageBitmap(file); const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+    fd.append('photo', blob, 'p' + i + '.jpg'); fd.append('photo_wh', c.width + 'x' + c.height);
+  }
+  const r = await fetch(f.action, { method: 'POST', body: fd });
+  document.open(); document.write(await r.text()); document.close();
+});
+</script>`;
+}
+
+async function adminHome(env, email, note = '') {
+  const rows = (await env.DB.prepare('SELECT id, board, slug, title, status, publish_at, noindex, body FROM posts ORDER BY created_at DESC LIMIT 50').all()).results || [];
+  const list = rows.map((p) => `<div class="card"><b>${esc(p.title)}</b><br><span class="meta">${esc(boardById(p.board)?.name || p.board)} · ${p.status === 'published' ? (p.publish_at > nowIso() ? '예약 ' + kst(p.publish_at) : '공개') : p.status === 'draft' ? '초안' : '숨김'}${shouldNoindex(p) && p.status === 'published' ? ' · 검색 안 보임' : ''}</span><div class="row" style="margin-top:8px"><a class="btn" href="/admin/edit/${p.id}">고치기</a>${p.status === 'published' ? `<a href="${postPath(p)}">보기</a>` : ''}<form method="post" action="/admin/hide" style="margin:0"><input type="hidden" name="id" value="${p.id}"><button class="btn" style="background:var(--sub)">${p.status === 'hidden' ? '다시 보이기' : '숨기기'}</button></form></div></div>`).join('');
+  return html(page({ title: '글쓰기 | 청효 소식판', noindex: true, body: `<h1>소식 올리기</h1><p class="meta">${esc(email)}로 들어옴</p>${note ? `<p class="card">${note}</p>` : ''}${adminForm()}<h2>올린 글</h2>${list || '<p class="lead">아직 없음</p>'}<p><a href="/admin/probe">시세 자료 연결 확인</a></p>` }), 200, { 'cache-control': 'no-store' });
+}
+
+async function adminSave(env, req, email) {
+  const fd = await req.formData();
+  const id = Number(fd.get('id')) || null;
+  const board = String(fd.get('board') || '');
+  const title = String(fd.get('title') || '').trim().slice(0, 80);
+  const body = String(fd.get('body') || '').trim().slice(0, 8000);
+  if (!boardById(board) || !title || !body) return adminHome(env, email, '<span class="warn">게시판·제목·본문을 모두 넣어 주세요.</span>');
+  const warn = riskyWords(title + ' ' + body);
+  if (warn.length && !fd.get('force')) {
+    return html(page({ title: '확인 필요 | 청효 소식판', noindex: true, body: `<h1>저장 전에 확인해 주세요</h1>${adminForm({ id, board, title, body, status: fd.get('draft') ? 'draft' : 'published', noindex: fd.get('noindex') ? 1 : 0 }, warn)}` }), 200, { 'cache-control': 'no-store' });
+  }
+  const t = nowIso();
+  const at = String(fd.get('publish_at') || '') || t;
+  const status = fd.get('draft') ? 'draft' : 'published';
+  const noindex = fd.get('noindex') ? 1 : 0;
+  let postId = id;
+  if (id) {
+    await env.DB.prepare('UPDATE posts SET board=?, title=?, body=?, status=?, noindex=?, updated_at=? WHERE id=?').bind(board, title, body, status, noindex, t, id).run();
+  } else {
+    const r = await env.DB.prepare('INSERT INTO posts (board, slug, title, body, status, noindex, publish_at, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(board, slugify(title), title, body, status, noindex, at, t, t).run();
+    postId = r.meta.last_row_id;
+  }
+  const photos = fd.getAll('photo'), wh = fd.getAll('photo_wh');
+  let photoNote = '';
+  if (photos.length && !env.MEDIA) photoNote = ' 사진 보관함(R2)이 아직 켜지지 않아 사진은 빠졌습니다.';
+  else for (const [i, ph] of photos.slice(0, 3).entries()) {
+    if (!ph || typeof ph === 'string' || ph.size > 4e6) continue;
+    const key = `${postId}-${Date.now()}-${i}.jpg`;
+    await env.MEDIA.put(key, ph.stream(), { httpMetadata: { contentType: 'image/jpeg' } });
+    const [w, h] = String(wh[i] || '').split('x').map(Number);
+    await env.DB.prepare('INSERT INTO media (key, post_id, alt, width, height, ord, created_at) VALUES (?,?,?,?,?,?,?)').bind(key, postId, title, w || null, h || null, i, t).run();
+  }
+  const saved = await env.DB.prepare('SELECT * FROM posts WHERE id=?').bind(postId).first();
+  if (saved.status === 'published' && saved.publish_at <= nowIso() && !shouldNoindex(saved)) await indexNow(env, [SITE(env, req) + postPath(saved)]).catch(() => {});
+  return adminHome(env, email, `저장했습니다. <a href="${postPath(saved)}">글 보기</a>${photoNote}`);
+}
+
+async function adminProbe(env, email) {
+  const ymd = kstDate(Date.now(), -1).replace(/-/g, '');
+  const r = await fetchDay(env, ymd);
+  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `probe ${ymd}: ${r.note}`).run();
+  const shape = r.shape ? `<p class="meta">받은 칸: ${esc(r.shape.join(', '))}</p>` : '';
+  const sample = r.sample ? `<pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r.sample, null, 1))}</pre>` : '';
+  return html(page({ title: '시세 연결 확인', noindex: true, body: `<h1>시세 자료 연결 확인</h1><p class="meta">${esc(email)} · ${ymd} 하루치</p><div class="card"><b>${r.ok ? '연결됨' : '연결 안 됨'}</b><p>${esc(r.note)}</p>${shape}${sample}</div><p><a href="/admin">돌아가기</a></p>` }), 200, { 'cache-control': 'no-store' });
+}
+
+async function admin(env, req, path) {
+  const email = await adminEmail(req, env);
+  if (!email) return html(page({ title: '관리자 전용', noindex: true, body: '<h1>관리자 전용 화면입니다</h1>' }), 403);
+  if (req.method === 'POST' && !sameOrigin(req)) return new Response('forbidden', { status: 403 });
+  if (path === '/admin' || path === '/admin/') return adminHome(env, email);
+  if (path === '/admin/save' && req.method === 'POST') return adminSave(env, req, email);
+  if (path === '/admin/hide' && req.method === 'POST') {
+    const id = Number((await req.formData()).get('id'));
+    await env.DB.prepare("UPDATE posts SET status = CASE status WHEN 'hidden' THEN 'published' ELSE 'hidden' END, updated_at=? WHERE id=?").bind(nowIso(), id).run();
+    return adminHome(env, email, '바꿨습니다.');
+  }
+  const m = path.match(/^\/admin\/edit\/(\d+)$/);
+  if (m) {
+    const p = await env.DB.prepare('SELECT * FROM posts WHERE id=?').bind(Number(m[1])).first();
+    if (!p) return notFound();
+    return html(page({ title: '고치기', noindex: true, body: `<h1>글 고치기</h1>${adminForm(p)}` }), 200, { 'cache-control': 'no-store' });
+  }
+  if (path === '/admin/probe') return adminProbe(env, email);
+  return notFound();
+}
+
+/* ---------------- 시세 수집(하루 한 번) ---------------- */
+export async function collect(env, now = Date.now()) {
+  const ymd = kstDate(now, -1).replace(/-/g, '');
+  const r = await fetchDay(env, ymd);
+  for (const row of r.rows) {
+    await env.DB.prepare('INSERT OR REPLACE INTO prices (survey_date, series, label, price, heads, fetched_at) VALUES (?,?,?,?,?,?)').bind(row.survey_date, row.series, row.label, row.price, row.heads, nowIso()).run();
+  }
+  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `${ymd}: ${r.note}; 저장 ${r.rows.length}줄`).run();
+  return r;
+}
+
+/* ---------------- 고정 페이지에 끼울 최근 소식(작은 JSON) ---------------- */
+async function liveJson(env) {
+  const posts = (await latest(env, null, 3)).map((p) => ({ title: p.title, url: postPath(p), board: boardById(p.board)?.name, at: p.publish_at }));
+  return new Response(JSON.stringify({ posts }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const path = url.pathname;
+    try {
+      if (path === '/admin' || path.startsWith('/admin/')) return await admin(env, req, path);
+      if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('method not allowed', { status: 405 });
+      if (env.INDEXNOW_KEY && path === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY);
+      if (path === '/news/sitemap.xml') return await sitemap(env, req);
+      if (path === '/news/feed.xml') return await feed(env, req);
+      if (path === '/news/live.json') return await liveJson(env);
+      if (path.startsWith('/media/') && env.MEDIA) {
+        const obj = await env.MEDIA.get(path.slice(7));
+        return obj ? new Response(obj.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=31536000, immutable' } }) : notFound();
+      }
+      if (path === '/news' ) return Response.redirect(url.origin + '/news/', 301);
+      if (path === '/news/') {
+        const posts = await latest(env, null, 20);
+        return html(page({ title: '청효 소식판', description: '청효 대표가 직접 올리는 한우 시세, 매장 소식, 국물 노트.', canonical: `${SITE(env, req)}/news/`, body: `<h1>청효 소식판</h1><p class="lead">청효 대표가 직접 올립니다.</p><h2>오늘의 한우 시세</h2>${await priceBlock(env)}<h2>최근 글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
+      }
+      const m = path.match(/^\/news\/([a-z]+)\/(?:(\d+)(?:-[^/]*)?\/?)?$/);
+      if (m) {
+        const b = boardById(m[1]);
+        if (!b) return notFound();
+        if (!m[2]) return path.endsWith('/') ? await boardPage(env, req, b) : Response.redirect(url.origin + path + '/', 301);
+        return await postPage(env, req, b, Number(m[2]));
+      }
+      if (env.ASSETS) return env.ASSETS.fetch(req); // 나중에 고정 페이지도 같은 Worker 로 옮기면 여기서 나간다
+      return notFound();
+    } catch (e) {
+      console.log('error', path, e && e.message);
+      return html(page({ title: '잠시 오류', noindex: true, body: '<h1>잠시 문제가 생겼습니다</h1><p>조금 뒤 다시 열어 주세요.</p>' }), 500);
+    }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(collect(env));
+  },
+};

@@ -1,0 +1,16 @@
+# 청효 소식판 (board/)
+
+대표만 글을 쓰는 실시간 게시판. 손님은 읽기만, 댓글·공개 글쓰기 없음. Cloudflare Worker + D1(+ R2 사진, 선택).
+계획 문서: 프로젝트 문서 "청효 질문형 페이지 + 실시간 게시판 계획".
+
+- 주소: `/news/`(전체), `/news/<게시판>/`, `/news/<게시판>/<번호>-<제목>/`, `/news/sitemap.xml`, `/news/feed.xml`, `/news/live.json`(고정 페이지에 끼울 최근 3개)
+- 관리자: `/admin` — Cloudflare Access 서명을 Worker 가 직접 검증. 설정 없으면 닫힘.
+- 게시판 목록: `src/boards.js` (지금 3개: 오늘의 한우 시세·청효 소식·국물 노트)
+- 짧은 글(공백 뺀 200자 미만)은 자동 noindex. 광고법 위험 단어는 저장 전 경고.
+- 시세: 축산물품질평가원 경락가격(공공데이터포털 15057912). 첫 실제 응답을 `/admin/probe` 로 본 뒤 `src/prices.js` FIELD 를 확정해야 저장이 시작된다.
+
+## 비밀·변수 (저장소에 쓰지 않음, Cloudflare 설정에서)
+DATA_GO_KEY(비밀), ADMIN_EMAIL(비밀), ACCESS_TEAM_DOMAIN, ACCESS_AUD, SITE_URL(도메인 정해지면), INDEXNOW_KEY
+
+## 명령
+`npm test` · 로컬: `npx wrangler d1 migrations apply cheonghyo-board-db --local` 후 `npx wrangler dev --local --var DEV_ADMIN:1`
