@@ -37,21 +37,24 @@ export function facts(r) {
     if (ing) f.push(['재료', ing.rows.length, '가지']);
     if (st) f.push(['만드는 순서', st.items.length, '단계']);
     for (const row of nu?.rows || []) {
-      if (row[0].startsWith('열량')) f.push(['열량 (1인분)', fmt(num(row[1])), 'kcal']);
+      if (row[0].startsWith('열량')) f.push(['열량 (1인분)', fmt(num(row[1])), 'kcal', 1]);
       if (row[0].startsWith('나트륨')) f.push(['나트륨 (1인분)', fmt(num(row[1])), 'mg']);
     }
   } else if (r.type === 'ingredient') {
     const bt = by('by_type'), co = by('co');
-    if (bt) { f.push(['들어가는 요리', bt.rows.reduce((s, x) => s + (num(x[1]) || 0), 0), '개']); f.push(['가장 많이 쓰는 곳', bt.rows[0][0], '']); }
+    if (bt) { f.push(['들어가는 요리', bt.rows.reduce((s, x) => s + (num(x[1]) || 0), 0), '개', 1]); f.push(['가장 많이 쓰는 곳', bt.rows[0][0], '']); }
     if (co) f.push(['자주 함께 쓰는 재료', co.rows[0][0], '']);
   }
   if (f.length < 2) return '';
-  return `<ul class="facts">${f.map(([k, v, u]) => `<li><span>${esc(k)}</span><strong>${esc(String(v))}${u ? `<small>${esc(u)}</small>` : ''}</strong></li>`).join('')}</ul>`;
+  return `<ul class="facts">${f.map(([k, v, u, key]) => `<li${key ? ' class="k"' : ''}><span>${esc(k)}</span><strong>${esc(String(v))}${u ? `<small>${esc(u)}</small>` : ''}</strong></li>`).join('')}</ul>`;
 }
 
 // 표 원본 (그래프 아래 "표로 보기")
 export const plainTable = (b, numCols = []) => `<div class="tscroll"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${b.columns.map((c, i) => `<th scope="col"${numCols.includes(i) ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td${numCols.includes(i) ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const tv = (b, numCols) => `<details class="tv"><summary>표로 보기</summary>${plainTable(b, numCols)}</details>`;
+
+// 많음 ▲ 빨강, 적음 ▼ 파랑 — 색과 기호를 항상 같이 (범이 규칙)
+const badge = c => c === '많은 편' ? '<span class="badge up">▲ 많은 편</span>' : c === '적은 편' ? '<span class="badge dn">▼ 적은 편</span>' : c && c !== '-' ? `<span class="badge">${esc(c)}</span>` : '';
 
 // 영양: 이 요리 vs 같은 종류 중앙값 — 같은 기준(1인분)끼리만, 성분마다 따로 눈금
 export function nutritionBars(b) {
@@ -62,11 +65,11 @@ export function nutritionBars(b) {
   const g = rows.map(x => {
     const max = Math.max(x.v, x.m) || 1;
     const name = x.k.replace(/\(.*\)/, ''), unit = (x.k.match(/\((.*)\)/) || [])[1] || '';
-    return `<div class="bar-g" role="group" aria-label="${esc(`${name}: 이 요리 ${fmt(x.v)}${unit}, ${mLabel} ${fmt(x.m)}${unit}, ${x.c}`)}"><div class="bar-h"><span>${esc(name)}</span>${x.c && x.c !== '-' ? `<span class="badge">${esc(x.c)}</span>` : ''}</div>
+    return `<div class="bar-g" role="group" aria-label="${esc(`${name}: 이 요리 ${fmt(x.v)}${unit}, ${mLabel} ${fmt(x.m)}${unit}, ${x.c}`)}"><div class="bar-h"><span>${esc(name)}</span>${badge(x.c)}</div>
 <div class="bar" aria-hidden="true"><span>이 요리</span><span class="t"><span class="f" style="width:${(x.v / max * 100).toFixed(1)}%"></span></span><b>${fmt(x.v)}${esc(unit)}</b></div>
 <div class="bar m" aria-hidden="true"><span>중앙값</span><span class="t"><span class="f" style="width:${(x.m / max * 100).toFixed(1)}%"></span></span><b>${fmt(x.m)}${esc(unit)}</b></div></div>`;
   }).join('');
-  return `<div class="bars"><p class="legend"><span><i style="background:var(--acc)"></i>${esc(other)}</span><span><i style="background:var(--bar2)"></i>${esc(mLabel)}</span></p>${g}</div><p class="note">${esc(b.caption || '')} 막대 길이는 성분마다 따로 맞췄습니다(두 값 중 큰 쪽이 끝).</p>${tv(b, [1, 2])}`;
+  return `<div class="bars"><p class="legend"><span><i style="background:var(--fg)"></i>${esc(other)}</span><span><i style="background:var(--line)"></i>${esc(mLabel)}</span></p>${g}</div><p class="note">${esc(b.caption || '')} 막대 길이는 성분마다 따로 맞췄습니다(두 값 중 큰 쪽이 끝).</p>${tv(b, [1, 2])}`;
 }
 
 // 종류별 요리 수 막대 (한 눈금)
