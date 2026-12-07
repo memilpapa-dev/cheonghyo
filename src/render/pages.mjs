@@ -6,7 +6,11 @@ export const urlOf = r => `/${r.section}/${r.slug}/`;
 
 function block(ctx, b) {
   switch (b.kind) {
-    case 'text': return (b.heading ? `<h2>${esc(b.heading)}</h2>` : '') + b.paras.map(p => `<p>${esc(p)}</p>`).join('');
+    case 'text': {
+      const html = (b.heading ? `<h2>${esc(b.heading)}</h2>` : '') + b.paras.map(p => `<p>${esc(p)}</p>`).join('');
+      // 검수용 빌드에서만: 직접 쓴(AI 초안 포함) 문단을 표시해 검수자가 원천과 구분하게 한다
+      return ctx.mode !== 'production' && b.origin === 'written' ? `<div class="slot" style="border-style:dashed"><small class="meta">검수용 표시 · 직접 쓴 글 (AI 초안)</small>${html}</div>` : html;
+    }
     case 'table': return `${b.heading ? `<h2>${esc(b.heading)}</h2>` : ''}<div class="tscroll"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${b.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'compare': return `${b.heading ? `<h2>${esc(b.heading)}</h2>` : ''}<div class="tscroll"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr><th scope="col">기준</th><th scope="col">${esc(b.left)}</th><th scope="col">${esc(b.right)}</th></tr></thead><tbody>${b.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
     case 'steps': return `${b.heading ? `<h2>${esc(b.heading)}</h2>` : ''}<ol class="steps">${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>`;

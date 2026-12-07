@@ -1,0 +1,3801 @@
+{
+ "_note": "단계 출시 계획. day 0 = 출시일, 이후 숫자는 출시일로부터 며칠째 공개. launch_date(또는 LAUNCH_DATE 환경변수)가 정해지면 날짜로 바뀐다. scripts/plan-launch.mjs 가 다시 만든다. status 만 사람이 넣는다.",
+ "launch_date": null,
+ "target": 450,
+ "per_day": 7,
+ "generated_at": "2026-12-07",
+ "pages": {
+  "dish-gomtang-copy": {
+   "tier": 3
+  },
+  "store-jiwolri": {
+   "tier": 2
+  },
+  "dish-abokado-dalgyal-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-abokado-dubu-saelreodeu": {
+   "tier": 3
+  },
+  "dish-abokado-suransaelreodeu": {
+   "tier": 3
+  },
+  "dish-abokado-yeoneosaelreodeu": {
+   "tier": 3
+  },
+  "dish-aehobak-sundae": {
+   "tier": 3
+  },
+  "dish-aehobakdeulkkaebokeum": {
+   "tier": 3
+  },
+  "dish-aehobakjangtteokmalibap": {
+   "tier": 3
+  },
+  "dish-aehobakjeon-menbosyawa-kongguknyokki": {
+   "tier": 3
+  },
+  "dish-agwinagasakijorim": {
+   "tier": 3
+  },
+  "dish-alkongdalkongjeon": {
+   "tier": 3
+  },
+  "dish-alpabet-seupeu": {
+   "tier": 3
+  },
+  "dish-alrokdalrok-sigeumchi-danggeun-sujebi": {
+   "tier": 3
+  },
+  "dish-alrokdalrokhwajeon-myeolchidubujeon": {
+   "tier": 3
+  },
+  "dish-alrokdalrokyeongeuntwigim": {
+   "tier": 3
+  },
+  "dish-amondeuchikinbol": {
+   "tier": 3
+  },
+  "dish-ansimseuteikeu": {
+   "tier": 3
+  },
+  "dish-asak": {
+   "tier": 3
+  },
+  "dish-asiasik-chaeso-dubu-bokeum": {
+   "tier": 3
+  },
+  "dish-auk-doenjangmuchim": {
+   "tier": 3
+  },
+  "dish-babikyurijotto": {
+   "tier": 3
+  },
+  "dish-badahyangi-pungbuhan-jeonbokjuk": {
+   "tier": 3
+  },
+  "dish-badawanjatang": {
+   "tier": 2
+  },
+  "dish-bae-kkakdugi": {
+   "tier": 3
+  },
+  "dish-baechu-dalgyalbokeum": {
+   "tier": 3
+  },
+  "dish-baechudoenjangguk": {
+   "tier": 2
+  },
+  "dish-baechugeotjeoli": {
+   "tier": 3
+  },
+  "dish-baechugwanjakanape": {
+   "tier": 3
+  },
+  "dish-baechutoranguk": {
+   "tier": 2
+  },
+  "dish-baekgimchidaksalsaelreodeu": {
+   "tier": 3
+  },
+  "dish-baekgimchijukkumisaelreodeu": {
+   "tier": 3
+  },
+  "dish-baekgimchikongbijijjigae": {
+   "tier": 2
+  },
+  "dish-baekilsongibeoseot-bokeum": {
+   "tier": 3
+  },
+  "dish-baekkakdugi": {
+   "tier": 3
+  },
+  "dish-baektaesundubujjigae": {
+   "tier": 2
+  },
+  "dish-baemulgimchi": {
+   "tier": 3
+  },
+  "dish-bajirak-bokeummyeon": {
+   "tier": 3
+  },
+  "dish-bajirak-makeunguk": {
+   "tier": 2
+  },
+  "dish-bajirak-miyeokguk": {
+   "tier": 2
+  },
+  "dish-bajirakgajamiwantangguk": {
+   "tier": 2
+  },
+  "dish-bajirakmaesaengijeon": {
+   "tier": 3
+  },
+  "dish-bajirakmakeunguk": {
+   "tier": 2
+  },
+  "dish-bajiraksilgonyakpaseuta": {
+   "tier": 3
+  },
+  "dish-bajiraksujebibokeum": {
+   "tier": 3
+  },
+  "dish-balsamikeuro-yangnyeomhan-chaesoyori": {
+   "tier": 3
+  },
+  "dish-balsamikgwa-rojeumariro-hyangeul-naen-obeungui-yachae": {
+   "tier": 3
+  },
+  "dish-balsamiksoseureul-gyeotdeulin-oriseuteikeu": {
+   "tier": 3
+  },
+  "dish-bananakeurimpaseuta": {
+   "tier": 3
+  },
+  "dish-bananareul-gamssan-ilbonsik-dalgyalmali": {
+   "tier": 3
+  },
+  "dish-bangaip-dakgogimali": {
+   "tier": 3
+  },
+  "dish-bangultomato-sobaki": {
+   "tier": 3
+  },
+  "dish-bangultomatoreul-gyeotdeulin-neobianiguiwa-ssambap": {
+   "tier": 3
+  },
+  "dish-bap-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-baphatdogeu": {
+   "tier": 3
+  },
+  "dish-bapkeuroket": {
+   "tier": 3
+  },
+  "dish-bapseutik": {
+   "tier": 3
+  },
+  "dish-beikeon-gaji-mali": {
+   "tier": 3
+  },
+  "dish-beikeonmilpoeyu": {
+   "tier": 2
+  },
+  "dish-beoseot-chamchi-mureunbap": {
+   "tier": 3
+  },
+  "dish-beoseot-deulkkaetang": {
+   "tier": 2
+  },
+  "dish-beoseot-duyu-soseu-bokeum": {
+   "tier": 3
+  },
+  "dish-beoseot-gulsoseu-bokeum": {
+   "tier": 3
+  },
+  "dish-beoseot-rijotto-919": {
+   "tier": 3
+  },
+  "dish-beoseot-rijotto": {
+   "tier": 3
+  },
+  "dish-beoseotbaechumali": {
+   "tier": 3
+  },
+  "dish-beoseotchogyetang": {
+   "tier": 3
+  },
+  "dish-beoseoteul-neoteun-gaji-rajanya": {
+   "tier": 3
+  },
+  "dish-beoseotgondeurebap": {
+   "tier": 3
+  },
+  "dish-beoseotguiwa-dubutareutareu-soseu": {
+   "tier": 3
+  },
+  "dish-beoseotgwa-dubu-bipeuwelringteon": {
+   "tier": 3
+  },
+  "dish-beoseotkongbulgogi": {
+   "tier": 3
+  },
+  "dish-beoseotmandujjim": {
+   "tier": 3
+  },
+  "dish-beoseotrijotto": {
+   "tier": 3
+  },
+  "dish-beoseotsoseureul-gyeotdeulin-dwaeji-deungsim-seuteikeu": {
+   "tier": 3
+  },
+  "dish-beoseotsundubujjigae": {
+   "tier": 2
+  },
+  "dish-beoseottangsu": {
+   "tier": 3
+  },
+  "dish-beoteochikinkare": {
+   "tier": 3
+  },
+  "dish-beulraekbin-gonyakguksu": {
+   "tier": 3
+  },
+  "dish-beulruberinaengseupeu": {
+   "tier": 3
+  },
+  "dish-beurokeolri-danhobakseupeuwa-wandukongpyure": {
+   "tier": 3
+  },
+  "dish-beurokolri-keolripeulrawo-saelreodeuwa-duyu-yogeoteu-soseu": {
+   "tier": 3
+  },
+  "dish-beurokolri-soegogi-bokeum": {
+   "tier": 3
+  },
+  "dish-beurokolrigyeongwaryubokeum": {
+   "tier": 3
+  },
+  "dish-beurokolriseupeu": {
+   "tier": 3
+  },
+  "dish-bireumnamul-doenjangmuchim": {
+   "tier": 3
+  },
+  "dish-bireumnamulgeotjeoli": {
+   "tier": 3
+  },
+  "dish-bita-oi-mulgimchi": {
+   "tier": 3
+  },
+  "dish-bitaminiyusik": {
+   "tier": 3
+  },
+  "dish-biteu-baechupikeul": {
+   "tier": 3
+  },
+  "dish-biteu-danhobak-paseuta": {
+   "tier": 3
+  },
+  "dish-biteumujeolim": {
+   "tier": 3
+  },
+  "dish-biteuyangpagimchi": {
+   "tier": 3
+  },
+  "dish-bokbunjasoseureul-gyeotdeulin-dakterin": {
+   "tier": 3
+  },
+  "dish-bomjumeokbap-774": {
+   "tier": 3
+  },
+  "dish-bomjumeokbap": {
+   "tier": 3
+  },
+  "dish-bomnalui-yeonmot": {
+   "tier": 3
+  },
+  "dish-bomnamulbap": {
+   "tier": 3
+  },
+  "dish-bomnamuljumeokbap": {
+   "tier": 3
+  },
+  "dish-bomoteul-ipeun-dak": {
+   "tier": 3
+  },
+  "dish-buchu-baemuchim": {
+   "tier": 3
+  },
+  "dish-buchu-konggaru-jjim": {
+   "tier": 3
+  },
+  "dish-buchujogaesal-kongbijijorim": {
+   "tier": 3
+  },
+  "dish-budaedoenjangjjigae": {
+   "tier": 2
+  },
+  "dish-bukeobibimbap": {
+   "tier": 3
+  },
+  "dish-bulgogi-soseureul-gyeotdeulin-dubugui": {
+   "tier": 3
+  },
+  "dish-bulgogideopbap": {
+   "tier": 3
+  },
+  "dish-bulgogiminibol": {
+   "tier": 3
+  },
+  "dish-byeolmibyeongeojorim": {
+   "tier": 3
+  },
+  "dish-chadolbakibokeum": {
+   "tier": 3
+  },
+  "dish-chadolbakigui": {
+   "tier": 3
+  },
+  "dish-chaeso-paenkeik": {
+   "tier": 3
+  },
+  "dish-chaeso-peuritata": {
+   "tier": 3
+  },
+  "dish-chaesobibimbap": {
+   "tier": 3
+  },
+  "dish-chaesochobap": {
+   "tier": 3
+  },
+  "dish-chaesoeomuk": {
+   "tier": 3
+  },
+  "dish-chaesomaliwa-gogumagajigui": {
+   "tier": 3
+  },
+  "dish-chaesorolchobap": {
+   "tier": 3
+  },
+  "dish-chagaun-danggeun-supeu": {
+   "tier": 3
+  },
+  "dish-chal-eomukjjim": {
+   "tier": 3
+  },
+  "dish-chamchi-dubu-hambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-chamchi-soegogi-yangsangchu-ssam": {
+   "tier": 3
+  },
+  "dish-chamchibibimbaprol": {
+   "tier": 3
+  },
+  "dish-chamchidubu-jumeokbap": {
+   "tier": 3
+  },
+  "dish-chamgireum-deuresingui-jeukseok-saelreodeu": {
+   "tier": 3
+  },
+  "dish-chamkkae-orenji-soegogi": {
+   "tier": 3
+  },
+  "dish-chamkkaegajimalibap": {
+   "tier": 3
+  },
+  "dish-chamkkaeheukim-jayeondubusaelreodeu": {
+   "tier": 3
+  },
+  "dish-chamnamul-maekomhambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-chamnamul-soborodeopbap": {
+   "tier": 3
+  },
+  "dish-chamnamuldwaejigogisaelreodeu": {
+   "tier": 3
+  },
+  "dish-chamnamulmumali-mulgimchi": {
+   "tier": 3
+  },
+  "dish-chamnamulpeseuto-paseuta": {
+   "tier": 3
+  },
+  "dish-chamoekkakdugi": {
+   "tier": 3
+  },
+  "dish-chanbapgimchidalgyaljjim": {
+   "tier": 3
+  },
+  "dish-chanbapiyongdakjuk": {
+   "tier": 3
+  },
+  "dish-chapssal-huinsal-saengseonjjim": {
+   "tier": 3
+  },
+  "dish-cheonggukjang-dubu-geomeunkkae-naengseupeu": {
+   "tier": 3
+  },
+  "dish-cheonggukjang-siraegijeon": {
+   "tier": 3
+  },
+  "dish-cheonggukjang-ttookguksu": {
+   "tier": 3
+  },
+  "dish-cheonggukjangbokeumbap": {
+   "tier": 3
+  },
+  "dish-cheonggukjangjijim-keilssambap": {
+   "tier": 3
+  },
+  "dish-cheonggukjangsoseu-yeoneo-seuteikeu": {
+   "tier": 3
+  },
+  "dish-cheonggyeongchae-gimchi": {
+   "tier": 3
+  },
+  "dish-chijayeongeunmulgimchi": {
+   "tier": 3
+  },
+  "dish-chijeu-danhobak": {
+   "tier": 3
+  },
+  "dish-chijeu-dubu-twigim": {
+   "tier": 3
+  },
+  "dish-chijeudubusaelreodeu": {
+   "tier": 3
+  },
+  "dish-chijeurijotto": {
+   "tier": 3
+  },
+  "dish-chijeutomato-gajigui": {
+   "tier": 3
+  },
+  "dish-chikeorisaelreodeuwa-olribeu-maneul-soseu": {
+   "tier": 3
+  },
+  "dish-chikin-beogeo-seuteikeu": {
+   "tier": 3
+  },
+  "dish-chikin-soegogi-ttangkongsoseu-kkochi": {
+   "tier": 3
+  },
+  "dish-chikinwanjaseupeu": {
+   "tier": 3
+  },
+  "dish-chilgokseokryuguksu": {
+   "tier": 3
+  },
+  "dish-chilrisaeu": {
+   "tier": 3
+  },
+  "dish-chogyesaelreodeu": {
+   "tier": 3
+  },
+  "dish-chogyetang": {
+   "tier": 2
+  },
+  "dish-chogyetanggwa-sasaekgonyak": {
+   "tier": 3
+  },
+  "dish-chwinamuldeulkkaemuchim": {
+   "tier": 3
+  },
+  "dish-daechudaksalrijotto": {
+   "tier": 3
+  },
+  "dish-daechujuk": {
+   "tier": 3
+  },
+  "dish-daegu-keurimseutyu": {
+   "tier": 3
+  },
+  "dish-daegubeoseotgui": {
+   "tier": 3
+  },
+  "dish-daegujiritang": {
+   "tier": 2
+  },
+  "dish-daehajorim": {
+   "tier": 3
+  },
+  "dish-daehamaneulbokeumbap": {
+   "tier": 3
+  },
+  "dish-daieoteuguksu": {
+   "tier": 3
+  },
+  "dish-dakbong-rojeseutyu": {
+   "tier": 3
+  },
+  "dish-dakbongjumeokbap": {
+   "tier": 3
+  },
+  "dish-dakgalbibokeummyeon": {
+   "tier": 3
+  },
+  "dish-dakgangjeong": {
+   "tier": 3
+  },
+  "dish-dakgaseumsal-beurokolri-mandu": {
+   "tier": 3
+  },
+  "dish-dakgaseumsal-chaesossam": {
+   "tier": 3
+  },
+  "dish-dakgaseumsal-dubuseon": {
+   "tier": 3
+  },
+  "dish-dakgaseumsal-seuteikeu": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalcheongpomukbibimbap": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalhodukeuroket": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalhyeonmiseuteikeu": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalkanape": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalmali": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalrijotto": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalsaendeuseuteikeu": {
+   "tier": 3
+  },
+  "dish-dakgaseumsalseutyu": {
+   "tier": 3
+  },
+  "dish-dakgogi-babikyu": {
+   "tier": 3
+  },
+  "dish-dakgogi-chalkkaeppang": {
+   "tier": 3
+  },
+  "dish-dakgogi-pyeonyuk": {
+   "tier": 3
+  },
+  "dish-dakgogi-wanjasamgyejuk": {
+   "tier": 3
+  },
+  "dish-dakgogibokeumbap": {
+   "tier": 3
+  },
+  "dish-dakgogichaesoseupageti": {
+   "tier": 3
+  },
+  "dish-dakgogigimchijjigae": {
+   "tier": 2
+  },
+  "dish-dakgogipaseuta": {
+   "tier": 3
+  },
+  "dish-dakgogiraiseurol": {
+   "tier": 3
+  },
+  "dish-dakgogiseuteikeu": {
+   "tier": 3
+  },
+  "dish-dakgogittottia": {
+   "tier": 3
+  },
+  "dish-dakgogiwolnamssam": {
+   "tier": 3
+  },
+  "dish-dakgomtang": {
+   "tier": 2
+  },
+  "dish-daknalgaetwigim": {
+   "tier": 3
+  },
+  "dish-daksundae": {
+   "tier": 3
+  },
+  "dish-dalkomgwailkkakdugi": {
+   "tier": 3
+  },
+  "dish-dalkomseuteikeu": {
+   "tier": 3
+  },
+  "dish-dalraebassakbulgogi": {
+   "tier": 3
+  },
+  "dish-dalraedubugimchimuchim": {
+   "tier": 3
+  },
+  "dish-damagodohu": {
+   "tier": 3
+  },
+  "dish-damyangsiktteokgalbi-yachaessam": {
+   "tier": 3
+  },
+  "dish-dangampikeul": {
+   "tier": 3
+  },
+  "dish-danhobak-doenjangmaeswiwa-haemulgulrimmandu": {
+   "tier": 3
+  },
+  "dish-danhobak-dubu-potaju": {
+   "tier": 3
+  },
+  "dish-danhobak-dubujjim": {
+   "tier": 3
+  },
+  "dish-danhobak-majeon": {
+   "tier": 3
+  },
+  "dish-danhobak-ratatui": {
+   "tier": 3
+  },
+  "dish-danhobak-saengseontangsu-kiwisoseu": {
+   "tier": 3
+  },
+  "dish-danhobak-saeujjim": {
+   "tier": 3
+  },
+  "dish-danhobak-seupeu": {
+   "tier": 3
+  },
+  "dish-danhobak-yanggogibokeum": {
+   "tier": 3
+  },
+  "dish-danhobakbaechudoenjangguk": {
+   "tier": 2
+  },
+  "dish-danhobakdakkkochi": {
+   "tier": 3
+  },
+  "dish-danhobakhambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-danhobakjeon": {
+   "tier": 3
+  },
+  "dish-danhobakjeyukbokeum": {
+   "tier": 3
+  },
+  "dish-danhobakkeurimpaseuta": {
+   "tier": 3
+  },
+  "dish-danhobakpija": {
+   "tier": 3
+  },
+  "dish-danhobakrijotto": {
+   "tier": 3
+  },
+  "dish-danhobaksaengchae": {
+   "tier": 3
+  },
+  "dish-danhobaksogogirol": {
+   "tier": 3
+  },
+  "dish-danhobaktteokboki": {
+   "tier": 3
+  },
+  "dish-danhobaktteokgalbi": {
+   "tier": 3
+  },
+  "dish-danhobakyaksik": {
+   "tier": 3
+  },
+  "dish-dasimajeon": {
+   "tier": 3
+  },
+  "dish-deodeokbiteumulgimchi": {
+   "tier": 3
+  },
+  "dish-deodeokeolgaligeotjeoli": {
+   "tier": 3
+  },
+  "dish-deulkkae-gonyak-naengchae": {
+   "tier": 3
+  },
+  "dish-deulkkae-samgyemyeon": {
+   "tier": 3
+  },
+  "dish-deulkkaedoenjangyukgaejang": {
+   "tier": 2
+  },
+  "dish-deulkkaegonyaksujebi": {
+   "tier": 3
+  },
+  "dish-deulkkaejuk": {
+   "tier": 3
+  },
+  "dish-deulkkaekalguksu": {
+   "tier": 3
+  },
+  "dish-deulkkaesamgyeopsalgwa-chamoessamjang": {
+   "tier": 3
+  },
+  "dish-deulkkaesundubujjigae": {
+   "tier": 2
+  },
+  "dish-deungsim-baegui": {
+   "tier": 3
+  },
+  "dish-deungsimchaesorol": {
+   "tier": 3
+  },
+  "dish-doenjang-dubujjigae": {
+   "tier": 2
+  },
+  "dish-doenjangguk": {
+   "tier": 2
+  },
+  "dish-doenjangkeurimsoseu-japgok-omeuraiseu": {
+   "tier": 3
+  },
+  "dish-doenjangnaengguk": {
+   "tier": 2
+  },
+  "dish-doenjangsigeumchiongsimi": {
+   "tier": 2
+  },
+  "dish-doenjangsukseongjeosubunsuyuk": {
+   "tier": 3
+  },
+  "dish-dolnamul-saelreodeu": {
+   "tier": 3
+  },
+  "dish-donbulgogi-painaepeulbokeum": {
+   "tier": 3
+  },
+  "dish-donggeuldonggeuldoneot": {
+   "tier": 3
+  },
+  "dish-donsuyuk-haemulnaengchae": {
+   "tier": 3
+  },
+  "dish-doraji-yujacheongsaengchae": {
+   "tier": 3
+  },
+  "dish-dotorimuk-kongguk": {
+   "tier": 2
+  },
+  "dish-dubu-bibimhobakssam": {
+   "tier": 3
+  },
+  "dish-dubu-chaeso-bokeumbap": {
+   "tier": 3
+  },
+  "dish-dubu-dalgyaljeon": {
+   "tier": 3
+  },
+  "dish-dubu-haesanmul-kkochigui": {
+   "tier": 3
+  },
+  "dish-dubu-kapeurije": {
+   "tier": 3
+  },
+  "dish-dubu-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-dubu-saeubol": {
+   "tier": 3
+  },
+  "dish-dubu-twigim-jorim": {
+   "tier": 3
+  },
+  "dish-dubuchaesosaelreodeu": {
+   "tier": 3
+  },
+  "dish-dubucheonggukjangjuk": {
+   "tier": 3
+  },
+  "dish-dubudalgyaldeopbap": {
+   "tier": 3
+  },
+  "dish-dubudoenjangmuchim": {
+   "tier": 3
+  },
+  "dish-dubugonyakjorim": {
+   "tier": 3
+  },
+  "dish-dubugonyakpaseuta": {
+   "tier": 3
+  },
+  "dish-dubugui-beoseotsoseu": {
+   "tier": 3
+  },
+  "dish-dubuhaemulwanja": {
+   "tier": 3
+  },
+  "dish-dubukeurim-gwanjanyoki": {
+   "tier": 3
+  },
+  "dish-dubukkanape": {
+   "tier": 3
+  },
+  "dish-dubumalijjim": {
+   "tier": 3
+  },
+  "dish-dubusaelreodeu-memilgimbap": {
+   "tier": 3
+  },
+  "dish-dubuseongwa-jeonateuryum-gyeoja-ganjangsoseu": {
+   "tier": 3
+  },
+  "dish-dubuseuteikeu": {
+   "tier": 3
+  },
+  "dish-dubutwigim-musoseu": {
+   "tier": 3
+  },
+  "dish-dugajimuksaelreodeu": {
+   "tier": 3
+  },
+  "dish-dungjitwigim-556": {
+   "tier": 3
+  },
+  "dish-dungjitwigim": {
+   "tier": 3
+  },
+  "dish-dureupbuchu-sogogimali": {
+   "tier": 3
+  },
+  "dish-duyu-keurim-hyeonmirisoto": {
+   "tier": 3
+  },
+  "dish-duyu-ma-tteokgalbi": {
+   "tier": 3
+  },
+  "dish-duyu-raikeu-paseuta": {
+   "tier": 3
+  },
+  "dish-dwaeji-hamcho-deopbap": {
+   "tier": 3
+  },
+  "dish-dwaejigalbi-bokeum": {
+   "tier": 3
+  },
+  "dish-dwaejigalbiguiwa-baekgimchiwainjorim": {
+   "tier": 3
+  },
+  "dish-dwaejigogi-chapssalbuchim": {
+   "tier": 3
+  },
+  "dish-dwaejigogi-sukjudeopbap": {
+   "tier": 3
+  },
+  "dish-dwaejigogi-suyuk-buchubuchim": {
+   "tier": 3
+  },
+  "dish-dwaejigogi-tomato-dububokeum": {
+   "tier": 3
+  },
+  "dish-dwaejigogimalitwigim": {
+   "tier": 3
+  },
+  "dish-dwaejimeorisuyukmakeunjeongol": {
+   "tier": 3
+  },
+  "dish-dwaejisuyukmakeunjeongol": {
+   "tier": 2
+  },
+  "dish-eolgali-muchim": {
+   "tier": 3
+  },
+  "dish-eolkeun-kongnamul-sujebi": {
+   "tier": 3
+  },
+  "dish-eomuk-japchae": {
+   "tier": 3
+  },
+  "dish-eorini-seusi": {
+   "tier": 3
+  },
+  "dish-eummekkokkodoldol": {
+   "tier": 3
+  },
+  "dish-gajamissukguk": {
+   "tier": 2
+  },
+  "dish-gaji-tangsuyuk": {
+   "tier": 3
+  },
+  "dish-gajibokeum-1034": {
+   "tier": 3
+  },
+  "dish-gajibokeum": {
+   "tier": 3
+  },
+  "dish-gajibokeumbap": {
+   "tier": 3
+  },
+  "dish-gajigeotjeoli": {
+   "tier": 3
+  },
+  "dish-gajimalisaelreodeu": {
+   "tier": 3
+  },
+  "dish-gajinamulnaengguk": {
+   "tier": 3
+  },
+  "dish-gajirattattui": {
+   "tier": 3
+  },
+  "dish-gajitomatogui": {
+   "tier": 3
+  },
+  "dish-gajiyeoneogui": {
+   "tier": 3
+  },
+  "dish-galchigochujanggui": {
+   "tier": 3
+  },
+  "dish-galrikchipdongtaegui": {
+   "tier": 3
+  },
+  "dish-gamdaktteokgalbi": {
+   "tier": 3
+  },
+  "dish-gamgyul-gimchi": {
+   "tier": 3
+  },
+  "dish-gamgyulkongsaelreodeu": {
+   "tier": 3
+  },
+  "dish-gamja-jumeokbap": {
+   "tier": 3
+  },
+  "dish-gamja-paenkeik": {
+   "tier": 3
+  },
+  "dish-gamjamiyeokguk": {
+   "tier": 2
+  },
+  "dish-gamjanaengchae": {
+   "tier": 3
+  },
+  "dish-gamjaneutaribeoseotguk": {
+   "tier": 2
+  },
+  "dish-gamjareul-gyeotdeulin-yachaeseutyu": {
+   "tier": 3
+  },
+  "dish-gamtaesaelreodeumaliwa-beoseotmalikkanpung": {
+   "tier": 3
+  },
+  "dish-ganghwanggogumabap": {
+   "tier": 3
+  },
+  "dish-ganjangagwijjim": {
+   "tier": 3
+  },
+  "dish-ganjanggonyakbokeumguksu": {
+   "tier": 3
+  },
+  "dish-ganjangsoseureul-gyeotdeulin-saeujeonbokjjim": {
+   "tier": 3
+  },
+  "dish-ganpyeonjogijjim": {
+   "tier": 3
+  },
+  "dish-ganpyeonkongguksu": {
+   "tier": 3
+  },
+  "dish-geomeunkong-seupeu": {
+   "tier": 3
+  },
+  "dish-geomeunkongboridoenjangjjigae": {
+   "tier": 2
+  },
+  "dish-geomeunkongbuchujeon": {
+   "tier": 3
+  },
+  "dish-geomeunkongguksu": {
+   "tier": 3
+  },
+  "dish-geomeunkongpisiboljorim": {
+   "tier": 3
+  },
+  "dish-geondotorimukbeoseotdeulkkaeguk": {
+   "tier": 2
+  },
+  "dish-geonganggajimali-chamkkaemayososeu": {
+   "tier": 3
+  },
+  "dish-geonganggeurin-saelreodeuwa-gosohan-duyudeuresing": {
+   "tier": 3
+  },
+  "dish-geumtaejjim": {
+   "tier": 3
+  },
+  "dish-geunchaeryujumeokbap": {
+   "tier": 3
+  },
+  "dish-geundaessambapgwa-myeolchigyeongwaryussamjang": {
+   "tier": 3
+  },
+  "dish-geurinkeori": {
+   "tier": 3
+  },
+  "dish-gimchi-gogumabap": {
+   "tier": 3
+  },
+  "dish-gimchibapgeuratang": {
+   "tier": 3
+  },
+  "dish-gimchiyangbaechubokeum": {
+   "tier": 3
+  },
+  "dish-gimjaban": {
+   "tier": 3
+  },
+  "dish-gimmalidubuseuteikeu": {
+   "tier": 3
+  },
+  "dish-gochu-jangtteok": {
+   "tier": 3
+  },
+  "dish-gochugimchi": {
+   "tier": 3
+  },
+  "dish-gochujang-gaseupacho-muljjolmyeon": {
+   "tier": 3
+  },
+  "dish-gochujang-rattattui": {
+   "tier": 3
+  },
+  "dish-gochujangkareunewa-k-ssambap": {
+   "tier": 3
+  },
+  "dish-gochujapchae": {
+   "tier": 3
+  },
+  "dish-godeungeo-gangjeong": {
+   "tier": 3
+  },
+  "dish-godeungeo-mukmalraengi-naengsoba": {
+   "tier": 3
+  },
+  "dish-godeungeo-rattattui-paseuta": {
+   "tier": 3
+  },
+  "dish-godeungeodoenjanggui": {
+   "tier": 3
+  },
+  "dish-godeungeogui": {
+   "tier": 3
+  },
+  "dish-godeungeokaretangsu": {
+   "tier": 3
+  },
+  "dish-gogiwandujorim": {
+   "tier": 3
+  },
+  "dish-goguma-gimchi": {
+   "tier": 3
+  },
+  "dish-goguma-ppaseu": {
+   "tier": 3
+  },
+  "dish-goguma-tarakjuk": {
+   "tier": 3
+  },
+  "dish-gogumabananasaelreodeu": {
+   "tier": 3
+  },
+  "dish-gogumadubuseuteikeu": {
+   "tier": 3
+  },
+  "dish-gogumasundeulkkaenamul": {
+   "tier": 3
+  },
+  "dish-gogumasunnamul": {
+   "tier": 3
+  },
+  "dish-golbaengigwailmuchim": {
+   "tier": 3
+  },
+  "dish-golbaengimuchim": {
+   "tier": 3
+  },
+  "dish-golbaengimuchimgwa-samgyeopsalsuyuk": {
+   "tier": 3
+  },
+  "dish-gondeure-bapbeogeo": {
+   "tier": 3
+  },
+  "dish-gondeureya-sundubu-aranchini": {
+   "tier": 3
+  },
+  "dish-gonyak-baekgimchi-mali": {
+   "tier": 3
+  },
+  "dish-gonyak-gamjajorim": {
+   "tier": 3
+  },
+  "dish-gonyak-gaseu": {
+   "tier": 3
+  },
+  "dish-gonyakbaekgimchimali": {
+   "tier": 3
+  },
+  "dish-gonyakhambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-gonyakjapchae": {
+   "tier": 3
+  },
+  "dish-gonyaknaengmyeon": {
+   "tier": 3
+  },
+  "dish-gosaripajeon-dangamjeon": {
+   "tier": 3
+  },
+  "dish-gugijamodeumjangjorim": {
+   "tier": 3
+  },
+  "dish-gul-dubu-guk": {
+   "tier": 2
+  },
+  "dish-gulrimmandudoenjangguk": {
+   "tier": 2
+  },
+  "dish-guun-dakgogi-saelreodeuwa-jeonateuryum-gwail-deuresing": {
+   "tier": 3
+  },
+  "dish-guun-jumeokbap": {
+   "tier": 3
+  },
+  "dish-guunchaesowa-ganjangremon-soseu": {
+   "tier": 3
+  },
+  "dish-guunjumeokbap": {
+   "tier": 3
+  },
+  "dish-gwail-gimchi": {
+   "tier": 3
+  },
+  "dish-gwail-meokeun-daktangsu": {
+   "tier": 3
+  },
+  "dish-gwail-yogureuteu-saelreodeu": {
+   "tier": 3
+  },
+  "dish-gwailgalbijjim": {
+   "tier": 3
+  },
+  "dish-gwailgeotjeoli": {
+   "tier": 3
+  },
+  "dish-gwailgyeojachae": {
+   "tier": 3
+  },
+  "dish-gwailpyuresujehambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-gwailsamgyeopsaljorim-pachaemuchim": {
+   "tier": 3
+  },
+  "dish-gwakamolri-galchigui": {
+   "tier": 3
+  },
+  "dish-gwangeoseuteikeu": {
+   "tier": 3
+  },
+  "dish-gwanjabeoteogui": {
+   "tier": 3
+  },
+  "dish-gwanjabeurokolriseupeu": {
+   "tier": 3
+  },
+  "dish-gwanjahaejangguk": {
+   "tier": 2
+  },
+  "dish-gwirijuk": {
+   "tier": 3
+  },
+  "dish-gyemandu": {
+   "tier": 3
+  },
+  "dish-gyeoja-oigochusobaki": {
+   "tier": 3
+  },
+  "dish-gyeojaaukssambap": {
+   "tier": 3
+  },
+  "dish-gyeojasoseureul-gyeotdeulin-saeurolgwa-jeonboksaelreodeu": {
+   "tier": 3
+  },
+  "dish-gyeojasoseuro-guun-sanmasaelreodeu": {
+   "tier": 3
+  },
+  "dish-gyeongwapyeonsu": {
+   "tier": 3
+  },
+  "dish-gyeongwaryudeulkkaehaejangtang": {
+   "tier": 2
+  },
+  "dish-gyeongwaryumuneotteokgalbi": {
+   "tier": 3
+  },
+  "dish-gyeongwaryutongsamgyeopsaljjim": {
+   "tier": 3
+  },
+  "dish-gyeranmandu-tomatososeu": {
+   "tier": 3
+  },
+  "dish-gyeransuksaelreodeu": {
+   "tier": 3
+  },
+  "dish-haechogalbijjim": {
+   "tier": 3
+  },
+  "dish-haechotangsu": {
+   "tier": 3
+  },
+  "dish-haembeogeoseuteikeu": {
+   "tier": 3
+  },
+  "dish-haemulaehobak-jeonbyeongmali": {
+   "tier": 3
+  },
+  "dish-haemularanchini": {
+   "tier": 3
+  },
+  "dish-haemulbokeumbap": {
+   "tier": 3
+  },
+  "dish-haemuldeulkkaetang": {
+   "tier": 2
+  },
+  "dish-haemulgimchijjigae": {
+   "tier": 2
+  },
+  "dish-haemulkalguksu": {
+   "tier": 3
+  },
+  "dish-haemulsundubudoenjangjjigae": {
+   "tier": 2
+  },
+  "dish-haemultomatogimchijjigae": {
+   "tier": 2
+  },
+  "dish-haemuludongbokeum": {
+   "tier": 3
+  },
+  "dish-haesanmul-hunjeyeoneorol": {
+   "tier": 3
+  },
+  "dish-haesanmul-oksusu-obeungui": {
+   "tier": 3
+  },
+  "dish-haesanmul-syabeusyabeu": {
+   "tier": 2
+  },
+  "dish-haesanmul-wanjaboleul-gyeotdeulin-yangjangpi-kongguksu": {
+   "tier": 3
+  },
+  "dish-haesanmuldubusaendeu": {
+   "tier": 3
+  },
+  "dish-haesanmulnudeulbokeum": {
+   "tier": 3
+  },
+  "dish-haesanmulrijotto": {
+   "tier": 3
+  },
+  "dish-haesanmulsaelreodeuwa-minarisoseu": {
+   "tier": 3
+  },
+  "dish-hambakseuteikeu-bol-bap": {
+   "tier": 3
+  },
+  "dish-hambakseuteikeu-tomatokaresoseu": {
+   "tier": 3
+  },
+  "dish-hambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-hamcho-naengi-guksu": {
+   "tier": 3
+  },
+  "dish-hamchogimchi": {
+   "tier": 3
+  },
+  "dish-hamchosamgyeop": {
+   "tier": 3
+  },
+  "dish-hamchosogogimali": {
+   "tier": 3
+  },
+  "dish-hamchotarakjuk": {
+   "tier": 3
+  },
+  "dish-hamchotteokgalbi": {
+   "tier": 3
+  },
+  "dish-hanipkkochigui": {
+   "tier": 3
+  },
+  "dish-hansikpungdakgaseumsalseuteikeu": {
+   "tier": 3
+  },
+  "dish-hanugulraswi": {
+   "tier": 2
+  },
+  "dish-heobeudakseuteikeu": {
+   "tier": 3
+  },
+  "dish-heonggarian-pokchap": {
+   "tier": 3
+  },
+  "dish-heukimja-dubuguk": {
+   "tier": 2
+  },
+  "dish-heukmaneulgyeongwaryujorim": {
+   "tier": 3
+  },
+  "dish-hobak-goguma-seupeu": {
+   "tier": 3
+  },
+  "dish-hobak-peuritata": {
+   "tier": 3
+  },
+  "dish-hobakip-samgyetang": {
+   "tier": 3
+  },
+  "dish-hobakipsamgye": {
+   "tier": 3
+  },
+  "dish-hobakjuk": {
+   "tier": 3
+  },
+  "dish-hobakmandu": {
+   "tier": 3
+  },
+  "dish-hodutteokboki": {
+   "tier": 3
+  },
+  "dish-honghap-baechutguk": {
+   "tier": 2
+  },
+  "dish-honghap-ssalongsimiguk": {
+   "tier": 2
+  },
+  "dish-honghapjuk": {
+   "tier": 3
+  },
+  "dish-hunjeorigaseumsal-saelreodeu": {
+   "tier": 3
+  },
+  "dish-hunjeorigaseumsalkeureoseuteu": {
+   "tier": 3
+  },
+  "dish-hunjeyeoneorol": {
+   "tier": 3
+  },
+  "dish-hwangtaebokeummyeon": {
+   "tier": 3
+  },
+  "dish-hwangtaedubumuguk": {
+   "tier": 2
+  },
+  "dish-hwangtaemiyeok-gonyakseupeu": {
+   "tier": 2
+  },
+  "dish-hwangtaemiyeokguk": {
+   "tier": 2
+  },
+  "dish-hwangtaepodangmyeonguksu": {
+   "tier": 3
+  },
+  "dish-hwangtaerijotto": {
+   "tier": 3
+  },
+  "dish-hwangtaetangsuyuk": {
+   "tier": 3
+  },
+  "dish-hyanghyang-bokeumbap": {
+   "tier": 3
+  },
+  "dish-hyeonmi-goguma-aranchini": {
+   "tier": 3
+  },
+  "dish-hyeonmi-ipeun-miteubol": {
+   "tier": 3
+  },
+  "dish-hyojonggaeng-779": {
+   "tier": 2
+  },
+  "dish-hyojonggaeng": {
+   "tier": 2
+  },
+  "dish-ilbonsik-gyeranmali": {
+   "tier": 3
+  },
+  "dish-indosikmandugui-samosa": {
+   "tier": 3
+  },
+  "dish-insamdaksaljjim": {
+   "tier": 3
+  },
+  "dish-insamgalbitang": {
+   "tier": 2
+  },
+  "dish-insamtteokgalbi": {
+   "tier": 3
+  },
+  "dish-ipchaesotwigim": {
+   "tier": 3
+  },
+  "dish-itaeritwibap": {
+   "tier": 3
+  },
+  "dish-jangeogui": {
+   "tier": 3
+  },
+  "dish-jangeojjim": {
+   "tier": 3
+  },
+  "dish-jangeojorim": {
+   "tier": 3
+  },
+  "dish-jangeosuyukgui": {
+   "tier": 3
+  },
+  "dish-janmyeolchittangkongbokeum": {
+   "tier": 3
+  },
+  "dish-japchae": {
+   "tier": 3
+  },
+  "dish-japgokgangjeongbap": {
+   "tier": 3
+  },
+  "dish-jatsoseusaesongibokeum": {
+   "tier": 3
+  },
+  "dish-jejudo-bingtteok-gyulganjangsoseu": {
+   "tier": 3
+  },
+  "dish-jeonbokjuk": {
+   "tier": 3
+  },
+  "dish-jeonboknaejangbap": {
+   "tier": 3
+  },
+  "dish-jeonbokrijotto": {
+   "tier": 3
+  },
+  "dish-jeonbokyeongyangbapgwa-buchuyangnyeomjang": {
+   "tier": 3
+  },
+  "dish-jeoyeom-doenjangeuro-mateul-naen-hwangtaehaejangguk": {
+   "tier": 2
+  },
+  "dish-jeoyeom-dongchimi": {
+   "tier": 3
+  },
+  "dish-jeoyeom-geotjeoli": {
+   "tier": 3
+  },
+  "dish-jeoyeombossamgimchi": {
+   "tier": 3
+  },
+  "dish-jeoyeomdoenjang-samchigui": {
+   "tier": 3
+  },
+  "dish-jijunghae-soseureul-gyeotdeulin-domiseuteikeu": {
+   "tier": 3
+  },
+  "dish-jjokgalbigui": {
+   "tier": 3
+  },
+  "dish-jogaekeurimpaseuta": {
+   "tier": 3
+  },
+  "dish-jogikkaseu": {
+   "tier": 3
+  },
+  "dish-jokbalsuyuk": {
+   "tier": 3
+  },
+  "dish-jongie-ssaseo-guun-domi-papilrote": {
+   "tier": 3
+  },
+  "dish-jukkumiborijuk": {
+   "tier": 3
+  },
+  "dish-jukkumiboyangsaelreodeu": {
+   "tier": 3
+  },
+  "dish-jukkumidolnamulmuchim": {
+   "tier": 3
+  },
+  "dish-jukkumimeorisundae": {
+   "tier": 3
+  },
+  "dish-jukkumisaelreodeu": {
+   "tier": 3
+  },
+  "dish-jukkumiyeonpotang": {
+   "tier": 2
+  },
+  "dish-juksunkongnamulbap": {
+   "tier": 3
+  },
+  "dish-jungguksik-babikyu-pokrip": {
+   "tier": 3
+  },
+  "dish-karedak-rulraideu": {
+   "tier": 3
+  },
+  "dish-karegajamijorim": {
+   "tier": 3
+  },
+  "dish-karegamjajeon": {
+   "tier": 3
+  },
+  "dish-karesoseureul-eoneun-dubu-seuteikeu": {
+   "tier": 3
+  },
+  "dish-karetandurichikingwa-dakgaseumsalnaengchae": {
+   "tier": 3
+  },
+  "dish-kecheop-wanja": {
+   "tier": 3
+  },
+  "dish-keijun-seutail-dakgogi-yori": {
+   "tier": 3
+  },
+  "dish-keil-omija-saelreodeu": {
+   "tier": 3
+  },
+  "dish-keolripeulrawososeu-gwangeoseuteikeu": {
+   "tier": 3
+  },
+  "dish-keopbap": {
+   "tier": 3
+  },
+  "dish-keorihyangi-deuleogan-chikinsaelreodeu-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-keulreop-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-keurenberigwiribap": {
+   "tier": 3
+  },
+  "dish-keurimchijeutteokboki": {
+   "tier": 3
+  },
+  "dish-keurimdak": {
+   "tier": 3
+  },
+  "dish-keurimsoseuchikinrol": {
+   "tier": 3
+  },
+  "dish-kijogaesyabeusyabeu": {
+   "tier": 2
+  },
+  "dish-kkaetip-ssamdubu-rajanya": {
+   "tier": 3
+  },
+  "dish-kkaetipaehobakjjim": {
+   "tier": 3
+  },
+  "dish-kkaetipdanhobaktwigim": {
+   "tier": 3
+  },
+  "dish-kkaetiphyangeul-iphin-gwanja-saelreodeu": {
+   "tier": 3
+  },
+  "dish-kkaetipjangajjirol-776": {
+   "tier": 3
+  },
+  "dish-kkaetipjangajjirol": {
+   "tier": 3
+  },
+  "dish-kkaetippwirereul-gyeotdeulin-samchisaeu": {
+   "tier": 3
+  },
+  "dish-kkanpungjumeokbap": {
+   "tier": 3
+  },
+  "dish-kkanpungpaseuta": {
+   "tier": 3
+  },
+  "dish-kkareubonaranyokki": {
+   "tier": 3
+  },
+  "dish-kkomak-dalrae-doenjang-muchim": {
+   "tier": 3
+  },
+  "dish-kkomaktteokkkochigui": {
+   "tier": 3
+  },
+  "dish-kkongchi-yangnyeomgui": {
+   "tier": 3
+  },
+  "dish-kkongchichaesomali": {
+   "tier": 3
+  },
+  "dish-kkotbap": {
+   "tier": 3
+  },
+  "dish-kkotgebajirakjjigae": {
+   "tier": 2
+  },
+  "dish-kkotgebokeum": {
+   "tier": 3
+  },
+  "dish-kkotgegangjeong": {
+   "tier": 3
+  },
+  "dish-kkotgesalguk": {
+   "tier": 2
+  },
+  "dish-kkwarigochu-dakgangjeong": {
+   "tier": 3
+  },
+  "dish-kodari-ppurichaeso-deulkkaetang": {
+   "tier": 2
+  },
+  "dish-kodari-yangnyeomgui": {
+   "tier": 3
+  },
+  "dish-kodarimakeunjjim": {
+   "tier": 3
+  },
+  "dish-kodarimakeuntang": {
+   "tier": 2
+  },
+  "dish-kokoneotmilkeukare": {
+   "tier": 3
+  },
+  "dish-kokoneotwoteo-tomatokare": {
+   "tier": 3
+  },
+  "dish-kolrabi-kkakdugi": {
+   "tier": 3
+  },
+  "dish-kolrabimulgimchi": {
+   "tier": 3
+  },
+  "dish-kolrabiomija-mulgimchi": {
+   "tier": 3
+  },
+  "dish-kolripeulrawomiyeokguk": {
+   "tier": 2
+  },
+  "dish-kongbijipokachia-saendeuwichi": {
+   "tier": 3
+  },
+  "dish-kongbijiwanjatang": {
+   "tier": 2
+  },
+  "dish-konggarubibimbap": {
+   "tier": 3
+  },
+  "dish-konggogisaelreodeu": {
+   "tier": 3
+  },
+  "dish-konggukmulsoseureul-gyeotdeulin-gesal-naengchae": {
+   "tier": 3
+  },
+  "dish-kongnamulbuchubokeum": {
+   "tier": 3
+  },
+  "dish-koulseulrosaelreodeu": {
+   "tier": 3
+  },
+  "dish-kuseukuseu-samgyerol": {
+   "tier": 3
+  },
+  "dish-kwinoadakgaseumsalsaelreodeu": {
+   "tier": 3
+  },
+  "dish-l-agalbigui": {
+   "tier": 3
+  },
+  "dish-ma-dubu-ojingeojeon": {
+   "tier": 3
+  },
+  "dish-madeulkkaemiyeokguk": {
+   "tier": 2
+  },
+  "dish-maekjeokgui": {
+   "tier": 3
+  },
+  "dish-maesaengichalbeombeok": {
+   "tier": 3
+  },
+  "dish-maesaengijoraengitteokguk": {
+   "tier": 2
+  },
+  "dish-maesaengisundubutang": {
+   "tier": 2
+  },
+  "dish-maesildongchimi": {
+   "tier": 3
+  },
+  "dish-maesilipeungajidakbokeumtang": {
+   "tier": 3
+  },
+  "dish-maesiljangajjiwa-gwamaegigui": {
+   "tier": 3
+  },
+  "dish-maesilsoseureul-gyeotdeulin-dwaejigogimandu": {
+   "tier": 3
+  },
+  "dish-maeundaknalgaegui": {
+   "tier": 3
+  },
+  "dish-maeunrakgyomuchim": {
+   "tier": 3
+  },
+  "dish-maeunyogeoteu-tomatosaelreodeu": {
+   "tier": 3
+  },
+  "dish-magamjajeon": {
+   "tier": 3
+  },
+  "dish-makeunbudaejjigae": {
+   "tier": 2
+  },
+  "dish-makeunyukgaejang": {
+   "tier": 2
+  },
+  "dish-mamamuseupeu": {
+   "tier": 3
+  },
+  "dish-maneul-bulgogi-deopbap": {
+   "tier": 3
+  },
+  "dish-maneulchip-gamjasaelreodeu": {
+   "tier": 3
+  },
+  "dish-maneuldeuresingeul-gyeotdeulin-kiwisaelreodeu": {
+   "tier": 3
+  },
+  "dish-mangadakbeoseotbokeum": {
+   "tier": 3
+  },
+  "dish-manggojamongdeuresing-haesanmuljeonche": {
+   "tier": 3
+  },
+  "dish-manggosaelreodeu": {
+   "tier": 3
+  },
+  "dish-matganjangsamchigui": {
+   "tier": 3
+  },
+  "dish-matsal-miyeokjulgijeon": {
+   "tier": 3
+  },
+  "dish-melronseupeu": {
+   "tier": 3
+  },
+  "dish-memilmyeon-saelreodeu": {
+   "tier": 3
+  },
+  "dish-meokgolbae-karejumeokbap": {
+   "tier": 3
+  },
+  "dish-meokmulsoseureul-gyeotdeulin-tomatopikeul": {
+   "tier": 3
+  },
+  "dish-meonggebibimbap": {
+   "tier": 3
+  },
+  "dish-meoseuteodeutyulripchikin": {
+   "tier": 3
+  },
+  "dish-meoswirum-dakseuteikeu": {
+   "tier": 3
+  },
+  "dish-meowihyang-tongmilpusilri": {
+   "tier": 3
+  },
+  "dish-milpoeyu-chaeso-welringteon": {
+   "tier": 3
+  },
+  "dish-milrano-seutail-pokeu-keoteulret": {
+   "tier": 3
+  },
+  "dish-minaribeoseotgogimali-sanchaesoseu": {
+   "tier": 3
+  },
+  "dish-minarimyeongtaejjim": {
+   "tier": 3
+  },
+  "dish-mindeulre-saelreodeu": {
+   "tier": 3
+  },
+  "dish-mindeulremuchim": {
+   "tier": 3
+  },
+  "dish-mineomaeuntang": {
+   "tier": 2
+  },
+  "dish-mini-geuratang": {
+   "tier": 3
+  },
+  "dish-mini-tteokgalbi": {
+   "tier": 3
+  },
+  "dish-minibapbeogeo": {
+   "tier": 3
+  },
+  "dish-minibeogeo": {
+   "tier": 3
+  },
+  "dish-minibeoseottangsu": {
+   "tier": 3
+  },
+  "dish-minihambakseuteikeu": {
+   "tier": 3
+  },
+  "dish-miong-kare": {
+   "tier": 3
+  },
+  "dish-misutgaru-buchujeon": {
+   "tier": 3
+  },
+  "dish-miyeok-dakgaseumsaljeon": {
+   "tier": 3
+  },
+  "dish-miyeok-joraengi-tteokguk": {
+   "tier": 2
+  },
+  "dish-miyeok-misoguk": {
+   "tier": 2
+  },
+  "dish-miyeok-mulojingeo-yeondubu-chohoe": {
+   "tier": 3
+  },
+  "dish-miyeokbokeumbap": {
+   "tier": 3
+  },
+  "dish-miyeokjeonbokjuk": {
+   "tier": 3
+  },
+  "dish-miyeokjulgidubumuchim": {
+   "tier": 3
+  },
+  "dish-miyeoksoseuwa-tareutareu": {
+   "tier": 3
+  },
+  "dish-modeumhaemuljjim": {
+   "tier": 3
+  },
+  "dish-modeumoksusu": {
+   "tier": 3
+  },
+  "dish-modeumtangsu": {
+   "tier": 3
+  },
+  "dish-modumchaeso-sujepikeul": {
+   "tier": 3
+  },
+  "dish-moksalseuteikeu": {
+   "tier": 3
+  },
+  "dish-mu-hyeonmibap": {
+   "tier": 3
+  },
+  "dish-mudaehamuchim": {
+   "tier": 3
+  },
+  "dish-mukeunji-milpoeyunabe": {
+   "tier": 2
+  },
+  "dish-mukeunjibipeurol": {
+   "tier": 3
+  },
+  "dish-mukeunjigajimali": {
+   "tier": 3
+  },
+  "dish-mukeunjigodeungeowa-saeumalikkochi": {
+   "tier": 3
+  },
+  "dish-mukgyebap": {
+   "tier": 3
+  },
+  "dish-mulparaekongjeon": {
+   "tier": 3
+  },
+  "dish-mumalraengigimchi": {
+   "tier": 3
+  },
+  "dish-muosaekssam": {
+   "tier": 3
+  },
+  "dish-muyeom-geotjeoli": {
+   "tier": 3
+  },
+  "dish-myeolchi-chapssalyangnyeom-twigim": {
+   "tier": 3
+  },
+  "dish-myeolchi-jeonbok-jeoyeomguksu": {
+   "tier": 3
+  },
+  "dish-myeongranpeuritata": {
+   "tier": 3
+  },
+  "dish-nabakgimchi": {
+   "tier": 3
+  },
+  "dish-naengjapchae": {
+   "tier": 3
+  },
+  "dish-naengmeowideulkkaenamul": {
+   "tier": 3
+  },
+  "dish-naengpaseuta": {
+   "tier": 3
+  },
+  "dish-naengtomatopaseuta": {
+   "tier": 3
+  },
+  "dish-nagasakibudaejjigae": {
+   "tier": 2
+  },
+  "dish-nakjeonsae-karebokeumbap": {
+   "tier": 3
+  },
+  "dish-nakji-jatsoseu-naengchae": {
+   "tier": 3
+  },
+  "dish-nakjibeurokolribokeum": {
+   "tier": 3
+  },
+  "dish-nakjibokeummyeon": {
+   "tier": 3
+  },
+  "dish-nakjiganghoe": {
+   "tier": 3
+  },
+  "dish-nakjimodeumchomali": {
+   "tier": 3
+  },
+  "dish-nakjimukeunjikongnamulguk": {
+   "tier": 2
+  },
+  "dish-naseuwa-saelreodeu": {
+   "tier": 3
+  },
+  "dish-neutaribeoseotbokeum": {
+   "tier": 3
+  },
+  "dish-nigoraeng": {
+   "tier": 3
+  },
+  "dish-nokchawa-daechumiljeonbyeong": {
+   "tier": 3
+  },
+  "dish-nokdambap": {
+   "tier": 3
+  },
+  "dish-nonureongsunmuseokbakji": {
+   "tier": 3
+  },
+  "dish-noreunjakeurim-yukhoesaelreodeu": {
+   "tier": 3
+  },
+  "dish-nurungdak": {
+   "tier": 3
+  },
+  "dish-nurungjiguljuk": {
+   "tier": 3
+  },
+  "dish-nurungjisaeutwigim": {
+   "tier": 3
+  },
+  "dish-nurungjisangchusaelreodeu-yujadeuresing": {
+   "tier": 3
+  },
+  "dish-o-puruthan-ppurichaeso": {
+   "tier": 3
+  },
+  "dish-oi-jjangaji-muchim": {
+   "tier": 3
+  },
+  "dish-oichojeolim": {
+   "tier": 3
+  },
+  "dish-oinaenggukeul-gyeotdeulin-osaekssambap": {
+   "tier": 3
+  },
+  "dish-oipapeurikasaekommuchim": {
+   "tier": 3
+  },
+  "dish-ojingeo-garaage-chilrisoseu": {
+   "tier": 3
+  },
+  "dish-ojingeobossamgwa-jeonateuryum-doenjangsoseu": {
+   "tier": 3
+  },
+  "dish-ojingeobulgogigimbap": {
+   "tier": 3
+  },
+  "dish-ojingeochaesomaliwa-chikinyangnyeomsoseu": {
+   "tier": 3
+  },
+  "dish-ojingeogimchijjigae": {
+   "tier": 2
+  },
+  "dish-ojingeogui": {
+   "tier": 3
+  },
+  "dish-ojingeokongsundae": {
+   "tier": 3
+  },
+  "dish-ojingeomali-kecheopjorim": {
+   "tier": 3
+  },
+  "dish-ojingeoogokbapsundae": {
+   "tier": 3
+  },
+  "dish-ojingeosundae": {
+   "tier": 3
+  },
+  "dish-ojingeotomatochomuchim": {
+   "tier": 3
+  },
+  "dish-ojingeotwigim-ttalgijjaem": {
+   "tier": 3
+  },
+  "dish-ojingeowasabimayomuchim": {
+   "tier": 3
+  },
+  "dish-okeumbap": {
+   "tier": 3
+  },
+  "dish-oksusugamjasaelreodeu": {
+   "tier": 3
+  },
+  "dish-omijajeoyeomnabakgimchi": {
+   "tier": 3
+  },
+  "dish-orenji-deuresing-tadaki-buchusaelreodeu": {
+   "tier": 3
+  },
+  "dish-orenjimarineideu-dwaejigogi": {
+   "tier": 3
+  },
+  "dish-orenjisamgyeopjjim": {
+   "tier": 3
+  },
+  "dish-orideulkkae-gyeojasoseu-chomuchim": {
+   "tier": 3
+  },
+  "dish-origogigompissam": {
+   "tier": 3
+  },
+  "dish-osaekbokeummyeon": {
+   "tier": 3
+  },
+  "dish-osobuko": {
+   "tier": 3
+  },
+  "dish-paengibeoseot-yachaebokeum": {
+   "tier": 3
+  },
+  "dish-painaepeulbokeumbap": {
+   "tier": 3
+  },
+  "dish-painaepeultteokgalbi": {
+   "tier": 3
+  },
+  "dish-papeurika-mulgimchi": {
+   "tier": 3
+  },
+  "dish-papeurikabokeumbap": {
+   "tier": 3
+  },
+  "dish-papeurikadeodeoksogogikkaetiprol": {
+   "tier": 3
+  },
+  "dish-papeurikakkakdugi-eoriniyong": {
+   "tier": 3
+  },
+  "dish-patjuk": {
+   "tier": 3
+  },
+  "dish-penne-paseuta-saelreodeu": {
+   "tier": 3
+  },
+  "dish-peomkinkeuroket": {
+   "tier": 3
+  },
+  "dish-podubuchaesojapchae": {
+   "tier": 3
+  },
+  "dish-pohangchosagwasaelreodeu": {
+   "tier": 3
+  },
+  "dish-ponieon-seupeu": {
+   "tier": 3
+  },
+  "dish-ppurichaesodeulkkaesujebi": {
+   "tier": 2
+  },
+  "dish-ppurichaesodubuseon": {
+   "tier": 3
+  },
+  "dish-putmaneulojingeogimchi": {
+   "tier": 3
+  },
+  "dish-pyogobeoseot-cheonggyeongchaeguk": {
+   "tier": 2
+  },
+  "dish-pyogobeoseot-gamjajjim": {
+   "tier": 3
+  },
+  "dish-pyogobeoseotsoegogijjim": {
+   "tier": 3
+  },
+  "dish-pyogokeurimpaseuta": {
+   "tier": 3
+  },
+  "dish-pyujeontteokgalbi": {
+   "tier": 3
+  },
+  "dish-rabiolri-keurimsoseu": {
+   "tier": 3
+  },
+  "dish-rabiolri-tomatososeu": {
+   "tier": 3
+  },
+  "dish-raiseubeogeotteokgalbi": {
+   "tier": 3
+  },
+  "dish-raiseupeipeo-saeurol": {
+   "tier": 3
+  },
+  "dish-raiseupeipeo-sujesosiji": {
+   "tier": 3
+  },
+  "dish-raiseupeipeo-yachaerol": {
+   "tier": 3
+  },
+  "dish-ramyeonwolnamssamtwigim": {
+   "tier": 3
+  },
+  "dish-rattattui": {
+   "tier": 3
+  },
+  "dish-remon-paseulri-ppanggarureul-iphin-domi": {
+   "tier": 3
+  },
+  "dish-remondeunggalbigui": {
+   "tier": 3
+  },
+  "dish-remonyeoneo-papiyoteu": {
+   "tier": 3
+  },
+  "dish-rikotachijeudongaseu": {
+   "tier": 3
+  },
+  "dish-rikotasoseu-yeoneosaelreodeu": {
+   "tier": 3
+  },
+  "dish-rojepaseuta": {
+   "tier": 3
+  },
+  "dish-rojesoseuramyeon": {
+   "tier": 3
+  },
+  "dish-rol-samgyetang": {
+   "tier": 2
+  },
+  "dish-rulrulralra": {
+   "tier": 3
+  },
+  "dish-saebaengijjigae": {
+   "tier": 2
+  },
+  "dish-saekomhanyeoneosaelreodeu": {
+   "tier": 3
+  },
+  "dish-saelreodeudongaseu": {
+   "tier": 3
+  },
+  "dish-saendeuseuteikeu": {
+   "tier": 3
+  },
+  "dish-saengseon-papiyoteu": {
+   "tier": 3
+  },
+  "dish-saengseonbeikeonmali": {
+   "tier": 3
+  },
+  "dish-saengseonjjim-chaesomali": {
+   "tier": 3
+  },
+  "dish-saengseonkaretwigim": {
+   "tier": 3
+  },
+  "dish-saengseonkkaseu-tareutareusoseu": {
+   "tier": 3
+  },
+  "dish-saengseonsal-wanja-chapssal-jjim": {
+   "tier": 3
+  },
+  "dish-saesongideunggalbi": {
+   "tier": 3
+  },
+  "dish-saessak-bibimbap": {
+   "tier": 3
+  },
+  "dish-saessakchamchigimbap": {
+   "tier": 3
+  },
+  "dish-saeu-dubu-gyeranjjim": {
+   "tier": 3
+  },
+  "dish-saeu-kare-ppaeya": {
+   "tier": 3
+  },
+  "dish-saeu-sokeul-chaeun-richiwa-gamjatwigim": {
+   "tier": 3
+  },
+  "dish-saeu-wanjatang": {
+   "tier": 2
+  },
+  "dish-saeuaukjuk": {
+   "tier": 3
+  },
+  "dish-saeuborijuk-godeungeoseuteikeu": {
+   "tier": 3
+  },
+  "dish-saeuchaeso-gimchirol": {
+   "tier": 3
+  },
+  "dish-saeuchaesokkochigui": {
+   "tier": 3
+  },
+  "dish-saeudanbaechudoenjangguk": {
+   "tier": 2
+  },
+  "dish-saeudubumandu": {
+   "tier": 3
+  },
+  "dish-saeugesal-papeurikarol": {
+   "tier": 3
+  },
+  "dish-saeusaleul-chaeun-dubu-seupeu-mineseuteurone": {
+   "tier": 3
+  },
+  "dish-saeusaltomatoseutyu": {
+   "tier": 2
+  },
+  "dish-saeuwanjajjim": {
+   "tier": 3
+  },
+  "dish-saeuwanjatang": {
+   "tier": 2
+  },
+  "dish-saeuwaseuteikeu": {
+   "tier": 3
+  },
+  "dish-sagwa-saeu-bukeotguk": {
+   "tier": 2
+  },
+  "dish-sagwajangajji": {
+   "tier": 3
+  },
+  "dish-sagwasoseupokchap": {
+   "tier": 3
+  },
+  "dish-sagwawa-yangpareul-gyeotdeulin-dwaejideungsim-yori": {
+   "tier": 3
+  },
+  "dish-samchitwigim-tareutareusoseu": {
+   "tier": 3
+  },
+  "dish-samgyebudaejjigae": {
+   "tier": 2
+  },
+  "dish-samgyechikin": {
+   "tier": 3
+  },
+  "dish-samgyechikinrol": {
+   "tier": 3
+  },
+  "dish-samgyeopgajibokeum": {
+   "tier": 3
+  },
+  "dish-samgyeopsalbuchujjim": {
+   "tier": 3
+  },
+  "dish-samgyeopsalkkochigui": {
+   "tier": 3
+  },
+  "dish-samgyeopsalramyeon": {
+   "tier": 3
+  },
+  "dish-samgyeopseon": {
+   "tier": 3
+  },
+  "dish-samgyeseon": {
+   "tier": 3
+  },
+  "dish-samhapjapchae": {
+   "tier": 3
+  },
+  "dish-samsaek-kkot-hwajeon": {
+   "tier": 3
+  },
+  "dish-samsaekchaeso-naengpaseuta": {
+   "tier": 3
+  },
+  "dish-samsaekdimseom": {
+   "tier": 3
+  },
+  "dish-samsaekgyeranjjim": {
+   "tier": 3
+  },
+  "dish-samsaekkkochigui": {
+   "tier": 3
+  },
+  "dish-samsaekmuknaengguk": {
+   "tier": 2
+  },
+  "dish-samsaeknamul-tomatoyangnyeomjang": {
+   "tier": 3
+  },
+  "dish-samsaeksaelreodeuwadubugui": {
+   "tier": 3
+  },
+  "dish-samsaeksaendeuwichi": {
+   "tier": 3
+  },
+  "dish-samsaeksogogimandu": {
+   "tier": 3
+  },
+  "dish-samsaeksomyeon": {
+   "tier": 3
+  },
+  "dish-samsamhan-rol": {
+   "tier": 3
+  },
+  "dish-sanchaessalpaseuta": {
+   "tier": 3
+  },
+  "dish-sangchu-geotjeoli": {
+   "tier": 3
+  },
+  "dish-sanhodubu": {
+   "tier": 3
+  },
+  "dish-sanmadeuraesinggwa-silgonyak-saelreodeu": {
+   "tier": 3
+  },
+  "dish-sannamul-yubuchobap": {
+   "tier": 3
+  },
+  "dish-sannamuldoenjangjjigae": {
+   "tier": 2
+  },
+  "dish-se-gaji-mini-epitaijeo": {
+   "tier": 3
+  },
+  "dish-segajisaelreodeu": {
+   "tier": 3
+  },
+  "dish-seokryu-bossamgimchi": {
+   "tier": 3
+  },
+  "dish-seolreongtangssuktteokboki": {
+   "tier": 2
+  },
+  "dish-seongjuchamoedongchimi": {
+   "tier": 3
+  },
+  "dish-seoritae-jatguksu": {
+   "tier": 3
+  },
+  "dish-seoyangsik-ssirieol-myujeulri": {
+   "tier": 3
+  },
+  "dish-seumailoipikeul": {
+   "tier": 3
+  },
+  "dish-seuteikeu-saelreodeu": {
+   "tier": 3
+  },
+  "dish-seuteikeukanape": {
+   "tier": 3
+  },
+  "dish-seuteuroberi-saelreodeu": {
+   "tier": 3
+  },
+  "dish-sigeumchi-bae-mieum": {
+   "tier": 3
+  },
+  "dish-sigeumchi-bokeum-ssalguksu": {
+   "tier": 3
+  },
+  "dish-sigeumchi-dwaejigogi-bokeum": {
+   "tier": 3
+  },
+  "dish-sigeumchi-rijotto": {
+   "tier": 3
+  },
+  "dish-sigeumchi-uyu-soseuwa-geurinmaeswideupoteito": {
+   "tier": 3
+  },
+  "dish-sigeumchibeurokeolri-paseuta": {
+   "tier": 3
+  },
+  "dish-sigeumchibiteumuchim": {
+   "tier": 3
+  },
+  "dish-sigeumchideulkkaemuchim": {
+   "tier": 3
+  },
+  "dish-sigeumchitomatomuchim": {
+   "tier": 3
+  },
+  "dish-sijeo-saelreodeu": {
+   "tier": 3
+  },
+  "dish-silchioi-chojeolim": {
+   "tier": 3
+  },
+  "dish-silgonyaknaengpaseuta": {
+   "tier": 3
+  },
+  "dish-silgonyakpattaya": {
+   "tier": 3
+  },
+  "dish-sinhodeung-tongtongi-eorini-gonyaksamsaekjumeokbap": {
+   "tier": 3
+  },
+  "dish-siraegidakjorim": {
+   "tier": 3
+  },
+  "dish-siraegirijotto": {
+   "tier": 3
+  },
+  "dish-soansim-yachae-hobakipssam": {
+   "tier": 3
+  },
+  "dish-soegogi-chaesobokeum": {
+   "tier": 3
+  },
+  "dish-soegogi-gamjajjim": {
+   "tier": 3
+  },
+  "dish-soegogimali-ssambap": {
+   "tier": 3
+  },
+  "dish-soegogipyogojjim": {
+   "tier": 3
+  },
+  "dish-soegogiwa-geomeunkong-yori": {
+   "tier": 3
+  },
+  "dish-sogeumeopneun-chobap": {
+   "tier": 3
+  },
+  "dish-sogogi-deulkkae-altorantang": {
+   "tier": 2
+  },
+  "dish-sogogi-garaage-chilrisoseu": {
+   "tier": 3
+  },
+  "dish-sogogi-gimmali": {
+   "tier": 3
+  },
+  "dish-sogogi-muguk": {
+   "tier": 2
+  },
+  "dish-sogogibolgesaltareu": {
+   "tier": 3
+  },
+  "dish-sogogichaesobokeum": {
+   "tier": 3
+  },
+  "dish-sogogichaesobulgogi": {
+   "tier": 3
+  },
+  "dish-sogogijjimgwa-geomeunkongsujebi": {
+   "tier": 3
+  },
+  "dish-sogogikkochigui": {
+   "tier": 3
+  },
+  "dish-sogogirijottorol": {
+   "tier": 3
+  },
+  "dish-sogogiyukjeongwa-jeonboknaejangsoseu": {
+   "tier": 3
+  },
+  "dish-sokchaeundaejeotomatobaekgimchi": {
+   "tier": 3
+  },
+  "dish-songi-miyeokguk": {
+   "tier": 2
+  },
+  "dish-ssambap": {
+   "tier": 3
+  },
+  "dish-ssiatjuk": {
+   "tier": 3
+  },
+  "dish-ssukgatbudaejjigae": {
+   "tier": 2
+  },
+  "dish-ssukhodudalgyalmali": {
+   "tier": 3
+  },
+  "dish-subakbibimguksuwa-subakgochujangsoseu": {
+   "tier": 3
+  },
+  "dish-subakjeupdwaejimoksimgui": {
+   "tier": 3
+  },
+  "dish-subakkkeopjilputgochubokeum": {
+   "tier": 3
+  },
+  "dish-sujesaeusosiji": {
+   "tier": 3
+  },
+  "dish-sukjuramyeon": {
+   "tier": 3
+  },
+  "dish-sunchang-gochujang-dubugangjeong": {
+   "tier": 3
+  },
+  "dish-sundubu-sagwa-soseu-oimuchim": {
+   "tier": 3
+  },
+  "dish-supeo-beuritto": {
+   "tier": 3
+  },
+  "dish-susam-naengchae": {
+   "tier": 3
+  },
+  "dish-susammaeundakjjim": {
+   "tier": 3
+  },
+  "dish-susamtteokgalbi": {
+   "tier": 3
+  },
+  "dish-syabeudoenjangguk": {
+   "tier": 2
+  },
+  "dish-taeguksik-bulgogi-saelreodeu": {
+   "tier": 3
+  },
+  "dish-taigeosaeu-hyeonmibokeumbap": {
+   "tier": 3
+  },
+  "dish-takomsoseudakjorim": {
+   "tier": 3
+  },
+  "dish-tangpyeongchae": {
+   "tier": 3
+  },
+  "dish-tomato-bibimguksu": {
+   "tier": 3
+  },
+  "dish-tomato-chaeso-gajirol": {
+   "tier": 3
+  },
+  "dish-tomato-chaeso-gyeranjjim": {
+   "tier": 3
+  },
+  "dish-tomato-haemulnurungjitang": {
+   "tier": 2
+  },
+  "dish-tomato-miso-doenjangguk": {
+   "tier": 2
+  },
+  "dish-tomato-yachae-obeungui": {
+   "tier": 3
+  },
+  "dish-tomatochaesoseupeuwa-yeoneosobajjim": {
+   "tier": 3
+  },
+  "dish-tomatodeopbap": {
+   "tier": 3
+  },
+  "dish-tomatoduruchigi": {
+   "tier": 3
+  },
+  "dish-tomatodwaejigogihaejangguk": {
+   "tier": 2
+  },
+  "dish-tomatogimchi": {
+   "tier": 3
+  },
+  "dish-tomatojecheolnamul-saelreodeu": {
+   "tier": 3
+  },
+  "dish-tomatojuseureulgyeotdeulinkeoptomato": {
+   "tier": 3
+  },
+  "dish-tomatokare-chaesobokeumbap": {
+   "tier": 3
+  },
+  "dish-tomatokongjorim": {
+   "tier": 3
+  },
+  "dish-tomatomakeunjangguk": {
+   "tier": 2
+  },
+  "dish-tomatooribokeum": {
+   "tier": 3
+  },
+  "dish-tomatoramyeon": {
+   "tier": 3
+  },
+  "dish-tomatoreul-gyeotdeulin-maneulbap": {
+   "tier": 3
+  },
+  "dish-tomatosaelreodeuramyeon": {
+   "tier": 3
+  },
+  "dish-tomatoseupeupaseuta": {
+   "tier": 3
+  },
+  "dish-tomatosigeumchi-dakbokeumtang": {
+   "tier": 3
+  },
+  "dish-tomatosobaki": {
+   "tier": 3
+  },
+  "dish-tomatosogogijangjorim": {
+   "tier": 3
+  },
+  "dish-tomatosogogijjim": {
+   "tier": 3
+  },
+  "dish-tomatososeu-dalgyalbokeum": {
+   "tier": 3
+  },
+  "dish-tomatososeudakgalbi": {
+   "tier": 3
+  },
+  "dish-tomatotteokboki": {
+   "tier": 3
+  },
+  "dish-tomatoyogureuteudoenjangguk": {
+   "tier": 2
+  },
+  "dish-tongbaechu-geotjeoli": {
+   "tier": 3
+  },
+  "dish-tongdorajiyangnyeomgui": {
+   "tier": 3
+  },
+  "dish-tongsamgyeopmaekjeokgui": {
+   "tier": 3
+  },
+  "dish-tongsamgyeopseuteikeu": {
+   "tier": 3
+  },
+  "dish-toransundubujjigae": {
+   "tier": 2
+  },
+  "dish-totnamul-dubumuchim": {
+   "tier": 3
+  },
+  "dish-ttalgisoseudakgaseumsalchaesomuchim": {
+   "tier": 3
+  },
+  "dish-ttangkongsoseu-beoseotgajinamul": {
+   "tier": 3
+  },
+  "dish-tteokgalbijjim": {
+   "tier": 3
+  },
+  "dish-tteokgalbijumeokbap": {
+   "tier": 3
+  },
+  "dish-tteokgalbikongnamulbap": {
+   "tier": 3
+  },
+  "dish-tteokgalbitongchimiguksu": {
+   "tier": 3
+  },
+  "dish-tteokgalbiwa-minijapgokbap": {
+   "tier": 3
+  },
+  "dish-tteoksuni-dubussam": {
+   "tier": 3
+  },
+  "dish-tteokwanjajorim": {
+   "tier": 3
+  },
+  "dish-tteomeokneun-songpyeon": {
+   "tier": 3
+  },
+  "dish-ueongdeulkkaemuchim": {
+   "tier": 3
+  },
+  "dish-ulgeumhaechobap": {
+   "tier": 3
+  },
+  "dish-ureongdoenjangsoseu-baechurol": {
+   "tier": 3
+  },
+  "dish-wandukong-seupeu": {
+   "tier": 3
+  },
+  "dish-wanjadoenjangguk": {
+   "tier": 2
+  },
+  "dish-wanjagimchijjigae": {
+   "tier": 2
+  },
+  "dish-wasabi-yeoneochobap": {
+   "tier": 3
+  },
+  "dish-welbingkarejuk": {
+   "tier": 3
+  },
+  "dish-welbingkkochi": {
+   "tier": 3
+  },
+  "dish-welbingseuteikeu": {
+   "tier": 3
+  },
+  "dish-yachae-gwail-dolgui": {
+   "tier": 3
+  },
+  "dish-yachaebokeum": {
+   "tier": 3
+  },
+  "dish-yachaejjimeul-gyeotdeulin-gwangeoseuteikeu": {
+   "tier": 3
+  },
+  "dish-yamyam-matitgeta": {
+   "tier": 3
+  },
+  "dish-yangbaechu-gogimali": {
+   "tier": 3
+  },
+  "dish-yangbaechu-kkaetip-pikeul": {
+   "tier": 3
+  },
+  "dish-yangbaechu-ssammali": {
+   "tier": 3
+  },
+  "dish-yangbaechubeoseotmali": {
+   "tier": 3
+  },
+  "dish-yangbaechugamjajeon": {
+   "tier": 3
+  },
+  "dish-yangbaechumali-gimchi": {
+   "tier": 3
+  },
+  "dish-yangbaechurol-536": {
+   "tier": 3
+  },
+  "dish-yangbaechurol-chamchidubussamjang": {
+   "tier": 3
+  },
+  "dish-yangbaechurol": {
+   "tier": 3
+  },
+  "dish-yangjihaejangguk": {
+   "tier": 2
+  },
+  "dish-yangpahongchojeolim": {
+   "tier": 3
+  },
+  "dish-yangpatomatoseutyu": {
+   "tier": 2
+  },
+  "dish-yangsangchusaelreodeu-gwaildeuresing": {
+   "tier": 3
+  },
+  "dish-yangsongibeoseot-dalgyal-keurepe": {
+   "tier": 3
+  },
+  "dish-yangsongibeoseotgwa-podojuseureul-gamihan-deungsimgui": {
+   "tier": 3
+  },
+  "dish-yangsongigui": {
+   "tier": 3
+  },
+  "dish-yangsongikeurimbokeumbap": {
+   "tier": 3
+  },
+  "dish-yeolmugimchipaseuta": {
+   "tier": 3
+  },
+  "dish-yeolmugonyakguksu": {
+   "tier": 3
+  },
+  "dish-yeolmutotgimchi": {
+   "tier": 3
+  },
+  "dish-yeondubu-musun-naengguk": {
+   "tier": 2
+  },
+  "dish-yeondubu-tomato": {
+   "tier": 3
+  },
+  "dish-yeoneobiteu-jeolimsaelreodeu": {
+   "tier": 3
+  },
+  "dish-yeoneochaudeoseupeu": {
+   "tier": 3
+  },
+  "dish-yeoneoheobeuseuteikeu": {
+   "tier": 3
+  },
+  "dish-yeoneojumeokbaptwigim": {
+   "tier": 3
+  },
+  "dish-yeoneonaengchae": {
+   "tier": 3
+  },
+  "dish-yeoneoobeungui": {
+   "tier": 3
+  },
+  "dish-yeoneorolsaelreodeu": {
+   "tier": 3
+  },
+  "dish-yeoneosaelreodeu": {
+   "tier": 3
+  },
+  "dish-yeoneoseuteikeu": {
+   "tier": 3
+  },
+  "dish-yeongeunbaechuhongsisaelreodeu": {
+   "tier": 3
+  },
+  "dish-yeongeunbugak": {
+   "tier": 3
+  },
+  "dish-yeongeunchomuchim": {
+   "tier": 3
+  },
+  "dish-yeongeungogumasaendeuwichi": {
+   "tier": 3
+  },
+  "dish-yeongeunsaelreodeu-heukimjasoseu": {
+   "tier": 3
+  },
+  "dish-yeongyang-dalgyaljjim": {
+   "tier": 3
+  },
+  "dish-yeongyangbap": {
+   "tier": 3
+  },
+  "dish-yeongyuareul-wihan-gosohan-dakkkochi": {
+   "tier": 3
+  },
+  "dish-yogeoteu-danhobak-saelreodeu": {
+   "tier": 3
+  },
+  "dish-yogeoteuganghwasunmugimchi": {
+   "tier": 3
+  },
+  "dish-yubu-dalgyaljjim": {
+   "tier": 3
+  },
+  "dish-yubu-mandujjim": {
+   "tier": 3
+  },
+  "dish-yubu-ueong-japchae": {
+   "tier": 3
+  },
+  "dish-yubuchojeolim": {
+   "tier": 3
+  },
+  "dish-yubuwanjatang": {
+   "tier": 2
+  },
+  "dish-yuja-chikin-kkwobarou": {
+   "tier": 3
+  },
+  "dish-yuja-daegujorim": {
+   "tier": 3
+  },
+  "dish-yujadeunggalbigui": {
+   "tier": 3
+  },
+  "dish-yujahyangui-gonyak-naengchae": {
+   "tier": 3
+  },
+  "dish-yujasaelreodeuramyeon": {
+   "tier": 3
+  },
+  "dish-yujasamchigui": {
+   "tier": 3
+  },
+  "dish-yuringi": {
+   "tier": 3
+  },
+  "ing-abokado": {
+   "tier": 3
+  },
+  "ing-aehobak": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-albaechu": {
+   "tier": 3
+  },
+  "ing-alrulroseu": {
+   "tier": 3
+  },
+  "ing-amondeu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-aseuparageoseu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-bae": {
+   "tier": 2
+  },
+  "ing-baechu": {
+   "tier": 2
+  },
+  "ing-baejeup": {
+   "tier": 3
+  },
+  "ing-baekgimchi": {
+   "tier": 3
+  },
+  "ing-baekmi": {
+   "tier": 3
+  },
+  "ing-bajil": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-bajirak": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-balsamiksikcho": {
+   "tier": 2
+  },
+  "ing-balsamiksoseu": {
+   "tier": 3
+  },
+  "ing-bam": {
+   "tier": 3
+  },
+  "ing-banana": {
+   "tier": 2
+  },
+  "ing-bangultomato": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-bap": {
+   "tier": 2
+  },
+  "ing-beikeon": {
+   "tier": 2
+  },
+  "ing-beoteo": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-beurokolri": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-biteu": {
+   "tier": 2
+  },
+  "ing-buchimgaru": {
+   "tier": 3
+  },
+  "ing-buchu": {
+   "tier": 2
+  },
+  "ing-bukeungochu": {
+   "tier": 2
+  },
+  "ing-bulrinssal": {
+   "tier": 3
+  },
+  "ing-chamchi": {
+   "tier": 3
+  },
+  "ing-chamgireum": {
+   "tier": 2
+  },
+  "ing-chamnamul": {
+   "tier": 3
+  },
+  "ing-chamoe": {
+   "tier": 3
+  },
+  "ing-chapssal": {
+   "tier": 2
+  },
+  "ing-chapssalgaru": {
+   "tier": 2
+  },
+  "ing-cheonggochu": {
+   "tier": 2
+  },
+  "ing-cheonggukjanggaru": {
+   "tier": 3
+  },
+  "ing-cheonggyeongchae": {
+   "tier": 2
+  },
+  "ing-cheongpomuk": {
+   "tier": 3
+  },
+  "ing-cheongyanggochu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-chijeu": {
+   "tier": 3
+  },
+  "ing-chikeori": {
+   "tier": 3
+  },
+  "ing-chilrisoseu": {
+   "tier": 3
+  },
+  "ing-chwinamul": {
+   "tier": 3
+  },
+  "ing-daechu": {
+   "tier": 2
+  },
+  "ing-daepa": {
+   "tier": 2
+  },
+  "ing-dajincheonggochu": {
+   "tier": 3
+  },
+  "ing-dajindwaejigogi": {
+   "tier": 3
+  },
+  "ing-dajinhonggochu": {
+   "tier": 3
+  },
+  "ing-dajinpa": {
+   "tier": 2
+  },
+  "ing-dajinpaseulri": {
+   "tier": 3
+  },
+  "ing-dajinsaenggang": {
+   "tier": 3
+  },
+  "ing-dajinsogogi": {
+   "tier": 2
+  },
+  "ing-dajinyangpa": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dakdarisal": {
+   "tier": 3
+  },
+  "ing-dakgaseumsal": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dakgogi": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dakgogisal": {
+   "tier": 3
+  },
+  "ing-dakyuksu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dalgyal": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dalgyalhuinja": {
+   "tier": 3
+  },
+  "ing-dalgyaljidan": {
+   "tier": 3
+  },
+  "ing-dalgyalnoreunja": {
+   "tier": 3
+  },
+  "ing-dalrae": {
+   "tier": 3
+  },
+  "ing-danggeun": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-dangmyeon": {
+   "tier": 3
+  },
+  "ing-danhobak": {
+   "tier": 2
+  },
+  "ing-dasima": {
+   "tier": 2
+  },
+  "ing-dasimagukmul": {
+   "tier": 3
+  },
+  "ing-dasimayuksu": {
+   "tier": 3
+  },
+  "ing-deodeok": {
+   "tier": 3
+  },
+  "ing-deulgireum": {
+   "tier": 2
+  },
+  "ing-deulkkaegaru": {
+   "tier": 2
+  },
+  "ing-doenjang": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-doraji": {
+   "tier": 3
+  },
+  "ing-dubu": {
+   "tier": 2
+  },
+  "ing-duyu": {
+   "tier": 3,
+   "day": 0
+  },
+  "ing-dwaejideungsim": {
+   "tier": 3
+  },
+  "ing-dwaejigogi": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-eoganjang": {
+   "tier": 3
+  },
+  "ing-eorinip": {
+   "tier": 2
+  },
+  "ing-eukkaendubu": {
+   "tier": 3
+  },
+  "ing-eunhaeng": {
+   "tier": 3
+  },
+  "ing-gadarangeopo": {
+   "tier": 3
+  },
+  "ing-gaji": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-gamja": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-ganghwanggaru": {
+   "tier": 3
+  },
+  "ing-ganjang": {
+   "tier": 2
+  },
+  "ing-ganpyeoneoganjang": {
+   "tier": 3
+  },
+  "ing-geomeunkkae": {
+   "tier": 3
+  },
+  "ing-geondasima": {
+   "tier": 3
+  },
+  "ing-geonmiyeok": {
+   "tier": 3
+  },
+  "ing-geonpodo": {
+   "tier": 3
+  },
+  "ing-geonpyogobeoseot": {
+   "tier": 3
+  },
+  "ing-geonsaeu": {
+   "tier": 2
+  },
+  "ing-gim": {
+   "tier": 2
+  },
+  "ing-gimchi": {
+   "tier": 3
+  },
+  "ing-gochugireum": {
+   "tier": 3
+  },
+  "ing-gochujang": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-gochutgaru": {
+   "tier": 2
+  },
+  "ing-godeungeo": {
+   "tier": 3
+  },
+  "ing-goguma": {
+   "tier": 2
+  },
+  "ing-gonyak": {
+   "tier": 3
+  },
+  "ing-gosari": {
+   "tier": 3
+  },
+  "ing-gukganjang": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-gukmyeolchi": {
+   "tier": 3
+  },
+  "ing-gul": {
+   "tier": 3
+  },
+  "ing-gulsoseu": {
+   "tier": 2
+  },
+  "ing-gwanja": {
+   "tier": 3
+  },
+  "ing-gyeoja": {
+   "tier": 3
+  },
+  "ing-gyeojagaru": {
+   "tier": 3
+  },
+  "ing-gyeongwaryu": {
+   "tier": 3
+  },
+  "ing-gyepigaru": {
+   "tier": 3
+  },
+  "ing-hamcho": {
+   "tier": 3
+  },
+  "ing-hamchosogeum": {
+   "tier": 3
+  },
+  "ing-heukimja": {
+   "tier": 2
+  },
+  "ing-hobakip": {
+   "tier": 3
+  },
+  "ing-hodu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-honggochu": {
+   "tier": 2
+  },
+  "ing-honghap": {
+   "tier": 3
+  },
+  "ing-hongpimang": {
+   "tier": 2
+  },
+  "ing-hwaiteuwain": {
+   "tier": 3
+  },
+  "ing-hwangtae": {
+   "tier": 3
+  },
+  "ing-hyeonmi": {
+   "tier": 2
+  },
+  "ing-hyeonmibap": {
+   "tier": 3
+  },
+  "ing-hyeonmiyu": {
+   "tier": 3
+  },
+  "ing-insam": {
+   "tier": 3
+  },
+  "ing-jat": {
+   "tier": 2
+  },
+  "ing-jeokchae": {
+   "tier": 3
+  },
+  "ing-jeokyangbaechu": {
+   "tier": 3
+  },
+  "ing-jeokyangpa": {
+   "tier": 3
+  },
+  "ing-jeonbok": {
+   "tier": 3
+  },
+  "ing-jeoyeomdoenjang": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-jeoyeomganjang": {
+   "tier": 2
+  },
+  "ing-jinganjang": {
+   "tier": 3
+  },
+  "ing-jjokpa": {
+   "tier": 2
+  },
+  "ing-jogae": {
+   "tier": 3
+  },
+  "ing-jukkumi": {
+   "tier": 2
+  },
+  "ing-kaesyuneot": {
+   "tier": 3
+  },
+  "ing-kakteilsaeu": {
+   "tier": 2
+  },
+  "ing-karegaru": {
+   "tier": 2
+  },
+  "ing-kecheop": {
+   "tier": 3
+  },
+  "ing-keil": {
+   "tier": 3
+  },
+  "ing-kiwi": {
+   "tier": 3
+  },
+  "ing-kkaetip": {
+   "tier": 2
+  },
+  "ing-kkanyangpa": {
+   "tier": 3
+  },
+  "ing-kkotge": {
+   "tier": 3
+  },
+  "ing-kkul": {
+   "tier": 2
+  },
+  "ing-kkwarigochu": {
+   "tier": 3
+  },
+  "ing-kolrabi": {
+   "tier": 3
+  },
+  "ing-kolripeulrawo": {
+   "tier": 3
+  },
+  "ing-konggaru": {
+   "tier": 3
+  },
+  "ing-kongnamul": {
+   "tier": 2
+  },
+  "ing-ma": {
+   "tier": 3
+  },
+  "ing-maesilaek": {
+   "tier": 2
+  },
+  "ing-maneul": {
+   "tier": 2
+  },
+  "ing-maneulgireum": {
+   "tier": 3
+  },
+  "ing-matganjang": {
+   "tier": 2
+  },
+  "ing-mayonejeu": {
+   "tier": 2
+  },
+  "ing-mechurial": {
+   "tier": 3
+  },
+  "ing-memilmyeon": {
+   "tier": 3
+  },
+  "ing-meoseuteodeu": {
+   "tier": 3
+  },
+  "ing-mepssal": {
+   "tier": 3
+  },
+  "ing-milgaru": {
+   "tier": 2
+  },
+  "ing-minari": {
+   "tier": 2
+  },
+  "ing-mocharelrachijeu": {
+   "tier": 3
+  },
+  "ing-mokibeoseot": {
+   "tier": 3
+  },
+  "ing-mosijogae": {
+   "tier": 3
+  },
+  "ing-mu": {
+   "tier": 2
+  },
+  "ing-mukeunji": {
+   "tier": 3
+  },
+  "ing-musun": {
+   "tier": 2
+  },
+  "ing-muyeombeoteo": {
+   "tier": 3
+  },
+  "ing-myeolchi": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-myeolchiaekjeot": {
+   "tier": 3
+  },
+  "ing-nakji": {
+   "tier": 3
+  },
+  "ing-neutaribeoseot": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-nokmal": {
+   "tier": 2
+  },
+  "ing-noranpapeurika": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-nurungji": {
+   "tier": 3
+  },
+  "ing-oi": {
+   "tier": 2
+  },
+  "ing-ojingeo": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-olribeuyu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-oregano": {
+   "tier": 3
+  },
+  "ing-orenji": {
+   "tier": 2
+  },
+  "ing-orenjijuseu": {
+   "tier": 3
+  },
+  "ing-origogi": {
+   "tier": 3
+  },
+  "ing-pa": {
+   "tier": 2
+  },
+  "ing-paengibeoseot": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-painaepeul": {
+   "tier": 2
+  },
+  "ing-pamasanchijeu": {
+   "tier": 3
+  },
+  "ing-papeurika": {
+   "tier": 2
+  },
+  "ing-papeurikagaru": {
+   "tier": 3
+  },
+  "ing-paseulri": {
+   "tier": 3
+  },
+  "ing-paseulrigaru": {
+   "tier": 2
+  },
+  "ing-peulreinyogeoteu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-pikeul": {
+   "tier": 3
+  },
+  "ing-pimang": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-podojuseu": {
+   "tier": 3
+  },
+  "ing-ppalganpapeurika": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-ppanggaru": {
+   "tier": 2
+  },
+  "ing-putgochu": {
+   "tier": 2
+  },
+  "ing-pyogobeoseot": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-pyogobeoseotmareungeot": {
+   "tier": 3
+  },
+  "ing-raiseupeipeo": {
+   "tier": 3
+  },
+  "ing-ramyeon": {
+   "tier": 3
+  },
+  "ing-redeuwain": {
+   "tier": 3
+  },
+  "ing-remon": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-remonjeup": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-remonjuseu": {
+   "tier": 3
+  },
+  "ing-rojeumari": {
+   "tier": 2
+  },
+  "ing-saelreori": {
+   "tier": 2
+  },
+  "ing-saenggang": {
+   "tier": 2
+  },
+  "ing-saenggangcheong": {
+   "tier": 2
+  },
+  "ing-saenggangdajingeot": {
+   "tier": 3
+  },
+  "ing-saenggangjeup": {
+   "tier": 2
+  },
+  "ing-saengkeurim": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-saengpyogobeoseot": {
+   "tier": 3
+  },
+  "ing-saesongibeoseot": {
+   "tier": 2
+  },
+  "ing-saessak": {
+   "tier": 3
+  },
+  "ing-saessakchaeso": {
+   "tier": 3
+  },
+  "ing-saeu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-saeujeot": {
+   "tier": 3
+  },
+  "ing-saeusal": {
+   "tier": 3
+  },
+  "ing-sagwa": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-sagwasikcho": {
+   "tier": 3
+  },
+  "ing-samchi": {
+   "tier": 3
+  },
+  "ing-sameundalgyal": {
+   "tier": 3
+  },
+  "ing-samgyeopsal": {
+   "tier": 3
+  },
+  "ing-sangchu": {
+   "tier": 3
+  },
+  "ing-sawokeurim": {
+   "tier": 3
+  },
+  "ing-seupageti": {
+   "tier": 3
+  },
+  "ing-seupagetimyeon": {
+   "tier": 3
+  },
+  "ing-sigeumchi": {
+   "tier": 2
+  },
+  "ing-sikcho": {
+   "tier": 2
+  },
+  "ing-sikppang": {
+   "tier": 3
+  },
+  "ing-sikyongkkot": {
+   "tier": 3
+  },
+  "ing-silgonyak": {
+   "tier": 3
+  },
+  "ing-silpa": {
+   "tier": 2
+  },
+  "ing-soegogideungsim": {
+   "tier": 2
+  },
+  "ing-sogogi": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-soju": {
+   "tier": 3
+  },
+  "ing-ssal": {
+   "tier": 2
+  },
+  "ing-ssukgat": {
+   "tier": 2
+  },
+  "ing-sukju": {
+   "tier": 2
+  },
+  "ing-sundubu": {
+   "tier": 3
+  },
+  "ing-susam": {
+   "tier": 3
+  },
+  "ing-taim": {
+   "tier": 3
+  },
+  "ing-tomato": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-tomatokecheop": {
+   "tier": 3
+  },
+  "ing-tomatopeiseuteu": {
+   "tier": 3
+  },
+  "ing-tomatososeu": {
+   "tier": 3
+  },
+  "ing-tonghuchu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-tongmaneul": {
+   "tier": 3
+  },
+  "ing-tongsamgyeop": {
+   "tier": 3
+  },
+  "ing-ttangkong": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-tteokbokitteok": {
+   "tier": 3
+  },
+  "ing-twigimgaru": {
+   "tier": 3
+  },
+  "ing-twigimgireum": {
+   "tier": 2
+  },
+  "ing-ueong": {
+   "tier": 3
+  },
+  "ing-uyu": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-wandukong": {
+   "tier": 3
+  },
+  "ing-wasabi": {
+   "tier": 3
+  },
+  "ing-wolgyesuip": {
+   "tier": 2
+  },
+  "ing-yangbaechu": {
+   "tier": 2
+  },
+  "ing-yangpa": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-yangpadajingeot": {
+   "tier": 3
+  },
+  "ing-yangsangchu": {
+   "tier": 2
+  },
+  "ing-yangsongi": {
+   "tier": 2
+  },
+  "ing-yangsongibeoseot": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-yeondubu": {
+   "tier": 3
+  },
+  "ing-yeoneo": {
+   "tier": 2,
+   "day": 0
+  },
+  "ing-yeongeun": {
+   "tier": 2
+  },
+  "ing-yeongyangbuchu": {
+   "tier": 3
+  },
+  "ing-yeongyeoja": {
+   "tier": 3
+  },
+  "ing-yogeoteu": {
+   "tier": 3
+  },
+  "ing-yubu": {
+   "tier": 3
+  },
+  "ing-yujacheong": {
+   "tier": 2
+  },
+  "ing-yuksu": {
+   "tier": 2,
+   "day": 0
+  }
+ }
+}
