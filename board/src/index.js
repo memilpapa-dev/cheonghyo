@@ -1,4 +1,5 @@
 // 청효 소식판 Worker: 손님은 읽기만, 대표만 /admin 에서 글을 쓴다. 공개 글쓰기·댓글 없음.
+import { fetchWeather, soupLine, STORE } from './weather.js';
 import { BOARDS, boardById, riskyWords } from './boards.js';
 import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
 import { adminEmail, sameOrigin, tokenOk, setting } from './auth.js';
@@ -29,6 +30,14 @@ async function latest(env, board, limit = 20, before = null) {
 function listHtml(posts) {
   if (!posts.length) return '<p class="lead">아직 올라온 글이 없습니다.</p>';
   return `<div class="list">${posts.map((p) => `<div class="card"><a class="item" href="${postPath(p)}"><b>${esc(p.title)}</b><span class="meta">${esc(boardById(p.board)?.name || '')} · ${kst(p.publish_at)}</span><br><span>${esc(summary(p.body, 70))}</span></a></div>`).join('')}</div>`;
+}
+
+async function weatherBlock(env) {
+  let w = null; try { w = JSON.parse(await setting(env, 'weather_today') || 'null'); } catch {}
+  const today = kstDate(Date.now(), 0).replace(/-/g, '');
+  if (!w || w.date !== today) return '';
+  const line = soupLine(w);
+  return `<h2>오늘 국물 날씨</h2><div class="card"><p><b>${esc(STORE.name)}</b> 오늘 최저 <span class="key">${w.tmn}°</span> · 최고 <span class="key">${w.tmx}°</span> · ${esc(w.sky)}</p>${line ? `<p>${esc(line)}</p>` : ''}<p class="meta">기상청 단기예보(새벽 2시 발표) 기준</p></div>`;
 }
 
 async function priceBlock(env) {
@@ -164,12 +173,14 @@ async function adminSave(env, req, email) {
 }
 
 async function adminProbe(env, email) {
-  const ymd = kstDate(Date.now(), -1).replace(/-/g, '');
-  const r = await fetchDay(await withKey(env), ymd);
-  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `probe ${ymd}: ${r.note}`).run();
+  // 대표님 폰에서 한 번 누르면: 어제 경락가격 + 오늘 날씨를 지금 받아 저장하고 결과를 보여 준다(매일 아침 7시 15분 자동 수집과 같은 일)
+  const r = await collect(env);
+  const ymd = kstDate(Date.now(), -1);
+  const saved = (await env.DB.prepare('SELECT label, price FROM prices WHERE survey_date = ? ORDER BY price DESC LIMIT 8').bind(ymd).all()).results || [];
+  const wb = await weatherBlock(env);
   const shape = r.shape ? `<p class="meta">받은 칸: ${esc(r.shape.join(', '))}</p>` : '';
-  const sample = r.sample ? `<pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r.sample, null, 1))}</pre>` : '';
-  return html(page({ title: '시세 연결 확인', noindex: true, body: `<h1>시세 자료 연결 확인</h1><p class="meta">${esc(email)} · ${ymd} 하루치</p><div class="card"><b>${r.ok ? '연결됨' : '연결 안 됨'}</b><p>${esc(r.note)}</p>${shape}${sample}</div><p><a href="/admin">돌아가기</a></p>` }), 200, { 'cache-control': 'no-store' });
+  const list = saved.length ? `<ul>${saved.map((x) => `<li>${esc(x.label)} ${x.price.toLocaleString('ko-KR')}원</li>`).join('')}</ul>` : '<p>저장된 시세 없음</p>';
+  return html(page({ title: '시세·날씨 연결 확인', noindex: true, body: `<h1>시세·날씨 연결 확인</h1><p class="meta">${esc(email)} · ${ymd} 경매분</p><div class="card"><b>시세: ${saved.length ? '들어옴' : r.ok ? '연결은 됨, 저장 안 됨' : '연결 안 됨'}</b><p>${esc(r.note)}</p>${list}${shape}</div>${wb || '<div class="card"><b>날씨: 아직 없음</b></div>'}<p><a href="/news/">소식판 보기</a> · <a href="/admin">돌아가기</a></p>` }), 200, { 'cache-control': 'no-store' });
 }
 
 async function admin(env, req, path) {
@@ -205,7 +216,13 @@ export async function collect(env, now = Date.now()) {
   for (const row of r.rows) {
     await env.DB.prepare('INSERT OR REPLACE INTO prices (survey_date, series, label, price, heads, fetched_at) VALUES (?,?,?,?,?,?)').bind(row.survey_date, row.series, row.label, row.price, row.heads, nowIso()).run();
   }
-  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `${ymd}: ${r.note}; 저장 ${r.rows.length}줄`).run();
+  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), r.ok ? 1 : 0, `${ymd}: ${r.note}; 저장 ${r.rows.length}줄; 칸 ${JSON.stringify(r.fields || null)}; 모양 ${JSON.stringify(r.shape || null)}`.slice(0, 1500)).run();
+  // 오늘 국물 날씨(소식판 한 칸). 하루 한 번 받아 settings 에 둔다(새 표 없음)
+  const today = kstDate(now, 0).replace(/-/g, '');
+  const keyEnv = await withKey(env);
+  const w = await fetchWeather(env, today, keyEnv.DATA_GO_KEY);
+  if (w.ok) await env.DB.prepare('INSERT OR REPLACE INTO settings (k, v, updated_at) VALUES (?,?,?)').bind('weather_today', JSON.stringify(w.w), nowIso()).run();
+  await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(nowIso(), w.ok ? 1 : 0, w.note).run();
   return r;
 }
 
@@ -253,7 +270,7 @@ async function handle(req, env, ctx) {
       if (path === '/news' ) return Response.redirect(url.origin + '/news/', 301);
       if (path === '/news/') {
         const posts = await latest(env, null, 20);
-        return html(page({ title: '청효 소식판', description: '청효 대표가 직접 올리는 한우 시세, 매장 소식, 국물 노트.', canonical: `${SITE(env, req)}/news/`, body: `<h1>청효 소식판</h1><p class="lead">청효 대표가 직접 올립니다.</p><h2>오늘의 한우 시세</h2>${await priceBlock(env)}<h2>최근 글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
+        return html(page({ title: '청효 소식판', description: '청효 대표가 직접 올리는 한우 시세, 매장 소식, 국물 노트.', canonical: `${SITE(env, req)}/news/`, body: `<h1>청효 소식판</h1><p class="lead">청효 대표가 직접 올립니다.</p>${await weatherBlock(env)}<h2>오늘의 한우 시세</h2>${await priceBlock(env)}<h2>최근 글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
       }
       const m = path.match(/^\/news\/([a-z]+)\/(?:(\d+)(?:-[^/]*)?\/?)?$/);
       if (m) {
