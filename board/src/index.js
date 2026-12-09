@@ -10,7 +10,17 @@ async function withKey(env) {
   const k = await setting(env, 'data_go_key');
   return k ? { ...env, DATA_GO_KEY: k } : env;
 }
-import { page, html } from './render.js';
+import { page as renderPage, html } from './render.js';
+
+// 요청마다 정해지는 검색 닫힘 여부(Worker 는 요청 하나씩 처리하므로 fetch 시작에서 정한다).
+let CLOSED = true;
+const page = (o) => renderPage(CLOSED ? { ...o, noindex: true, jsonld: null } : o);
+
+/** 검색 공개 스위치. 기본은 닫힘(대표 결정 12-09: 주소 연결 전까지 소식판 전체를 검색에서 뺀다).
+ *  Worker 변수 SEARCH_OPEN=1 을 넣어야만 열린다. 닫혀 있으면: 모든 응답에 X-Robots-Tag, 모든 쪽에 meta noindex,
+ *  robots.txt 는 Disallow: /, 사이트맵은 빈 목록, 구조화 데이터·IndexNow 알림 없음. */
+export const searchOpen = (env) => String(env.SEARCH_OPEN || '') === '1';
+const ROBOTS_CLOSED = 'User-agent: *\nDisallow: /\n';
 
 const SITE = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
 const nowIso = () => new Date().toISOString();
@@ -62,6 +72,7 @@ async function postPage(env, req, b, id) {
 }
 
 async function sitemap(env, req) {
+  if (!searchOpen(env)) return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-store' } });
   const site = SITE(env, req);
   const rows = (await env.DB.prepare(`SELECT id, board, slug, body, status, noindex, publish_at, updated_at FROM posts WHERE ${PUBLISHED} ORDER BY publish_at DESC LIMIT 5000`).bind(nowIso()).all()).results || [];
   const urls = [`${site}/news/`, ...BOARDS.map((b) => `${site}/news/${b.id}/`)].map((u) => `<url><loc>${esc(u)}</loc></url>`);
@@ -78,6 +89,7 @@ async function feed(env, req) {
 
 /** 새 글이 공개되면 네이버·빙에 바로 알림(IndexNow). 실제 도메인이 정해진 뒤에만 보낸다. */
 async function indexNow(env, urls) {
+  if (!searchOpen(env)) return;
   const site = String(env.SITE_URL || '');
   if (!env.INDEXNOW_KEY || !site.startsWith('https://') || site.includes('workers.dev') || !urls.length) return;
   const host = new URL(site).host;
@@ -215,8 +227,31 @@ async function liveJson(env) {
   return new Response(JSON.stringify({ posts }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
 }
 
+/** 검색 닫힘이면 모든 응답(쪽·사이트맵·RSS·JSON·사진·오류·이동)에 X-Robots-Tag 를 붙인다. */
+function tagRobots(res, env) {
+  if (searchOpen(env)) return res;
+  const r = new Response(res.body, res);
+  r.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  return r;
+}
+
 export default {
   async fetch(req, env, ctx) {
+    CLOSED = !searchOpen(env);
+    const path = new URL(req.url).pathname;
+    if (path === '/robots.txt') {
+      const body = CLOSED ? ROBOTS_CLOSED : `User-agent: *\nDisallow: /admin\nSitemap: ${SITE(env, req)}/news/sitemap.xml\n`;
+      return tagRobots(new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } }), env);
+    }
+    return tagRobots(await route(req, env, ctx), env);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(collect(env));
+  },
+};
+
+async function route(req, env, ctx) {
+  {
     const url = new URL(req.url);
     const path = url.pathname;
     try {
@@ -248,8 +283,5 @@ export default {
       console.log('error', path, e && e.message);
       return html(page({ title: '잠시 오류', noindex: true, body: '<h1>잠시 문제가 생겼습니다</h1><p>조금 뒤 다시 열어 주세요.</p>' }), 500);
     }
-  },
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(collect(env));
-  },
-};
+  }
+}
