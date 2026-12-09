@@ -6,6 +6,7 @@ import path from 'node:path';
 import { loadRecords, readJson, write, esc } from './lib.mjs';
 import { SECTIONS } from './config.mjs';
 import { runGates, isPublishable } from './gates/index.mjs';
+import { brandPages } from './render/brand-site.mjs';
 import { detailPage, hubPages, homePage, searchPage, notFound, aboutPage, urlOf } from './render/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -53,11 +54,18 @@ page('/', homePage(ctx, pubList));
 page('/search/', searchPage(ctx));
 page('/about/', aboutPage(ctx));
 page('/404.html', notFound(ctx));
+// 브랜드 쪽은 마지막에 써서 옛 홈(/)과 /cheonghyo/ 를 대신한다
+for (const bp of brandPages(ctx)) page(bp.path, bp.html);
 
 // 정적 자원 + 검색 색인(공개 페이지만)
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['tokens.css', 'site.css']) fs.copyFileSync(path.join(ROOT, 'theme', f), path.join(OUT, 'assets', f));
 fs.copyFileSync(path.join(ROOT, 'static/site.js'), path.join(OUT, 'assets/site.js'));
+fs.mkdirSync(path.join(OUT, 'assets/brand'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'theme/brand/tokens.css'), path.join(OUT, 'assets/brand/tokens.css'));
+fs.copyFileSync(path.join(ROOT, 'theme/brand/brand.css'), path.join(OUT, 'assets/brand/brand.css'));
+fs.copyFileSync(path.join(ROOT, 'static/brand.js'), path.join(OUT, 'assets/brand/brand.js'));
+fs.cpSync(path.join(ROOT, 'static/photos'), path.join(OUT, 'assets/photos'), { recursive: true });
 write(path.join(OUT, 'assets/search-index.json'), JSON.stringify(pubList.map(r => ({ u: base + urlOf(r), t: r.title, q: r.question, a: r.answer, k: (r.keywords || []).join(' '), s: SECTIONS[r.section].label }))));
 
 // robots / sitemap

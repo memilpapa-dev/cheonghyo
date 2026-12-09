@@ -1,0 +1,61 @@
+// 브랜드 쪽(홈·지월리·청효·대표 인사·자료실): 시안 3 이식. 문구·구성은 brand/pages/*.html 에 그대로 두고, 여기선 틀(머리·메뉴·바닥)만 만든다.
+// 스타일은 theme/brand/*.css (규약서 v1.1 변수만). 쪽 안 링크는 {{b}}(BASE_PATH), 스마트스토어는 {{shop}}.
+import fs from 'node:fs';
+import path from 'node:path';
+import { esc } from '../lib.mjs';
+import { SITE, BRAND } from '../config.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const frag = name => fs.readFileSync(path.join(ROOT, 'brand/pages', `${name}.html`), 'utf8');
+const MAP = a => `https://map.naver.com/p/search/${encodeURIComponent(a)}`;
+
+const NAV = [
+  ['홈', '/', 'home'], ['지월리 메밀향', '/jiwolli/', 'jiwolli'], ['청효 한우곰탕', '/cheonghyo/', 'cheonghyo'],
+  ['자료실', '/library/', 'library'], ['소식', '/library/#news', 'news'], ['매장 안내', '/jiwolli/#visit', 'visit'], ['온라인 구매', SITE.shopUrl, 'shop'],
+];
+
+function shell(ctx, { title, description, path: p, body, nav }) {
+  const b = ctx.base;
+  const href = h => (h.startsWith('http') ? h : b + h);
+  const canonical = ctx.siteUrl ? ctx.siteUrl.replace(/\/$/, '') + p : null;
+  const robots = ctx.mode === 'production' && !ctx.noindexAll ? '' : '<meta name="robots" content="noindex,nofollow">';
+  const S = BRAND.store;
+  const desk = NAV.map(([t, h, k]) => `<a class="ul m3" href="${esc(href(h))}"${k === nav ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+  const over = NAV.map(([t, h], i) => `<li><a href="${esc(href(h))}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(t)}</a></li>`).join('');
+  const full = p === '/' ? `${SITE.brandTitle}` : `${title} | ${SITE.brandTitle}`;
+  return `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(description)}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${robots}
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="ko_KR">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="${b}/assets/brand/tokens.css"><link rel="stylesheet" href="${b}/assets/brand/brand.css">
+</head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header><div class="head shell"><a class="wordmark" href="${b}/">Jiwolli<i>&amp;</i>Cheonghyo</a><nav class="desktop" aria-label="주 메뉴">${desk}</nav><button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>
+<div class="overlay" id="menu"><nav aria-label="전체 메뉴"><ol>${over}</ol></nav><p class="foot-note">지월리 메밀향 &amp; 청효 한우곰탕</p></div>
+<main id="main">
+${body}
+</main>
+<footer><div class="foot shell"><div><p class="big">Jiwolli <i>&amp;</i><br>Cheonghyo</p><nav aria-label="하단 메뉴"><a class="ul m3" href="${b}/">홈</a><a class="ul m3" href="${b}/story/">대표 인사</a><a class="ul m3" href="${b}/library/">자료실</a><a class="ul m3" href="${b}/jiwolli/#visit">매장 안내</a><a class="ul m3" href="${SITE.shopUrl}">온라인 구매</a></nav></div><div><details><summary>매장 정보 <span aria-hidden="true">+</span></summary><p>${esc(S.name)} · ${esc(S.address)}<br>${S.hours.map(esc).join('<br>')}<br>${esc(S.closed)}<br>${esc(S.phone)}</p></details><p>© JIWOLLI &amp; CHEONGHYO</p></div></div></footer>
+<script src="${b}/assets/brand/brand.js"></script>
+</body></html>`;
+}
+
+const fill = (ctx, name) => frag(name).replaceAll('{{b}}', ctx.base).replaceAll('{{shop}}', SITE.shopUrl).replaceAll('{{map}}', MAP(BRAND.store.address));
+
+export function brandPages(ctx, { libraryLinks = '' } = {}) {
+  const P = (p, nav, title, description, name) => ({ path: p, html: shell(ctx, { title, description, path: p, nav, body: fill(ctx, name).replace('{{library}}', libraryLinks) }) });
+  return [
+    P('/', 'home', '지월리 메밀향 & 청효 한우곰탕', '경기도 광주 지월리 메밀향 막국수와 가정에서 만나는 청효 한우곰탕. 서로 다른 맛, 하나의 기준.', 'index'),
+    P('/jiwolli/', 'jiwolli', '지월리 메밀향', '경기도 광주시 초월읍 자가제면 막국수 전문점 지월리 메밀향. 들기름·참기름·황태비빔·비빔·한우 사골 물막국수.', 'jiwolli'),
+    P('/cheonghyo/', 'cheonghyo', '청효 한우곰탕', '1++ 한우 사골·꼬리·도가니·모둠뼈를 무쇠 가마솥에서 7시간씩 세 번, 총 21시간 끓인 청효 한우곰탕. 조미료·추출물·분말 무첨가.', 'cheonghyo'),
+    P('/story/', 'story', '대표 인사', '지월리 메밀향과 청효 한우곰탕을 운영하는 대표 최근영의 인사.', 'story'),
+    P('/library/', 'library', '식재료 자료실', '한우와 식재료에 관한 자료와 브랜드 소식.', 'library'),
+  ];
+}
