@@ -4,6 +4,7 @@ import { BOARDS, boardById, riskyWords } from './boards.js';
 import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
 import { adminEmail, sameOrigin, tokenOk, setting } from './auth.js';
 import { fetchDay, SOURCE_NAME } from './prices.js';
+import { nightly, lastNight, NIGHT_CRON } from './nightly.js';
 
 // 인증키: Worker 비밀값이 있으면 그것, 없으면 D1 settings(data_go_key). 화면·로그에는 나가지 않는다.
 async function withKey(env) {
@@ -144,7 +145,7 @@ document.getElementById('pf').addEventListener('submit', async (e) => {
 async function adminHome(env, email, note = '') {
   const rows = (await env.DB.prepare('SELECT id, board, slug, title, status, publish_at, noindex, body FROM posts ORDER BY created_at DESC LIMIT 50').all()).results || [];
   const list = rows.map((p) => `<div class="card"><b>${esc(p.title)}</b><br><span class="meta">${esc(boardById(p.board)?.name || p.board)} · ${p.status === 'published' ? (p.publish_at > nowIso() ? '예약 ' + kst(p.publish_at) : '공개') : p.status === 'draft' ? '초안' : '숨김'}${shouldNoindex(p) && p.status === 'published' ? ' · 검색 안 보임' : ''}</span><div class="row" style="margin-top:8px"><a class="btn" href="/admin/edit/${p.id}">고치기</a>${p.status === 'published' ? `<a href="${postPath(p)}">보기</a>` : ''}<form method="post" action="/admin/hide" style="margin:0"><input type="hidden" name="id" value="${p.id}"><button class="btn" style="background:var(--sub)">${p.status === 'hidden' ? '다시 보이기' : '숨기기'}</button></form></div></div>`).join('');
-  return html(page({ title: '글쓰기 | 청효 소식판', noindex: true, body: `<h1>소식 올리기</h1><p class="meta">${esc(email)}로 들어옴</p>${note ? `<p class="card">${note}</p>` : ''}${adminForm()}<h2>올린 글</h2>${list || '<p class="lead">아직 없음</p>'}<p><a href="/admin/probe">시세 자료 연결 확인</a></p>` }), 200, { 'cache-control': 'no-store' });
+  return html(page({ title: '글쓰기 | 청효 소식판', noindex: true, body: `<h1>소식 올리기</h1><p class="meta">${esc(email)}로 들어옴</p>${note ? `<p class="card">${note}</p>` : ''}${adminForm()}<h2>올린 글</h2>${list || '<p class="lead">아직 없음</p>'}<p><a href="/admin/probe">시세 자료 연결 확인</a> · <a href="/admin/night">밤 검사 결과</a></p>` }), 200, { 'cache-control': 'no-store' });
 }
 
 async function adminSave(env, req, email) {
@@ -218,6 +219,11 @@ async function admin(env, req, path) {
     return html(page({ title: '고치기', noindex: true, body: `<h1>글 고치기</h1>${adminForm(p)}` }), 200, { 'cache-control': 'no-store' });
   }
   if (path === '/admin/probe') return adminProbe(env, email);
+  if (path === '/admin/night') {
+    const n = await lastNight(env);
+    const rows = (n?.problems || []).map((p) => `<li>${p.level === '실패' ? '✗' : '△'} [${esc(p.rule)}] ${esc(p.path)} ${esc(p.note)}</li>`).join('');
+    return html(page({ title: '밤 검사 결과', noindex: true, body: `<h1>밤 검사 결과</h1>${n ? `<p class="meta">${esc(kst(n.at))} · 쪽 ${n.pages}개 · 실패 ${n.keys.length} · 주의 ${n.warn}</p><ul>${rows || '<li>문제 없음</li>'}</ul>` : '<p class="lead">아직 돈 적 없음(공개일부터 매일 03:23)</p>'}<p><a href="/admin">돌아가기</a></p>` }), 200, { 'cache-control': 'no-store' });
+  }
   return notFound();
 }
 
@@ -252,7 +258,7 @@ function tagRobots(res, env) {
   return r;
 }
 
-export default {
+const worker = {
   async fetch(req, env, ctx) {
     CLOSED = !searchOpen(env);
     const path = new URL(req.url).pathname;
@@ -263,9 +269,12 @@ export default {
     return tagRobots(await route(req, env, ctx), env);
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(collect(env));
+    // 03:23(한국) 정기 실행은 밤 검사 로봇, 나머지(07:15 한국)는 시세·날씨 수집. 밤 검사는 NIGHTLY_ON=1 일 때만 실제로 돈다.
+    if (event.cron === NIGHT_CRON) ctx.waitUntil(nightly(env, (req, e, c) => worker.fetch(req, e, c)));
+    else ctx.waitUntil(collect(env));
   },
 };
+export default worker;
 
 async function route(req, env, ctx) {
   {
