@@ -7,6 +7,7 @@
     "build": "npm run compose && node src/build.mjs --mode=staging",
     "build:prod": "npm run compose && node src/build.mjs --mode=production",
     "gate": "npm run compose && node src/build.mjs --mode=staging --gate-only",
+    "build:launch": "node src/build-launch.mjs --out=site",
     "serve": "node scripts/serve.mjs",
     "inventory": "node scripts/inventory.mjs",
     "review:export": "npm run compose && node scripts/review-export.mjs",

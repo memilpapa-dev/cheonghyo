@@ -14,7 +14,7 @@ const NAV = [
   ['자료실', '/library/', 'library'], ['소식', '/library/#news', 'news'], ['매장 안내', '/jiwolli/#visit', 'visit'], ['온라인 구매', SITE.shopUrl, 'shop'],
 ];
 
-function shell(ctx, { title, description, path: p, body, nav }) {
+export function shell(ctx, { title, description, path: p, body, nav, mainAttrs = '' }) {
   const b = ctx.base;
   const href = h => (h.startsWith('http') ? h : b + h);
   const canonical = ctx.siteUrl ? ctx.siteUrl.replace(/\/$/, '') + p : null;
@@ -39,7 +39,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${robots}
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="head shell"><a class="wordmark" href="${b}/">Jiwolli<i>&amp;</i>Cheonghyo</a><nav class="desktop" aria-label="주 메뉴">${desk}</nav><button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>
 <div class="overlay" id="menu"><nav aria-label="전체 메뉴"><ol>${over}</ol></nav><p class="foot-note">지월리 메밀향 &amp; 청효 한우곰탕</p></div>
-<main id="main">
+<main id="main"${mainAttrs ? ' ' + mainAttrs : ''}>
 ${body}
 </main>
 <footer><div class="foot shell"><div><p class="big">Jiwolli <i>&amp;</i><br>Cheonghyo</p><nav aria-label="하단 메뉴"><a class="ul m3" href="${b}/">홈</a><a class="ul m3" href="${b}/story/">대표 인사</a><a class="ul m3" href="${b}/library/">자료실</a><a class="ul m3" href="${b}/jiwolli/#visit">매장 안내</a><a class="ul m3" href="${SITE.shopUrl}">온라인 구매</a></nav></div><div><details><summary>매장 정보 <span aria-hidden="true">+</span></summary><p>${esc(S.name)} · ${esc(S.address)}<br>${S.hours.map(esc).join('<br>')}<br>${esc(S.closed)}<br>${esc(S.phone)}</p></details><p>© JIWOLLI &amp; CHEONGHYO</p></div></div></footer>
@@ -47,7 +47,7 @@ ${body}
 </body></html>`;
 }
 
-const fill = (ctx, name) => frag(name).replaceAll('{{b}}', ctx.base).replaceAll('{{shop}}', SITE.shopUrl).replaceAll('{{map}}', MAP(BRAND.store.address));
+const fill = (ctx, name) => frag(name).replaceAll('{{b}}', ctx.base).replaceAll('{{shop}}', SITE.shopUrl).replaceAll('{{news}}', ctx.news || '/news/').replaceAll('{{map}}', MAP(BRAND.store.address));
 
 export function brandPages(ctx, { libraryLinks = '' } = {}) {
   const P = (p, nav, title, description, name) => ({ path: p, html: shell(ctx, { title, description, path: p, nav, body: fill(ctx, name).replace('{{library}}', libraryLinks) }) });
