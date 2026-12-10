@@ -12,9 +12,7 @@
     "inventory": "node scripts/inventory.mjs",
     "review:export": "npm run compose && node scripts/review-export.mjs",
     "compose": "node src/compose/cookrcp01.mjs",
-    "plan": "npm run compose && node scripts/plan-launch.mjs",
-    "precheck": "node scripts/precheck.mjs",
-    "quick-test": "node scripts/quick-test.mjs"
+    "plan": "npm run compose && node scripts/plan-launch.mjs"
   },
   "engines": {
     "node": ">=20"
