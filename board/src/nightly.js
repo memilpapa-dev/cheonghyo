@@ -7,14 +7,14 @@
 // 쪽은 Worker 안에서 바로 불러 본다(자기 주소로 바깥 요청을 돌리지 않음). 진짜 주소 한 번은 따로 열어 본다.
 // 알림: 실패가 어제보다 새로 생겼거나 로봇이 실패했을 때만, 폰 알림 3줄(NOTIFY_URL 로 글 POST. ntfy 앱 주소면 그대로 됨).
 import { auditPage, internalLinks, problemKey } from './audit-rules.js';
-import sources from '../../data/registry/sources.json' with { type: 'json' };
+import { SOURCE_URLS } from './source-urls.js';
 
 export const NIGHT_CRON = '23 18 * * *'; // UTC 18:23 = 한국 03:23
 const START = ['/', '/cheonghyo/', '/jiwolli/', '/story/', '/library/', '/news/'];
 const MAX_PAGES = 400;
 const STATE_KEY = 'nightly_last';
 
-export const sourceUrls = () => [...new Set(Object.values(sources.sources || {}).map((s) => s.url).filter((u) => /^https?:\/\//.test(u || '')))];
+export const sourceUrls = () => SOURCE_URLS;
 const isSundayKst = (now) => new Date(now + 9 * 3600e3).getUTCDay() === 0;
 const kstStamp = (now) => new Date(now + 9 * 3600e3).toISOString().replace('T', ' ').slice(5, 16);
 
