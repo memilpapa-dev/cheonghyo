@@ -6,6 +6,9 @@ import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } fro
 import { checkSiteFiles, printProblems } from './check/site-files.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+// 비상 스위치: 시험이 엉뚱하게 실패해 급한 수정 배포를 막을 때, 저장소에 빈 파일 scripts/QUICK_TEST_OFF 를 커밋하면 시험을 건너뛴다(배포는 그대로).
+// 빌드 변수 QUICK_TEST_OFF=1 도 같다. 다시 켜기 = 그 파일을 지우는 커밋.
+if (process.env.QUICK_TEST_OFF === '1' || fs.existsSync(path.join(ROOT, 'scripts/QUICK_TEST_OFF'))) { console.log('빠른 시험 꺼짐(scripts/QUICK_TEST_OFF) → 건너뜀. 급한 배포 뒤 바로 지울 것'); process.exit(0); }
 const t0 = Date.now(); let failed = 0;
 const step = (name, ok, extra = '') => { console.log(`${ok ? '✓' : '✗'} ${name}${extra ? ' · ' + extra : ''}`); if (!ok) failed++; };
 

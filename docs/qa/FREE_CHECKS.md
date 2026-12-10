@@ -32,6 +32,10 @@ Cloudflare 대시보드 → Workers & Pages → `cheonghyo` → 설정 → 빌�
 
 설치 없이 Node 만 쓴다. 실패하면 종료 코드 1 → 빌드 실패 → 배포 안 됨. 빌드 분은 세 서비스가 월 6,000분을 나눠 쓰니 짧게 유지한다(지금 0.3초, 빌드 전체는 저장소 받기·wrangler 가 대부분).
 
+**되돌리기 한 줄(시험만 끄기)**: 시험이 엉뚱하게 실패해 급한 수정 배포를 막으면, 개발방이
+`touch scripts/QUICK_TEST_OFF && git add scripts/QUICK_TEST_OFF && git commit -m "quick-test off"` 를 배포 브랜치에 올린다.
+시험만 건너뛰고 배포는 된다(대시보드 손 작업 없음). 급한 배포가 끝나면 그 파일을 지우는 커밋으로 다시 켠다.
+
 **Workers Builds 방식인지 폰으로 확인**: 위 화면의 설정 → 빌드에 "Git 저장소: memilpapa-dev/cheonghyo"와 빌드·배포 명령 칸이 보이면 Workers Builds 다. 배포(Deployments) 목록에 커밋 번호가 붙어 있어도 같은 뜻.
 
 ## 3. 밤 검사 로봇 "청효 브랜드 밤 검사 로봇"
@@ -44,13 +48,18 @@ Cloudflare 대시보드 → Workers & Pages → `cheonghyo` → 설정 → 빌�
 - 알림 받는 곳: Worker 비밀값 `NOTIFY_URL`. 무료 ntfy 앱을 폰에 깔고 길고 아무도 못 맞힐 주제 이름을 구독 → `https://ntfy.sh/<주제>` 를 넣는다.
 - 결과 보관: D1 `settings` 표의 `nightly_last` 한 줄(새 표·마이그레이션 없음).
 
+### 지금 상태: 꺼 둠 (2026-12-10)
+
+코드만 있고 정기 실행(`23 18 * * *`)·`NIGHTLY_ON` 둘 다 없음 → 돌지 않음. 공개일에 켠다(총괄 동의 12-10).
+
 ### 켜는 날 할 일 (공개일, 대표 확인 뒤)
 
 1. 이 브랜치를 배포 브랜치에 합친다.
 2. `wrangler.jsonc` 와 `board/wrangler.jsonc` 둘 다 `"triggers": { "crons": ["15 22 * * *", "23 18 * * *"] }` 로 바꾼다(빠른 시험이 두 파일이 같은지 본다).
 3. Cloudflare → cheonghyo → 설정 → 변수와 비밀: `NIGHTLY_ON` = `1`, `NOTIFY_URL` = ntfy 주소. **둘 다 "비밀(Secret)" 형식**으로 넣는다
    (wrangler 배포가 대시보드의 일반 변수를 지울 수 있어서).
-4. 다음 날 03:23 뒤 `/admin/night` 에 결과가 보이는지 확인.
+4. 개발방이 Cloudflare 배포 목록에서 직전 정상 버전(Version ID)을 적어 둔다(되돌릴 곳). 대표 손 작업 없음.
+5. 다음 날 03:23 뒤 `/admin/night` 에 결과가 보이는지 확인.
 
 `NIGHTLY_ON` 이 없으면 정기 실행이 와도 아무것도 안 한다. 끄기 = 그 값을 지우거나 crons 에서 `23 18 * * *` 를 뺀다.
 
@@ -58,3 +67,11 @@ Cloudflare 대시보드 → Workers & Pages → `cheonghyo` → 설정 → 빌�
 
 - 소식판 아래쪽 "문의 양식" 링크(`/contact/`, `board/src/render.js`)가 없는 쪽을 가리킨다. 밤 로봇 첫날 이것 1건을 알린다. 배포된 소식판이라 이번엔 고치지 않음.
 - 검색을 여는 날: Worker 의 robots.txt 는 소식판 사이트맵만 적고 브랜드 사이트맵(`/sitemap.xml`)은 안 적는다. 밤 로봇이 실패로 잡는다 → 여는 날 같이 고칠 것.
+
+## Cloudflare PR 미리보기 빌드 실패 (12-10 조사)
+
+- PR #2 커밋 f1f7fd8·26f7a25 의 "Workers Builds: cheonghyo" 실패. 로그는 대시보드 로그인이 있어야 보여 여기선 원인 줄을 못 봄.
+- 같은 Worker 빌드 기록(GitHub 체크): 781184c(CSS 두 파일만 바꿈) **실패** → 다음 CSS 커밋 b2b6627 **성공**. 코드가 그대로여도 실패한 적이 있음.
+- 배포 브랜치 3f7yis 최근 성공 빌드: b2b6627(12-10 02:25Z, 버전 e1e01219), 8b901e4(02:03Z, b64a66e4), 70b0dd3(01:40Z, 0d26578e), 285c7a8(12-09 09:40Z, b922c067).
+- 로컬 재현: 이 브랜치에서 `wrangler deploy --dry-run`·`wrangler versions upload --dry-run`(4.172) 성공, 소식판 시험 38개 통과.
+- 미리보기 빌드는 미리보기 버전만 만들고 운영 배포를 바꾸지 않는다. 운영 배포는 배포 브랜치 빌드만.
