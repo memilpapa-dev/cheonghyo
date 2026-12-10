@@ -7,6 +7,8 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "observability": { "enabled": true },
+  // 브랜드 사이트(정적 쪽). 저장소 뿌리의 site/ (npm run build:launch). 루트 디렉터리가 board 여도 ../site 로 찾는다.
+  "assets": { "directory": "../site", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
   "triggers": { "crons": ["15 22 * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "cheonghyo-board-db", "database_id": "4e8b67bf-5f90-4aa0-8ea2-6b8119727c81", "migrations_dir": "migrations" }
