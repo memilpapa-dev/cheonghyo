@@ -35,7 +35,7 @@ body.menu-open{overflow:hidden}
 h1 .dot,.quote .dot{width:var(--s-2);height:var(--s-2)}
 .intro h1 .dot,.hero h1 .dot{width:var(--s-3);height:var(--s-3)}
 /* 홈 첫 화면 */
-.intro{padding-block:var(--s-sec) var(--s-8);display:grid;gap:var(--s-6)}
+.intro{padding-block:var(--s-sec) var(--s-7);display:grid;gap:var(--s-5)}
 .intro h1{margin:0;font-family:var(--en);font-weight:var(--fw-r);font-size:var(--fs-d1);line-height:var(--lh-d1);letter-spacing:var(--ls-d1)}
 .intro h1 em{font-style:italic}
 .intro .row{display:grid;gap:var(--s-4);border-top:1px solid var(--ink);padding-top:var(--s-4)}
@@ -43,7 +43,7 @@ h1 .dot,.quote .dot{width:var(--s-2);height:var(--s-2)}
 .intro .row .micro{align-self:end;margin:0}
 /* 브랜드 컬렉션 */
 .brand-grid{display:grid;border-bottom:1px solid var(--line)}
-.brand{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:var(--s-2) var(--s-4);padding:var(--s-6) 0;border-top:1px solid var(--line);overflow:hidden;isolation:isolate}
+.brand{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:var(--s-2) var(--s-4);padding:var(--s-5) 0;border-top:1px solid var(--line);overflow:hidden;isolation:isolate}
 .brand h2{margin:0;font-family:var(--ko);font-weight:var(--fw-b);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
 .brand .en{display:block;font-family:var(--en);font-style:italic;font-weight:var(--fw-r);font-size:var(--fs-h4);line-height:var(--lh-h4);letter-spacing:0;margin-bottom:var(--s-2)}
 .brand p{margin:var(--s-2) 0 0;font-size:var(--fs-sm);color:var(--mud)}
@@ -52,7 +52,7 @@ h1 .dot,.quote .dot{width:var(--s-2);height:var(--s-2)}
 .brand h2 .k{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--t-m3) var(--ease)}
 .brand:hover h2 .k,.brand:focus-visible h2 .k{background-size:100% 1px}
 /* 바로가기 */
-.quick{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-5);padding-block:var(--s-5) var(--s-8)}
+.quick{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-5);padding-block:var(--s-3) var(--s-7)}
 .quick a{display:flex;justify-content:space-between;align-items:flex-end;padding:var(--s-4) 0 var(--s-3);border-bottom:1px solid var(--line);font-family:var(--ko);font-weight:var(--fw-m);font-size:var(--fs-p);letter-spacing:var(--ls-h4);min-height:var(--s-8)}
 .quick a small{display:block;font-family:var(--sans);font-size:var(--fs-micro);letter-spacing:var(--ls-micro);color:var(--mud);font-weight:var(--fw-b);margin-bottom:var(--s-1)}
 .quick a .t{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--t-m3) var(--ease)}
@@ -173,8 +173,8 @@ footer{background:var(--cream);border-top:1px solid var(--line)}
 .why p{margin:0;font-family:var(--ko);font-weight:var(--fw-m);font-size:var(--fs-h4);letter-spacing:var(--ls-h4);line-height:var(--lh-h3)}
 .sign{font-family:var(--ko);font-size:var(--fs-btn);color:var(--mud);margin-top:var(--s-7)}
 .sign b{display:block;font-family:var(--ko);font-weight:var(--fw-b);color:var(--ink);font-size:var(--fs-h4)}
-.home-quote{padding-block:var(--s-sec);border-top:1px solid var(--line)}
-.home-quote .more{display:inline-flex;align-items:center;margin-top:var(--s-5);font-weight:var(--fw-b);font-size:var(--fs-sm)}
+.home-quote{padding-block:var(--s-7);border-top:1px solid var(--line)}
+.home-quote .more{display:inline-flex;align-items:center;margin-top:var(--s-3);font-weight:var(--fw-b);font-size:var(--fs-sm)}
 /* 선이 글 폭에 맞게 */
 .acc.shell,.switch.shell,.brand-grid.shell,.journal.shell,.chap.shell,.home-quote.shell{max-width:none;padding-inline:0;margin-inline:max(var(--pad),calc((100% - var(--w-max)) / 2 + var(--pad)))}
 @media(min-width:880px){
@@ -192,6 +192,9 @@ footer{background:var(--cream);border-top:1px solid var(--line)}
  .two{grid-template-columns:1fr 1fr;gap:var(--s-9);align-items:start}
  .steps{grid-template-columns:repeat(4,1fr)}.steps li+li{padding-left:var(--s-4);border-left:1px solid var(--line)}
  .brand h2{font-size:var(--fs-h2)}
+ .home-quote{padding-block:var(--s-sec)}
+ .intro{padding-block-end:var(--s-8)}
+ .quick{padding-block:var(--s-5) var(--s-8)}
 }
 @media(max-width:879px){.desktop{display:none}.menu-rail{grid-auto-columns:78%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
