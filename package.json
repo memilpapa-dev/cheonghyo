@@ -12,7 +12,8 @@
     "inventory": "node scripts/inventory.mjs",
     "review:export": "npm run compose && node scripts/review-export.mjs",
     "compose": "node src/compose/cookrcp01.mjs",
-    "plan": "npm run compose && node scripts/plan-launch.mjs"
+    "plan": "npm run compose && node scripts/plan-launch.mjs",
+    "check:keys": "node scripts/check-no-keys.mjs && node --test tests/no-keys.test.mjs"
   },
   "engines": {
     "node": ">=20"
