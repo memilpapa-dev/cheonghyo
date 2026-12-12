@@ -22,7 +22,7 @@ export const pagesB = [
     { p: `나트륨은 곰탕 외식 분석값이 ${g.find(r => /외식/.test(r.origin)).sodium}mg으로 가장 높고, 설렁탕 가정식 분석값은 ${sg.sodium}mg으로 가장 낮습니다. 다만 이 값은 국물 100g에 들어 있는 양이며, 한 그릇을 먹을 때의 양은 그릇 크기와 국물을 얼마나 먹느냐에 따라 달라집니다. 열량이 낮게 나온 설렁탕(${sg.kcal}kcal)과 곰탕 가정식(${g[0].kcal}kcal)은 맑은 국물 위주로 잰 값으로 읽을 수 있습니다.` },
     { p: '표의 어느 줄도 청효 한우곰탕이나 지월리 메밀향 메뉴를 직접 잰 값이 아닙니다. 같은 이름의 음식이라도 레시피와 재료의 양이 다르면 숫자가 달라지므로, 이 표는 곰탕 계열 국물이 대략 어느 범위에 있는지를 가늠하는 참고 자료로만 쓰는 것이 알맞습니다.' },
   ],
-  voice: '청효 한우곰탕의 영양성분 수치는 이 사이트에 싣지 않습니다. 제품 표시사항에 영양 정보가 없다는 것을 확인했기 때문입니다. 위 표는 식약처가 공개한 일반 음식 자료이고 청효·지월리 제품 수치가 아닙니다. 청효가 직접 확인해 알려 드릴 수 있는 것은 원재료 비율(사골 40, 꼬리 25, 도가니 20, 모둠뼈 15%)과 조미료·추출물·분말을 넣지 않는다는 점입니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
+  voice: '청효 한우곰탕의 영양성분 수치는 이 사이트에 싣지 않습니다. 위 표는 식약처가 공개한 일반 음식 자료이고 청효·지월리 제품 수치가 아닙니다. 청효가 직접 확인해 알려 드릴 수 있는 것은 원재료 비율(사골 40, 꼬리 25, 도가니 20, 모둠뼈 15%)과 조미료·추출물·분말을 넣지 않는다는 점입니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
 },
 {
   id: 'nut-range', type: 'nutrition', slug: 'gomtang-beom', rel: 'direct', sources: [MF, OW], note: NOTE_GEN,
@@ -41,7 +41,7 @@ export const pagesB = [
 {
   id: 'nut-seolleong', type: 'nutrition', slug: 'seolleongtang', rel: 'direct', sources: [MF, OW], note: NOTE_GEN,
   title: '설렁탕 영양은 곰탕과 얼마나 다를까요?',
-  answer: `식약처의 설렁탕 자료는 가정식 분석값 한 줄(100g)과 급식 산출값 두 줄(100mL)뿐입니다. 100g 기준 가정식은 설렁탕이 ${sg.kcal}kcal로 곰탕 가정식 ${g[0].kcal}kcal과 거의 같습니다.`,
+  answer: `식약처의 설렁탕 자료는 가정식 분석값 한 줄(100g)과 급식 산출값 두 줄(100mL)뿐입니다. 100g 기준 가정식은 설렁탕이 ${sg.kcal}kcal로 곰탕 가정식 ${g[0].kcal}kcal${sg.kcal === g[0].kcal ? '과 같습니다' : '과 비슷합니다'}.`,
   related: ['gomtang-4jong', 'gomtang-beom', 'kkorigomtang', 'kkori-vs-sagol'],
   blocks: [
     { table: 1, caption: '설렁탕의 영양 (식약처 음식 영양 자료)', head: ['측정 방식', '기준량', '에너지(kcal)', '수분(g)', '탄수화물(g)', '나트륨(mg)'], rows: mfds('설렁탕').map(r => [r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출'), r.basis, num(r.kcal), num(r.water, 1), num(r.carb, 1), num(r.sodium)]), source: MF },

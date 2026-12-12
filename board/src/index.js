@@ -257,7 +257,7 @@ export default {
     CLOSED = !searchOpen(env);
     const path = new URL(req.url).pathname;
     if (path === '/robots.txt') {
-      const body = CLOSED ? ROBOTS_CLOSED : `User-agent: *\nDisallow: /admin\nSitemap: ${SITE(env, req)}/news/sitemap.xml\n`;
+      const body = CLOSED ? ROBOTS_CLOSED : `User-agent: *\nDisallow: /admin\nSitemap: ${SITE(env, req)}/sitemap.xml\nSitemap: ${SITE(env, req)}/news/sitemap.xml\n`;
       return tagRobots(new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } }), env);
     }
     return tagRobots(await route(req, env, ctx), env);

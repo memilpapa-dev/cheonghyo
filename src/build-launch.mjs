@@ -17,7 +17,7 @@ const ctx = { news: NEWS, mode: open ? 'production' : 'staging', siteUrl: proces
 const put = (p, html) => write(path.join(OUT, p.endsWith('.html') ? p : p + 'index.html'), html);
 
 fs.rmSync(OUT, { recursive: true, force: true });
-const lib = GROUPS.map(([t, name, d]) => `<section class="cat-group" id="${t}"><h2>${esc(name)}</h2><p class="d">${esc(d)}</p><ul class="cat">${PAGES.filter(p => p.type === t).map((p, i) => `<li><a href="${base}/library/${p.slug}/"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b><small>${esc(p.answer.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').slice(0, 70))}…</small></a></li>`).join('')}</ul></section>`).join('');
+const lib = GROUPS.filter(([t]) => PAGES.some(p => p.type === t)).map(([t, name, d]) => `<section class="cat-group" id="${t}"><h2>${esc(name)}</h2><p class="d">${esc(d)}</p><ul class="cat">${PAGES.filter(p => p.type === t).map((p, i) => `<li><a href="${base}/library/${p.slug}/"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b><small>${esc(p.answer.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').slice(0, 70))}…</small></a></li>`).join('')}</ul></section>`).join('');
 for (const bp of brandPages(ctx, { libraryLinks: lib })) put(bp.path, bp.html);
 for (const P of PAGES) {
   const html = shell(ctx, { title: P.title, description: P.answer.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1'), path: `/library/${P.slug}/`, nav: 'library', mainAttrs: `data-page-type="${P.type === 'cmp' ? 'cmp' : P.type}" data-relation="${P.rel}"`, body: renderPage(base, P) });

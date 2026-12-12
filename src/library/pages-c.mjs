@@ -58,7 +58,7 @@ export const pagesC = [
 {
   id: 'bw-bowl', type: 'buckwheat', slug: 'makguksu-ilingbun', rel: 'direct', sources: [MF, KF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
   title: '막국수 한 그릇의 열량과 나트륨은 얼마나 될까요?',
-  answer: `식약처 자료에서 막국수는 100g당 ${mk100.find(r => /외식/.test(r.origin)).kcal}~${mkj[0].kcal}kcal로, 가정식·외식·쟁반막국수에 따라 두 배 넘게 갈립니다. 나트륨도 ${mk100.find(r => /외식/.test(r.origin)).sodium}~${mkj[0].sodium}mg입니다.`,
+  answer: `식약처 자료에서 막국수는 100g당 ${Math.min(...[...mk100, ...mkj].map(r => r.kcal))}~${Math.max(...[...mk100, ...mkj].map(r => r.kcal))}kcal로, 가정식·외식·쟁반막국수에 따라 두 배 넘게 갈립니다. 나트륨은 ${Math.min(...[...mk100, ...mkj].map(r => r.sodium))}~${Math.max(...[...mk100, ...mkj].map(r => r.sodium))}mg입니다.`,
   related: ['makguksu-vs-naengmyeon', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-beom'],
   blocks: [
     { table: 1, caption: '막국수의 영양 (식약처 음식 영양 자료)', head: ['음식', '측정 방식', '기준량', '에너지(kcal)', '나트륨(mg)'], rows: [...mk100, ...mkj, ...mkm, ...bmk].map(r => [r.name.replace('국수_', ''), orig(r), r.basis, num(r.kcal), num(r.sodium)]), source: MF, note: '100g 기준과 100mL 기준은 서로 직접 비교할 수 없음' },
@@ -102,7 +102,7 @@ export const pagesC = [
   answer: `5개 부위 1++ 소비자가격은 5월부터 10월까지 모두 올랐고, 가장 많이 오른 부위는 ${(() => { const r = C5.map(x => [x.p, x.c.v[5] / x.c.v[0] - 1]).sort((a, b) => b[1] - a[1])[0]; return `${r[0]}(약 ${Math.round(r[1] * 100)}%)`; })()}입니다.`,
   related: ['yangji', 'grade-gap', 'buwi-gyeongrakga', 'sagol'],
   blocks: [
-    { g4: 1, label: '1++ 한우 소비자가격, 5월과 10월 (원)', a: '5월', b: '10월', source: CO, rows: C5.map(x => [x.p, x.c.v[0], x.c.v[5], num(x.c.v[0]), num(x.c.v[5])]) },
+    { g4: 1, label: '1++ 한우 소비자가격, 5월과 10월 (100g당 원)', a: '5월', b: '10월', source: CO, rows: C5.map(x => [x.p, x.c.v[0], x.c.v[5], num(x.c.v[0]), num(x.c.v[5])]) },
     { table: 1, caption: '1++ 한우 부위별 소비자가격 변화 (2026년 5월 → 10월)', head: ['부위', '5월(원)', '10월(원)', '오른 정도'], rows: C5.map(x => [x.p, num(x.c.v[0]), num(x.c.v[5]), `${Math.round((x.c.v[5] / x.c.v[0] - 1) * 100)}%`]), source: CO, note: '축산물품질평가원 소비자가격, 100g 기준' },
     { g3: 1, label: '1++ 양지와 설도의 달별 소비자가격', months: C5[0].c.months, series: [{ name: '양지', v: cons('양지', '1++등급').v }, { name: '설도', v: cons('설도', '1++등급').v }], source: CO, unit: '원' },
     { p: `부위마다 오른 폭이 다릅니다. 안심은 ${num(C5[0].c.v[0])}원에서 ${num(C5[0].c.v[5])}원으로, 갈비는 ${num(C5[4].c.v[0])}원에서 ${num(C5[4].c.v[5])}원으로 올랐고, 곰탕에 쓰는 양지는 ${num(C5[3].c.v[0])}원에서 ${num(C5[3].c.v[5])}원이 되었습니다. 이 값은 100g 단위의 소매 가격으로, 도매 경락가와는 별개의 자료입니다.` },

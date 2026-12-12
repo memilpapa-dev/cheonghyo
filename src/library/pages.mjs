@@ -2,7 +2,9 @@ import { pagesA } from './pages-a.mjs';
 import { pagesB } from './pages-b.mjs';
 import { pagesC } from './pages-c.mjs';
 import { TYPE_LABEL } from './render.mjs';
-export const PAGES = [...pagesA, ...pagesB, ...pagesC].map((p, _, all) => ({ ...p, _all: all }));
+// 첫 공개에서 뺀 쪽(미게시). 레시피 3쪽: 식약처 표기 나트륨이 재료 계산과 맞지 않음(0단계 Z-01, 12-12 결정). 원고는 지우지 않는다.
+export const HOLD = new Set(['insam-galbitang', 'yangji-haejangguk', 'malgeun-yukgaejang']);
+export const PAGES = [...pagesA, ...pagesB, ...pagesC].filter(p => !HOLD.has(p.slug)).map((p, _, all) => ({ ...p, _all: all }));
 export const GROUPS = [
   ['cut', '한우 부위', '곰탕에 쓰는 사골·꼬리·양지부터 구이용 부위까지, 경락가격으로 보는 부위 이야기'],
   ['cmp', '부위 비교', '두 가지씩 나란히 놓고 값과 쓰임을 견줍니다'],
