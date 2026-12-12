@@ -28,6 +28,7 @@ export function shell(ctx, { title, description, path: p, body, nav, mainAttrs =
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="naver-site-verification" content="8cbe033956013f4c7d4c6f440ab93eeac96e6343">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${robots}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="ko_KR">
 <script>document.documentElement.classList.add('js')</script>

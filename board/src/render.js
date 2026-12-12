@@ -28,7 +28,7 @@ export function page({ title, description = '', canonical = '', noindex = false,
   const tabs = BOARDS.map((b) => `<a href="/news/${b.id}/"${current === b.id ? ' aria-current="page"' : ''}>${esc(b.name)}</a>`).join('');
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${description ? `<meta name="description" content="${esc(description)}">` : ''}
-${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
+<meta name="naver-site-verification" content="8cbe033956013f4c7d4c6f440ab93eeac96e6343">${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="alternate" type="application/rss+xml" title="청효 소식" href="/news/feed.xml">
 <style>${CSS}</style>${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}${extraHead}</head>
 <body><header class="top"><a class="home" href="/">청효</a><a href="/news/" style="color:var(--sub);text-decoration:none">소식판</a></header>
