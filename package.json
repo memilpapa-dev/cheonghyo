@@ -7,12 +7,13 @@
     "build": "npm run compose && node src/build.mjs --mode=staging",
     "build:prod": "npm run compose && node src/build.mjs --mode=production",
     "gate": "npm run compose && node src/build.mjs --mode=staging --gate-only",
-    "build:launch": "node src/build-launch.mjs --out=site",
+    "build:launch": "node src/build-launch.mjs --out=site && node scripts/check-seo.mjs site",
     "serve": "node scripts/serve.mjs",
     "inventory": "node scripts/inventory.mjs",
     "review:export": "npm run compose && node scripts/review-export.mjs",
     "compose": "node src/compose/cookrcp01.mjs",
-    "plan": "npm run compose && node scripts/plan-launch.mjs"
+    "plan": "npm run compose && node scripts/plan-launch.mjs",
+    "check:seo": "node scripts/check-seo.mjs site"
   },
   "engines": {
     "node": ">=20"

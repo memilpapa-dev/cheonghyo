@@ -149,6 +149,8 @@ footer{background:var(--cream);border-top:1px solid var(--line)}
 .quote{font-family:var(--ko);font-weight:var(--fw-m);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);margin:0;text-wrap:balance}
 .quote.sm{font-size:var(--fs-h4);line-height:var(--lh-h4);letter-spacing:var(--ls-h4);margin:var(--s-5) 0}
 .quote.top{margin-top:var(--s-5)}
+.hero h1.quote{font-family:var(--ko);font-weight:var(--fw-m);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);margin:var(--s-5) 0 0;padding-bottom:0}
+.hero h1.quote .dot{width:var(--s-2);height:var(--s-2)}
 .end{padding-block:var(--sec)}
 .end .cta-row{max-width:var(--w-prose)}
 .end .prose{margin-top:var(--s-5)}
@@ -273,6 +275,7 @@ html.js .g4:not(.in) .bar i{transform:scaleX(0)}
 .srcbox{margin-top:var(--s-8);font-size:var(--fs-sm);color:var(--mud)}
 .srcbox ul{padding-left:var(--s-5)}
 .srcbox p{font-family:var(--sans);font-size:var(--fs-sm);line-height:var(--lh-sm);letter-spacing:0}
+.srcbox .byline{margin-bottom:var(--s-4);color:var(--ink)}
 .cat .grp{border-bottom:0}
 .cat-group{margin:0 0 var(--s-7)}
 .cat-group h2{font-family:var(--ko);font-weight:var(--fw-b);font-size:var(--fs-h4);margin:var(--s-7) 0 var(--s-3);padding-bottom:var(--s-3);border-bottom:1px solid var(--ink)}

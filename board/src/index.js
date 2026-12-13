@@ -112,7 +112,7 @@ async function postPage(env, req, b, id) {
   const url = SITE(env, req) + want;
   const noindex = shouldNoindex(p);
   const figs = media.map((m) => `<figure><img src="/media/${esc(m.key)}" alt="${esc(m.alt)}" ${m.width ? `width="${m.width}" height="${m.height}"` : ''} loading="lazy"></figure>`).join('');
-  const jsonld = noindex ? null : { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.publish_at, dateModified: p.updated_at, mainEntityOfPage: url, author: { '@type': 'Organization', name: '청효' }, publisher: { '@type': 'Organization', name: '청효' }, ...(media[0] ? { image: `${SITE(env, req)}/media/${media[0].key}` } : {}) };
+  const jsonld = noindex ? null : { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.publish_at, dateModified: p.updated_at, mainEntityOfPage: url, author: { '@type': 'Organization', '@id': `${SITE(env, req)}/#org`, name: '지월리 메밀향 & 청효 한우곰탕', url: `${SITE(env, req)}/` }, publisher: { '@type': 'Organization', '@id': `${SITE(env, req)}/#org`, name: '지월리 메밀향 & 청효 한우곰탕', url: `${SITE(env, req)}/` }, ...(media[0] ? { image: `${SITE(env, req)}/media/${media[0].key}` } : {}) };
   const body = `<article><p class="crumb"><a href="/news/">소식</a> / <a href="/news/${b.id}/">${esc(b.name)}</a> · ${kst(p.publish_at, false)}</p><h1 class="qh">${esc(p.title)}</h1>${figs}${paragraphs(p.body)}${p.updated_at > p.publish_at ? `<p class="src">고친 때: ${kst(p.updated_at)}</p>` : ''}<div class="cta-row"><a class="btn sub" href="/news/">소식 전체<i>→</i></a></div></article>`;
   return html(await bpage(env, { title: p.title, description: summary(p.body), path: want, canonical: url, noindex, body, jsonld }), 200, { 'cache-control': 'public, max-age=60' });
 }

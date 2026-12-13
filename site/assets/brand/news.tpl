@@ -5,7 +5,8 @@
 <meta name="description" content="@@DESC@@">
 <meta name="naver-site-verification" content="8cbe033956013f4c7d4c6f440ab93eeac96e6343">
 <link rel="canonical" href="https://cheonghyo.beomihub.com@@PATH@@">
-<meta property="og:type" content="website"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESC@@"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website"><meta property="og:site_name" content="지월리 메밀향 &amp; 청효 한우곰탕"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESC@@"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://cheonghyo.beomihub.com@@PATH@@"><meta property="og:image" content="https://cheonghyo.beomihub.com/assets/photos/cheonghyo-gomtang-visual.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="지월리 메밀향 &amp; 청효 한우곰탕 자료실" href="/rss.xml">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">

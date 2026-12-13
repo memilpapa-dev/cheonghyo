@@ -4,7 +4,7 @@ import { esc } from '../lib.mjs';
 import { source } from './data.mjs';
 
 export const TYPE_LABEL = { cut: '한우 부위', cmp: '부위 비교', nutrition: '국·탕 영양', recipe: '레시피', ingredient: '재료', buckwheat: '메밀·막국수' };
-const dateKo = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
+const dateKo = d => { const [y, m, dd] = d.slice(0, 10).split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
 const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 
 // 글 안 링크: [[slug|글자]] → 자료실 쪽, [[@cheonghyo|글자]] → 청효, [[@jiwolli|글자]] → 지월리, [[@store|글자]] → 스마트스토어
@@ -44,19 +44,19 @@ const block = {
   public: (b, x) => `<section data-public><h2>${esc(x.h)}</h2>${x.html}</section>`,
 };
 
-export function renderPage(b, P) {
+export function renderPage(b, P, dates = null) {
   const body = P.blocks.map(x => { const k = Object.keys(x).find(k => block[k]); if (!k) throw new Error(`알 수 없는 조각 ${JSON.stringify(Object.keys(x))} in ${P.slug}`); return block[k](b, x); }).join('\n');
   const ids = [...new Set(P.sources)];
   const checked = checkedOf(ids);
   const voiceHead = P.voiceBrand === 'jiwolli' ? '지월리 메밀향에서는' : '청효에서는';
   const rel = (P.related || []).map(s => P._all.find(x => x.slug === s)).filter(Boolean);
   return `<article>
-<p class="crumb" data-tpl><a href="${b}/library/">자료실</a> · ${esc(TYPE_LABEL[P.type])}</p>
+<p class="crumb" data-tpl><a href="${b}/">홈</a> · <a href="${b}/library/">자료실</a> · ${esc(TYPE_LABEL[P.type])}</p>
 <h1 class="qh">${esc(P.title)}</h1>
 <p class="ans" data-answer>${inline(b, P.answer)}</p>
 ${body}
 <section data-voice class="voice"><h2>${voiceHead}</h2><p>${inline(b, P.voice)}</p></section>
 <section class="more2"><h2>함께 보면 좋은 쪽</h2><ul>${rel.map(r => `<li><a href="${b}/library/${r.slug}/">${esc(r.title)}</a></li>`).join('')}<li><a href="${P.voiceBrand === 'jiwolli' ? b + '/jiwolli/' : b + '/cheonghyo/'}">${P.voiceBrand === 'jiwolli' ? '지월리 메밀향 소개' : '청효 한우곰탕 소개'}</a></li></ul></section>
-<aside class="srcbox" data-tpl><b>자료 출처</b><ul>${ids.map(i => `<li>${esc(source(i).name)}${source(i).as_of ? ` · ${esc(source(i).as_of)}` : ''} · 확인 ${esc(dateKo(source(i).checked_at))}</li>`).join('')}</ul><p>자료 확인일 ${esc(dateKo(checked))} · 다음 확인 ${esc(dateKo(addDays(checked, 30)))}${P.note ? '<br>' + esc(P.note) : ''}</p></aside>
+<aside class="srcbox" data-tpl>${dates ? `<p class="byline" data-byline>펴낸 곳 ${esc('지월리 메밀향 & 청효 한우곰탕')} · <a href="${b}/story/">대표 최근영</a><br>처음 올린 날 <time datetime="${esc(dates.published)}">${esc(dateKo(dates.published))}</time>${dates.modified !== dates.published ? ` · 고친 날 <time datetime="${esc(dates.modified)}">${esc(dateKo(dates.modified))}</time>` : ''}</p>` : ''}<b>자료 출처</b><ul>${ids.map(i => `<li>${esc(source(i).name)}${source(i).as_of ? ` · ${esc(source(i).as_of)}` : ''} · 확인 ${esc(dateKo(source(i).checked_at))}</li>`).join('')}</ul><p>자료 확인일 ${esc(dateKo(checked))} · 다음 확인 ${esc(dateKo(addDays(checked, 30)))}${P.note ? '<br>' + esc(P.note) : ''}</p></aside>
 </article>`;
 }
