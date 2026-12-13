@@ -59,6 +59,6 @@
 
 ## 대표 손일 (코드로 못 하는 것)
 
-1. Google Search Console에 cheonghyo.beomihub.com 등록 → 사이트맵 2개 제출(/sitemap.xml, /news/sitemap.xml).
+1. Google Search Console에 cheonghyo.beomihub.com 등록 → 사이트맵은 /sitemap.xml 하나만 제출(소식 글도 여기에 자동으로 붙음. /news/sitemap.xml 은 12-13부터 /sitemap.xml 로 넘김).
 2. 네이버 서치어드바이저: 사이트맵 + RSS(/rss.xml) 제출.
 3. Google 비즈니스 프로필(지월리 메밀향)·네이버 플레이스·스마트스토어의 홈페이지 칸에 사이트 주소.

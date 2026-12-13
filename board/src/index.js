@@ -117,14 +117,24 @@ async function postPage(env, req, b, id) {
   return html(await bpage(env, { title: p.title, description: summary(p.body), path: want, canonical: url, noindex, body, jsonld }), 200, { 'cache-control': 'public, max-age=60' });
 }
 
-async function sitemap(env, req) {
-  if (!searchOpen(env)) return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-store' } });
+// 소식 쪽 주소 목록(<url> 줄). 글·시세가 하나도 없으면 빈 배열.
+async function newsUrls(env, req) {
   const site = SITE(env, req);
   const rows = (await env.DB.prepare(`SELECT id, board, slug, body, status, noindex, publish_at, updated_at FROM posts WHERE ${PUBLISHED} ORDER BY publish_at DESC LIMIT 5000`).bind(nowIso()).all()).results || [];
   const st = await newsHas(env); // 내용 있는 쪽만(빈 소식 쪽은 noindex 라 사이트맵에서도 뺀다)
   const urls = (st.any ? [`${site}/news/`, ...shownBoards(st).map((b) => `${site}/news/${b.id}/`)] : []).map((u) => `<url><loc>${esc(u)}</loc></url>`);
   for (const p of rows) if (!shouldNoindex(p)) urls.push(`<url><loc>${esc(site + postPath(p))}</loc><lastmod>${esc(p.updated_at.slice(0, 10))}</lastmod></url>`);
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+  return urls;
+}
+
+/* 사이트맵은 /sitemap.xml 하나. 빌드가 만든 정적 사이트맵(브랜드·자료실)에 소식 주소를 덧붙인다.
+ * 예전 /news/sitemap.xml 은 글이 0개일 때 <url> 없는 빈 urlset 이 되어 Search Console 이 "필수 태그 누락"으로 봤다(12-13) → /sitemap.xml 로 보낸다. */
+async function sitemap(env, req) {
+  if (!searchOpen(env)) return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-store' } });
+  const base = env.ASSETS ? await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', req.url))) : null;
+  const xml = base && base.ok ? await base.text() : '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
+  const extra = await newsUrls(env, req);
+  return new Response(xml.replace('</urlset>', extra.map((u) => u + '\n').join('') + '</urlset>'), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
 
 async function feed(env, req) {
@@ -295,7 +305,7 @@ export default {
     CLOSED = !searchOpen(env);
     const path = new URL(req.url).pathname;
     if (path === '/robots.txt') {
-      const body = CLOSED ? ROBOTS_CLOSED : `User-agent: *\nDisallow: /admin\nSitemap: ${SITE(env, req)}/sitemap.xml\nSitemap: ${SITE(env, req)}/news/sitemap.xml\n`;
+      const body = CLOSED ? ROBOTS_CLOSED : `User-agent: *\nDisallow: /admin\nSitemap: ${SITE(env, req)}/sitemap.xml\n`;
       return tagRobots(new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } }), env);
     }
     return tagRobots(await route(req, env, ctx), env);
@@ -313,7 +323,8 @@ async function route(req, env, ctx) {
       if (path === '/admin' || path.startsWith('/admin/')) return await admin(env, req, path);
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('method not allowed', { status: 405 });
       if (env.INDEXNOW_KEY && path === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY);
-      if (path === '/news/sitemap.xml') return await sitemap(env, req);
+      if (path === '/sitemap.xml') return await sitemap(env, req);
+      if (path === '/news/sitemap.xml') return searchOpen(env) ? Response.redirect(url.origin + '/sitemap.xml', 301) : await sitemap(env, req);
       if (path === '/news/feed.xml') return await feed(env, req);
       if (path === '/news/live.json') return await liveJson(env);
       if (path.startsWith('/media/') && env.MEDIA) {

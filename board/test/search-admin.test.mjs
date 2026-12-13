@@ -74,3 +74,16 @@ test('맞는 열쇠면 들어감(시험용 해시)', async () => {
   assert.equal(r.status, 200);
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
 });
+
+test('검색 열림: 사이트맵은 /sitemap.xml 하나, 글이 0개여도 <url> 마다 <loc> 있음', async () => {
+  const assets = { fetch: async () => new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://x/</loc></url>\n</urlset>\n') };
+  const t = await (await get('/sitemap.xml', { SEARCH_OPEN: '1', ASSETS: assets })).text();
+  const urls = t.match(/<url>[\s\S]*?<\/url>/g) || [];
+  assert.ok(urls.length >= 1);
+  for (const u of urls) assert.match(u, /<loc>[^<]+<\/loc>/);
+  const r = await get('/news/sitemap.xml', { SEARCH_OPEN: '1' }, { redirect: 'manual' });
+  assert.equal(r.status, 301);
+  assert.match(r.headers.get('location'), /\/sitemap\.xml$/);
+  const rb = await (await get('/robots.txt', { SEARCH_OPEN: '1' })).text();
+  assert.doesNotMatch(rb, /news\/sitemap/);
+});
