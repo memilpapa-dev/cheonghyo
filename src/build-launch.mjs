@@ -23,6 +23,8 @@ for (const P of PAGES) {
   const html = shell(ctx, { title: P.title, description: P.answer.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1'), path: `/library/${P.slug}/`, nav: 'library', mainAttrs: `data-page-type="${P.type === 'cmp' ? 'cmp' : P.type}" data-relation="${P.rel}"`, body: renderPage(base, P) });
   put(`/library/${P.slug}/`, html);
 }
+// 소식판(/news/, Worker)이 같은 머리·메뉴·바닥을 쓰도록 틀을 내보낸다. Worker 가 @@…@@ 자리를 채운다(직접 열면 404).
+write(path.join(OUT, 'assets/brand/news.tpl'), shell(ctx, { title: '@@TITLE@@', description: '@@DESC@@', path: '@@PATH@@', nav: 'news', body: '@@BODY@@' }).replace('</head>', '@@HEAD@@</head>'));
 put('/404.html', shell(ctx, { title: '페이지를 찾을 수 없어요', description: '없는 페이지', path: '/404.html', nav: '', body: `<section class="chap shell"><h1 class="qh">페이지를 찾을 수 없어요</h1><p class="prose">주소가 바뀌었거나 아직 없는 자료입니다.</p><div class="cta-row"><a class="btn main" href="${base}/">홈으로<i>→</i></a><a class="btn sub" href="${base}/library/">자료실<i>→</i></a></div></section>` }));
 fs.mkdirSync(path.join(OUT, 'assets/brand'), { recursive: true });
 for (const f of ['tokens.css', 'brand.css']) fs.copyFileSync(path.join(ROOT, 'theme/brand', f), path.join(OUT, 'assets/brand', f));

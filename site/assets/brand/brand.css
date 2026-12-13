@@ -24,11 +24,12 @@ body.menu-open .burger span:last-child{transform:translateY(calc(var(--s-1) * -1
 .overlay{position:fixed;inset:0;z-index:40;background:var(--white);opacity:0;transition:opacity var(--t-m5) ease,visibility 0s var(--t-m5);display:flex;flex-direction:column;justify-content:center;padding:var(--s-9) var(--pad) var(--s-7);visibility:hidden}
 body.menu-open .overlay{opacity:1;visibility:visible;transition:opacity var(--t-m5) ease}
 body.menu-open{overflow:hidden}
-.overlay ol{list-style:none;margin:0;padding:0}
-.overlay li{overflow:hidden;border-top:1px solid var(--line)}
+.overlay ol{list-style:none;margin:0;padding:0;counter-reset:nav}
+.overlay li{overflow:hidden;border-top:1px solid var(--line);counter-increment:nav}
 .overlay li:last-child{border-bottom:1px solid var(--line)}
 .overlay a{display:flex;align-items:baseline;gap:var(--s-4);padding:var(--s-3) 0;font-family:var(--ko);font-weight:var(--fw-b);font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:var(--lh-h2)}
 .overlay a small{font-family:var(--en);font-size:var(--fs-sm);font-weight:var(--fw-r);color:var(--mud);width:var(--s-6);letter-spacing:0}
+.overlay a small::before{content:counter(nav,decimal-leading-zero)}
 .overlay .foot-note{margin-top:var(--s-6);font-size:var(--fs-sm);color:var(--mud)}
 .micro{font-size:var(--fs-micro);line-height:var(--lh-micro);font-weight:var(--fw-b);letter-spacing:var(--ls-micro);text-transform:uppercase;color:var(--mud)}
 .dot{display:inline-block;width:var(--s-1);height:var(--s-1);border-radius:50%;vertical-align:baseline;margin-left:var(--s-1)}
@@ -208,6 +209,7 @@ article>figure,article>.tbl,article>.zones{max-width:var(--w-max)}
 .crumb{margin:0 0 var(--s-5);font-size:var(--fs-sm);color:var(--mud)}
 .crumb a{display:inline-flex;align-items:center;min-height:var(--tap-pc)}
 .qh{margin:0;font-family:var(--ko);font-weight:var(--fw-b);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);text-wrap:balance}
+.qh+p{margin-top:var(--s-5)}
 .ans{margin:var(--s-5) 0 0;padding:var(--s-4) 0;border-block:1px solid var(--ink);font-family:var(--ko);font-weight:var(--fw-m);font-size:var(--fs-p);line-height:var(--lh-h3);letter-spacing:var(--ls-p)}
 article h2{margin:var(--s-8) 0 var(--s-4);font-family:var(--ko);font-weight:var(--fw-b);font-size:var(--fs-h4);line-height:var(--lh-h4);letter-spacing:var(--ls-h4)}
 article p{font-family:var(--ko);font-size:var(--fs-p);line-height:var(--lh-p);letter-spacing:var(--ls-p);margin:0 0 var(--s-4)}

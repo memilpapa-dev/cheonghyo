@@ -11,17 +11,20 @@ const MAP = a => `https://map.naver.com/p/search/${encodeURIComponent(a)}`;
 
 const NAV = [
   ['홈', '/', 'home'], ['지월리 메밀향', '/jiwolli/', 'jiwolli'], ['청효 한우곰탕', '/cheonghyo/', 'cheonghyo'],
-  ['자료실', '/library/', 'library'], ['소식', '/library/#news', 'news'], ['매장 안내', '/jiwolli/#visit', 'visit'], ['온라인 구매', SITE.shopUrl, 'shop'],
+  ['자료실', '/library/', 'library'], ['소식', '@news', 'news'], ['매장 안내', '/jiwolli/#visit', 'visit'], ['온라인 구매', SITE.shopUrl, 'shop'],
 ];
 
 export function shell(ctx, { title, description, path: p, body, nav, mainAttrs = '' }) {
   const b = ctx.base;
-  const href = h => (h.startsWith('http') ? h : b + h);
+  // 소식판(/news/)은 Worker 쪽이라 빌드와 같은 주소(ctx.news, 절대 주소)로 건다 — 정적 쪽 관문이 없는 쪽으로 세지 않게
+  const href = h => (h === '@news' ? ctx.news || '/news/' : h.startsWith('http') ? h : b + h);
   const canonical = ctx.siteUrl ? ctx.siteUrl.replace(/\/$/, '') + p : null;
   const robots = ctx.mode === 'production' && !ctx.noindexAll ? '' : '<meta name="robots" content="noindex,nofollow">';
   const S = BRAND.store;
-  const desk = NAV.map(([t, h, k]) => `<a class="ul m3" href="${esc(href(h))}"${k === nav ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-  const over = NAV.map(([t, h], i) => `<li><a href="${esc(href(h))}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(t)}</a></li>`).join('');
+  // 소식 링크(data-news)는 소식판에 글·시세가 하나도 없으면 Worker 가 화면에서 뺀다(빈 쪽으로 보내지 않기).
+  const nd = k => (k === 'news' ? ' data-news="hide"' : '');
+  const desk = NAV.map(([t, h, k]) => `<a class="ul m3" href="${esc(href(h))}"${k === nav ? ' aria-current="page"' : ''}${nd(k)}>${esc(t)}</a>`).join('');
+  const over = NAV.map(([t, h, k]) => `<li${nd(k)}><a href="${esc(href(h))}"${k === nav ? ' aria-current="page"' : ''}><small aria-hidden="true"></small>${esc(t)}</a></li>`).join('');
   const full = p === '/' ? `${SITE.brandTitle}` : `${title} | ${SITE.brandTitle}`;
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">

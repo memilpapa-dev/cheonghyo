@@ -12,10 +12,41 @@ async function withKey(env) {
   return k ? { ...env, DATA_GO_KEY: k } : env;
 }
 import { page as renderPage, html } from './render.js';
+import { brandPage, head, emptyNote, boardTabs, TPL_PATH, hideNewsLinks } from './brand.js';
 
 // 요청마다 정해지는 검색 닫힘 여부(Worker 는 요청 하나씩 처리하므로 fetch 시작에서 정한다).
 let CLOSED = true;
 const page = (o) => renderPage(CLOSED ? { ...o, noindex: true, jsonld: null } : o);
+// 손님 쪽: 브랜드 사이트와 같은 틀
+const bpage = (env, o) => brandPage(env, CLOSED ? { ...o, noindex: true, jsonld: null } : o);
+
+/** 소식판에 보여 줄 것이 있는지(공개 글 또는 시세). 1분 동안 기억한다. 없으면 브랜드 쪽의 소식 링크를 뺀다. */
+let newsState = null; let newsAt = 0;
+async function newsHas(env) {
+  if (newsState && Date.now() - newsAt < 60e3) return newsState;
+  const st = { boards: new Set(), prices: false };
+  try {
+    const rows = (await env.DB.prepare(`SELECT board, COUNT(*) AS n FROM posts WHERE ${PUBLISHED} GROUP BY board`).bind(nowIso()).all()).results || [];
+    for (const r of rows) if (r.n > 0) st.boards.add(r.board);
+    st.prices = !!(await env.DB.prepare('SELECT 1 AS x FROM prices LIMIT 1').first());
+  } catch { /* 표가 없거나 오류면 '없음'으로 본다 */ }
+  if (st.prices) st.boards.add('price');
+  st.any = st.boards.size > 0;
+  newsState = st; newsAt = Date.now();
+  return st;
+}
+const shownBoards = (st) => BOARDS.filter((b) => st.boards.has(b.id));
+
+/** 브랜드 정적 쪽(ASSETS)의 소식 링크: 보여 줄 소식이 없으면 data-news="hide" 는 빼고, "swap"(홈 빠른 메뉴)은 대표 인사로 바꾼다. */
+async function withNewsLinks(env, res) {
+  const ct = res.headers.get('content-type') || '';
+  if (!ct.includes('text/html') || res.status !== 200 && res.status !== 404) return res;
+  const st = await newsHas(env);
+  if (st.any) return res;
+  const out = hideNewsLinks(await res.text());
+  const h = new Headers(res.headers); h.delete('content-length'); h.delete('etag');
+  return new Response(out, { status: res.status, headers: h });
+}
 
 /** 검색 공개 스위치. 기본은 닫힘(대표 결정 12-09: 주소 연결 전까지 소식판 전체를 검색에서 뺀다).
  *  Worker 변수 SEARCH_OPEN=1 을 넣어야만 열린다. 닫혀 있으면: 모든 응답에 X-Robots-Tag, 모든 쪽에 meta noindex,
@@ -26,6 +57,7 @@ const ROBOTS_CLOSED = 'User-agent: *\nDisallow: /\n';
 const SITE = (env, req) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
 const nowIso = () => new Date().toISOString();
 const notFound = () => html(page({ title: '찾을 수 없음', noindex: true, body: '<h1>찾을 수 없는 글입니다</h1><p><a href="/news/">소식판으로</a></p>' }), 404);
+const notFoundPublic = async (env, path = '/news/') => html(await bpage(env, { title: '찾을 수 없는 소식', path, noindex: true, body: `${head('Journal', '찾을 수 없는 소식', '주소가 바뀌었거나 내려간 글입니다.')}<section class="journal shell"><div class="cta-row"><a class="btn sub" href="/news/">소식 전체<i>→</i></a><a class="btn sub" href="/">홈으로<i>→</i></a></div></section>` }), 404);
 const PUBLISHED = `status='published' AND publish_at <= ?`;
 
 async function latest(env, board, limit = 20, before = null) {
@@ -37,9 +69,9 @@ async function latest(env, board, limit = 20, before = null) {
   return (await env.DB.prepare(sql).bind(...args).all()).results || [];
 }
 
-function listHtml(posts) {
-  if (!posts.length) return '<p class="lead">아직 올라온 글이 없습니다.</p>';
-  return `<div class="list">${posts.map((p) => `<div class="card"><a class="item" href="${postPath(p)}"><b>${esc(p.title)}</b><span class="meta">${esc(boardById(p.board)?.name || '')} · ${kst(p.publish_at)}</span><br><span>${esc(summary(p.body, 70))}</span></a></div>`).join('')}</div>`;
+function listHtml(posts, title = '최근 글') {
+  if (!posts.length) return '';
+  return `<section class="shell"><div class="cat-group"><h2>${esc(title)}</h2><ul class="cat">${posts.map((p, i) => `<li><a href="${postPath(p)}"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b><small>${esc(boardById(p.board)?.name || '')} · ${kst(p.publish_at, false)} · ${esc(summary(p.body, 60))}</small></a></li>`).join('')}</ul></div></section>`;
 }
 
 async function weatherBlock(env) {
@@ -47,26 +79,31 @@ async function weatherBlock(env) {
   const today = kstDate(Date.now(), 0).replace(/-/g, '');
   if (!w || w.date !== today) return '';
   const line = soupLine(w);
-  return `<h2>오늘 국물 날씨</h2><div class="card"><p><b>${esc(STORE.name)}</b> 오늘 최저 <span class="key">${w.tmn}°</span> · 최고 <span class="key">${w.tmx}°</span> · ${esc(w.sky)}</p>${line ? `<p>${esc(line)}</p>` : ''}<p class="meta">기상청 단기예보(새벽 2시 발표) 기준</p></div>`;
+  return `<section class="shell"><div class="cat-group"><h2>오늘 국물 날씨</h2><p>${esc(STORE.name)} · 오늘 최저 ${esc(w.tmn)}° · 최고 ${esc(w.tmx)}° · ${esc(w.sky)}</p>${line ? `<p>${esc(line)}</p>` : ''}<p class="d">기상청 단기예보(새벽 2시 발표) 기준</p></div></section>`;
 }
 
+// 시세가 아직 없으면 아무것도 그리지 않는다('준비 중' 빈 칸을 손님에게 보이지 않기).
 async function priceBlock(env) {
   const days = (await env.DB.prepare('SELECT DISTINCT survey_date FROM prices ORDER BY survey_date DESC LIMIT 2').all()).results || [];
-  if (!days.length) return `<div class="card"><p class="lead">시세 자동 수집을 준비하고 있습니다. 첫 자료가 들어오면 이 자리에 매일 바뀌어 보입니다.</p></div>`;
+  if (!days.length) return '';
   const [d0, d1] = days.map((r) => r.survey_date);
   const rows = (await env.DB.prepare('SELECT a.label, a.price, a.heads, b.price AS prev FROM prices a LEFT JOIN prices b ON b.series = a.series AND b.survey_date = ? WHERE a.survey_date = ? ORDER BY a.price DESC').bind(d1 || '', d0).all()).results || [];
-  return `<div class="card"><p class="meta">${esc(d0)} 경매 기준 · 원/kg(도체) · 출처 ${esc(SOURCE_NAME)}</p><table><thead><tr><th>구분</th><th>경락 평균</th><th>전 거래일 대비</th></tr></thead><tbody>${rows.map((r) => { const c = change(r.price, r.prev); return `<tr><td>${esc(r.label)}</td><td><span class="key">${r.price.toLocaleString('ko-KR')}원</span></td><td class="${c.cls}">${esc(c.text)}</td></tr>`; }).join('')}</tbody></table><p class="meta">경락가격은 도매(경매) 값이라 정육점·마트 소비자가격과 다릅니다.</p></div>`;
+  return `<section class="shell"><div class="cat-group"><h2>오늘의 한우 시세</h2><p class="d">${esc(d0)} 경매 기준 · 원/kg(도체) · 출처 ${esc(SOURCE_NAME)}</p><div class="tbl"><table><thead><tr><th>구분</th><th>경락 평균</th><th>전 거래일 대비</th></tr></thead><tbody>${rows.map((r) => { const c = change(r.price, r.prev); return `<tr><td>${esc(r.label)}</td><td>${r.price.toLocaleString('ko-KR')}원</td><td>${esc(c.text)}</td></tr>`; }).join('')}</tbody></table></div><p class="d">경락가격은 도매(경매) 값이라 정육점·마트 소비자가격과 다릅니다.</p></div></section>`;
 }
 
 async function boardPage(env, req, b) {
+  const st = await newsHas(env);
   const posts = await latest(env, b.id, 30);
   const top = b.id === 'price' ? await priceBlock(env) : '';
-  return html(page({ title: `${b.name} | 청효 소식판`, description: b.lead, canonical: `${SITE(env, req)}/news/${b.id}/`, current: b.id, body: `<h1>${esc(b.name)}</h1><p class="lead">${esc(b.lead)}</p>${top}<h2>글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
+  const list = listHtml(posts, '글');
+  const body = `${head('Journal', b.name, b.lead)}${boardTabs(shownBoards(st), b.id)}${top}${list}${!top && !list ? emptyNote('이 분류에는 아직 올라온 글이 없습니다.') : ''}`;
+  // 내용이 없는 분류 쪽은 검색에 내지 않는다(얇은 쪽 방지)
+  return html(await bpage(env, { title: `${b.name} | 소식`, description: b.lead, path: `/news/${b.id}/`, canonical: `${SITE(env, req)}/news/${b.id}/`, noindex: !top && !list, body }), 200, { 'cache-control': 'public, max-age=60' });
 }
 
 async function postPage(env, req, b, id) {
   const p = await env.DB.prepare(`SELECT * FROM posts WHERE id = ? AND board = ? AND ${PUBLISHED}`).bind(id, b.id, nowIso()).first();
-  if (!p) return notFound();
+  if (!p) return notFoundPublic(env, new URL(req.url).pathname);
   const want = postPath(p);
   let got = new URL(req.url).pathname;
   try { got = decodeURIComponent(got); } catch { /* 잘못된 주소는 아래에서 바로잡는다 */ }
@@ -76,15 +113,16 @@ async function postPage(env, req, b, id) {
   const noindex = shouldNoindex(p);
   const figs = media.map((m) => `<figure><img src="/media/${esc(m.key)}" alt="${esc(m.alt)}" ${m.width ? `width="${m.width}" height="${m.height}"` : ''} loading="lazy"></figure>`).join('');
   const jsonld = noindex ? null : { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.publish_at, dateModified: p.updated_at, mainEntityOfPage: url, author: { '@type': 'Organization', name: '청효' }, publisher: { '@type': 'Organization', name: '청효' }, ...(media[0] ? { image: `${SITE(env, req)}/media/${media[0].key}` } : {}) };
-  const body = `<p class="meta"><a href="/news/${b.id}/">${esc(b.name)}</a> · ${kst(p.publish_at)}</p><h1>${esc(p.title)}</h1>${figs}${paragraphs(p.body)}${p.updated_at > p.publish_at ? `<p class="meta">고친 때: ${kst(p.updated_at)}</p>` : ''}`;
-  return html(page({ title: `${p.title} | 청효 소식판`, description: summary(p.body), canonical: url, noindex, current: b.id, body, jsonld }), 200, { 'cache-control': 'public, max-age=60' });
+  const body = `<article><p class="crumb"><a href="/news/">소식</a> / <a href="/news/${b.id}/">${esc(b.name)}</a> · ${kst(p.publish_at, false)}</p><h1 class="qh">${esc(p.title)}</h1>${figs}${paragraphs(p.body)}${p.updated_at > p.publish_at ? `<p class="src">고친 때: ${kst(p.updated_at)}</p>` : ''}<div class="cta-row"><a class="btn sub" href="/news/">소식 전체<i>→</i></a></div></article>`;
+  return html(await bpage(env, { title: p.title, description: summary(p.body), path: want, canonical: url, noindex, body, jsonld }), 200, { 'cache-control': 'public, max-age=60' });
 }
 
 async function sitemap(env, req) {
   if (!searchOpen(env)) return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-store' } });
   const site = SITE(env, req);
   const rows = (await env.DB.prepare(`SELECT id, board, slug, body, status, noindex, publish_at, updated_at FROM posts WHERE ${PUBLISHED} ORDER BY publish_at DESC LIMIT 5000`).bind(nowIso()).all()).results || [];
-  const urls = [`${site}/news/`, ...BOARDS.map((b) => `${site}/news/${b.id}/`)].map((u) => `<url><loc>${esc(u)}</loc></url>`);
+  const st = await newsHas(env); // 내용 있는 쪽만(빈 소식 쪽은 noindex 라 사이트맵에서도 뺀다)
+  const urls = (st.any ? [`${site}/news/`, ...shownBoards(st).map((b) => `${site}/news/${b.id}/`)] : []).map((u) => `<url><loc>${esc(u)}</loc></url>`);
   for (const p of rows) if (!shouldNoindex(p)) urls.push(`<url><loc>${esc(site + postPath(p))}</loc><lastmod>${esc(p.updated_at.slice(0, 10))}</lastmod></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
@@ -284,21 +322,28 @@ async function route(req, env, ctx) {
       }
       if (path === '/news' ) return Response.redirect(url.origin + '/news/', 301);
       if (path === '/news/') {
+        const st = await newsHas(env);
         const posts = await latest(env, null, 20);
-        return html(page({ title: '청효 소식판', description: '청효 대표가 직접 올리는 한우 시세, 매장 소식, 국물 노트.', canonical: `${SITE(env, req)}/news/`, body: `<h1>청효 소식판</h1><p class="lead">청효 대표가 직접 올립니다.</p>${await weatherBlock(env)}<h2>오늘의 한우 시세</h2>${await priceBlock(env)}<h2>최근 글</h2>${listHtml(posts)}` }), 200, { 'cache-control': 'public, max-age=60' });
+        const price = await priceBlock(env), list = listHtml(posts);
+        const empty = !price && !list;
+        const body = `${head('Journal', '브랜드 소식', '지월리 메밀향과 청효 한우곰탕 소식을 대표가 직접 올립니다.')}${boardTabs(shownBoards(st), '')}${empty ? emptyNote() : `${await weatherBlock(env)}${price}${list}`}`;
+        // 글도 시세도 없으면 검색에 내지 않는다(빈 쪽이 색인되지 않게)
+        return html(await bpage(env, { title: '브랜드 소식', description: '지월리 메밀향과 청효 한우곰탕 대표가 직접 올리는 매장 소식, 국물 노트, 한우 시세.', path: '/news/', canonical: `${SITE(env, req)}/news/`, noindex: empty, body }), 200, { 'cache-control': 'public, max-age=60' });
       }
       const m = path.match(/^\/news\/([a-z]+)\/(?:(\d+)(?:-[^/]*)?\/?)?$/);
       if (m) {
         const b = boardById(m[1]);
-        if (!b) return notFound();
+        if (!b) return notFoundPublic(env, path);
         if (!m[2]) return path.endsWith('/') ? await boardPage(env, req, b) : Response.redirect(url.origin + path + '/', 301);
         return await postPage(env, req, b, Number(m[2]));
       }
-      if (env.ASSETS) return env.ASSETS.fetch(req); // 나중에 고정 페이지도 같은 Worker 로 옮기면 여기서 나간다
+      if (path === TPL_PATH) return notFoundPublic(env, path); // 틀 파일은 손님에게 내보내지 않는다
+      if (env.ASSETS) return withNewsLinks(env, await env.ASSETS.fetch(req)); // 나중에 고정 페이지도 같은 Worker 로 옮기면 여기서 나간다
       return notFound();
     } catch (e) {
       console.log('error', path, e && e.message);
-      return html(page({ title: '잠시 오류', noindex: true, body: '<h1>잠시 문제가 생겼습니다</h1><p>조금 뒤 다시 열어 주세요.</p>' }), 500);
+      if (path.startsWith('/admin')) return html(page({ title: '잠시 오류', noindex: true, body: '<h1>잠시 문제가 생겼습니다</h1><p>조금 뒤 다시 열어 주세요.</p>' }), 500);
+      return html(await bpage(env, { title: '잠시 오류', path, noindex: true, body: `${head('Journal', '잠시 문제가 생겼습니다', '조금 뒤 다시 열어 주세요.')}<section class="journal shell"><div class="cta-row"><a class="btn sub" href="/">홈으로<i>→</i></a></div></section>` }).catch(() => '잠시 문제가 생겼습니다'), 500);
     }
   }
 }

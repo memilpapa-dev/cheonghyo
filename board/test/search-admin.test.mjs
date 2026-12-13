@@ -38,7 +38,8 @@ test('검색 닫힘: 사이트맵은 빈 목록, 글 쪽에 구조화 데이터 
 test('SEARCH_OPEN=1 일 때만 열림(나중에 주소 연결 뒤)', async () => {
   const r = await get('/news/', { SEARCH_OPEN: '1' });
   assert.equal(r.headers.get('x-robots-tag'), null);
-  assert.doesNotMatch(await r.text(), /name="robots"/);
+  // 글·시세가 하나도 없는 빈 소식 쪽은 열림이어도 noindex(얇은 쪽 방지). 내용이 있을 때 열리는지는 brand.test.mjs 에서 본다.
+  assert.match(await r.text(), /name="robots"/);
   const rb = await (await get('/robots.txt', { SEARCH_OPEN: '1' })).text();
   assert.match(rb, /Disallow: \/admin/);
 });
