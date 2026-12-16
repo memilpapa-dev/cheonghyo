@@ -14,6 +14,12 @@ export function auc(part, grade = '전체') {
   const [heads, avg, carcass, max, min, amount, weight] = r.v; return { heads, avg, carcass, max, min, amount, weight };
 }
 export const AUC_MONTH = '2026년 10월';
+const AS = J('auction-sex.json');
+export function aucSex(part, sex, grade = '전체') {
+  const r = AS.rows.find(x => x.part === part && x.sex === sex && x.grade === grade);
+  if (!r) throw new Error(`성별 경락 자료 없음: ${part} ${sex} ${grade}`);
+  const [heads, avg, carcass, max, min, amount, weight] = r.v; return { heads, avg, carcass, max, min, amount, weight };
+}
 export function cons(part, grade) {
   const r = C.rows.find(x => x.part === part && x.grade === grade); if (!r) throw new Error(`소비자가격 없음: ${part} ${grade}`);
   return { months: C.months, v: r.v };

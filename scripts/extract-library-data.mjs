@@ -15,6 +15,10 @@ const num = s => (s === '' || s == null ? null : Number(String(s).replace(/,/g, 
 { const r = csv(read('hanwoo-auction-2026-10.csv')).slice(3).filter(x => x[0] === '한우' && x[1] === '전체');
   fs.writeFileSync(path.join(out, 'auction.json'), JSON.stringify({ month: '2026-10', cols: ['heads', 'avg', 'carcass_kg', 'max', 'min', 'amount', 'weight_kg'], rows: r.map(x => ({ grade: x[2], part: x[3], v: x.slice(4, 11).map(num) })) }));
   console.log('auction', r.length); }
+// 경락가격 성별(암·거세) 행: 등급 전체와 1++만 (12-16, 암소·거세우 비교 쪽)
+{ const r = csv(read('hanwoo-auction-2026-10.csv')).slice(3).filter(x => x[0] === '한우' && (x[1] === '암' || x[1] === '거세') && (x[2] === '전체' || x[2] === '1++'));
+  fs.writeFileSync(path.join(out, 'auction-sex.json'), JSON.stringify({ month: '2026-10', cols: ['heads', 'avg', 'carcass_kg', 'max', 'min', 'amount', 'weight_kg'], rows: r.map(x => ({ sex: x[1], grade: x[2], part: x[3], v: x.slice(4, 11).map(num) })) }));
+  console.log('auction-sex', r.length); }
 { const r = csv(read('hanwoo-consumer-2026-05_10.csv')); const months = r[0].slice(2).map(s => s.replace(/\s/g, '').replace('.', '-')).reverse();
   fs.writeFileSync(path.join(out, 'consumer.json'), JSON.stringify({ months, rows: r.slice(1).map(x => ({ part: x[0], grade: x[1], v: x.slice(2).map(num).reverse() })) })); console.log('consumer', r.length - 1, months); }
 // KFIC 영양
