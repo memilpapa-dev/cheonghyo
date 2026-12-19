@@ -10,10 +10,14 @@ export function slugify(title) {
   return s || 'post';
 }
 
+/** 우리 사이트 주소(https://cheonghyo.beomihub.com/… 또는 /library/… 같은 안쪽 경로)만 링크로 바꾼다. 다른 곳 주소는 글자로 둔다. */
+const OWN_LINK = /(?:https:\/\/cheonghyo\.beomihub\.com)?(\/(?:library|cheonghyo|jiwolli|story|news)\/[a-z0-9\-\/]*)/g;
+const linkify = (escaped) => escaped.replace(OWN_LINK, (m, p, i, s) => (i > 0 && /[\w.]/.test(s[i - 1]) ? m : `<a href="${p}">${m}</a>`));
+
 /** 본문 글자 → 문단 HTML. HTML 은 받지 않는다(모두 이스케이프). 빈 줄 = 새 문단, 줄바꿈 = <br>. */
 export function paragraphs(body) {
   return String(body || '').replace(/\r\n?/g, '\n').trim().split(/\n{2,}/)
-    .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('\n');
+    .map((p) => `<p>${linkify(esc(p)).replace(/\n/g, '<br>')}</p>`).join('\n');
 }
 
 /** 검색 노출 여부. 대표님이 직접 끈 글, 초안·숨김, 짧은 글은 noindex. */

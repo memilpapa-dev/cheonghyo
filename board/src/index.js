@@ -4,6 +4,7 @@ import { BOARDS, boardById, riskyWords } from './boards.js';
 import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
 import { adminEmail, sameOrigin, tokenOk, setting } from './auth.js';
 import { fetchDay, SOURCE_NAME } from './prices.js';
+import { QUEUE } from './queue.js';
 
 // 인증키: Worker 비밀값이 있으면 그것, 없으면 D1 settings(data_go_key). 화면·로그에는 나가지 않는다.
 async function withKey(env) {
@@ -286,6 +287,28 @@ export async function collect(env, now = Date.now()) {
   return r;
 }
 
+/* ---------------- 매일 한 건(src/queue.js) ---------------- */
+/** 오늘(KST) 날짜 글을 한 번만 올린다. 광고법 위험 단어가 있으면 올리지 않고 기록만 남긴다. */
+export async function publishQueued(env, now = Date.now(), queue = QUEUE) {
+  const today = kstDate(now, 0);
+  const item = queue.find((q) => q.date === today && !q.hold);
+  if (!item) return { ok: true, note: `${today}: 올릴 글 없음` };
+  const doneKey = `queue:${today}`;
+  if (await setting(env, doneKey)) return { ok: true, note: `${today}: 이미 올림` };
+  const log = (ok, note) => env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(new Date(now).toISOString(), ok ? 1 : 0, note).run().catch(() => {});
+  const warn = riskyWords(item.title + ' ' + item.body);
+  if (!boardById(item.board) || warn.length) { await log(false, `매일 글 ${today} 안 올림: ${warn.join(', ') || '게시판 없음'}`); return { ok: false }; }
+  const t = new Date(now).toISOString();
+  const r = await env.DB.prepare('INSERT INTO posts (board, slug, title, body, status, noindex, publish_at, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(item.board, slugify(item.title), item.title, item.body, 'published', 0, t, t, t).run();
+  const id = r.meta?.last_row_id;
+  await env.DB.prepare('INSERT OR REPLACE INTO settings (k, v, updated_at) VALUES (?,?,?)').bind(doneKey, String(id ?? '1'), t).run();
+  await log(true, `매일 글 ${today} 올림: ${id}`);
+  newsState = null;
+  const post = { id, board: item.board, slug: slugify(item.title), body: item.body, status: 'published', noindex: 0 };
+  if (id && !shouldNoindex(post) && env.SITE_URL) await indexNow(env, [env.SITE_URL.replace(/\/$/, '') + postPath(post)]).catch(() => {});
+  return { ok: true, id };
+}
+
 /* ---------------- 고정 페이지에 끼울 최근 소식(작은 JSON) ---------------- */
 async function liveJson(env) {
   const posts = (await latest(env, null, 3)).map((p) => ({ title: p.title, url: postPath(p), board: boardById(p.board)?.name, at: p.publish_at }));
@@ -311,7 +334,7 @@ export default {
     return tagRobots(await route(req, env, ctx), env);
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(collect(env));
+    ctx.waitUntil(Promise.allSettled([collect(env), publishQueued(env)]));
   },
 };
 
