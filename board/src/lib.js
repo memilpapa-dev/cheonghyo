@@ -17,7 +17,13 @@ const linkify = (escaped) => escaped.replace(OWN_LINK, (m, p, i, s) => (i > 0 &&
 /** 본문 글자 → 문단 HTML. HTML 은 받지 않는다(모두 이스케이프). 빈 줄 = 새 문단, 줄바꿈 = <br>. */
 export function paragraphs(body) {
   return String(body || '').replace(/\r\n?/g, '\n').trim().split(/\n{2,}/)
-    .map((p) => `<p>${linkify(esc(p)).replace(/\n/g, '<br>')}</p>`).join('\n');
+    .map((p) => `<p>${p.split('\n').map(line).join('<br>')}</p>`).join('\n');
+}
+// 줄 전체가 우리 사이트 주소면 긴 주소 대신 "자세히 보기 →" 로 보여 준다(폰에서 주소가 화면 밖으로 넘치지 않게).
+const ALONE = /^\s*(?:https:\/\/cheonghyo\.beomihub\.com)?(\/(?:library|cheonghyo|jiwolli|story|news)\/[a-z0-9\-\/]*)\s*$/;
+function line(l) {
+  const m = l.match(ALONE);
+  return m ? `<a href="${m[1]}">자세히 보기 →</a>` : linkify(esc(l));
 }
 
 /** 검색 노출 여부. 대표님이 직접 끈 글, 초안·숨김, 짧은 글은 noindex. */
