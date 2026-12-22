@@ -19,7 +19,7 @@ const PACK = { g: 550, won: 13000 }; // 대표 확인 12-13
 export const pagesG = [
 {
   id: 'cmp-ansim-deungsim', type: 'cmp', slug: 'ansim-vs-deungsim', rel: 'direct', sources: [AU, OW],
-  title: '안심과 등심, 등급이 낮아지면 값 차이가 왜 벌어질까요?',
+  title: '안심과 등심, 등급이 낮아지면 값 차이가 얼마나 벌어질까요?',
   answer: `${AUC_MONTH} 경락 평균가는 안심 kg당 ${won(ansim.all.avg)}, 등심 ${won(deung.all.avg)}으로 안심이 약 ${pct(ansim.all.avg, deung.all.avg)}% 높았습니다. 1++ 등급에서는 ${x2(ansim.g1pp.avg, deung.g1pp.avg)}배였던 차이가 2등급에서는 ${x2(ansim.g2.avg, deung.g2.avg)}배로 커졌습니다.`,
   related: ['grade-gap', 'buwi-gyeongrakga', 'deungsim-vs-chaekkeut', 'teuksubuwi-vs-ansim'],
   blocks: [
@@ -27,7 +27,7 @@ export const pagesG = [
     { table: 1, caption: `안심과 등심의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('안심', ansim.all, '등심', deung.all), source: AU, note: NOTE },
     { h2: '등심은 등급을 더 탄다' },
     { p: `1++ 등급이 1등급보다 안심은 ${gap(ansim)}%, 등심은 ${gap(deung)}% 높았습니다. 등심 쪽이 등급에 따라 값이 더 크게 움직인 것입니다. 그래서 등급을 내려갈수록 두 부위의 거리가 벌어집니다. 1++ 등급 안심과 등심의 차이는 kg당 ${won(ansim.g1pp.avg - deung.g1pp.avg)}이지만, 2등급에서는 ${won(ansim.g2.avg - deung.g2.avg)}입니다.` },
-    { p: `중간 등급인 1+도 같은 흐름입니다. 1+ 안심은 ${won(auc('안심', '1+').avg)}, 1+ 등심은 ${won(auc('등심', '1+').avg)}으로 약 ${x2(auc('안심', '1+').avg, auc('등심', '1+').avg)}배였습니다. 1++에서 1+, 1, 2등급으로 내려갈 때마다 비율이 커지니, 등급이 낮은 고기를 고를수록 안심과 등심의 값 차이를 더 크게 느끼게 됩니다. 거래 규모는 등심이 더 커서, 한 두당 거래 무게가 안심의 약 ${x1(perHead(deung.all), perHead(ansim.all))}배였습니다.` },
+    { p: `중간 등급인 1+도 같은 흐름입니다. 1+ 안심은 ${won(auc('안심', '1+').avg)}, 1+ 등심은 ${won(auc('등심', '1+').avg)}으로 약 ${x2(auc('안심', '1+').avg, auc('등심', '1+').avg)}배였습니다. 1++에서 1+, 1, 2등급으로 내려갈 때마다 비율이 커지니, 경락가에서는 등급이 낮을수록 안심과 등심의 비율 차이가 컸습니다. 거래 규모는 등심이 더 커서, 한 두당 거래 무게가 안심의 약 ${x1(perHead(deung.all), perHead(ansim.all))}배였습니다.` },
     { p: '이 숫자는 도매 경매값이라 정육점 가격과는 다르고, 한 달치 기록이라 다음 달 순서는 바뀔 수 있습니다.' },
     { verdict: `${AUC_MONTH} 경락가로 안심은 등심보다 비쌌고, 그 차이는 등급이 낮을수록 커졌습니다. 1++ 등급끼리라면 두 부위의 값은 비교적 가깝습니다.` },
   ],
@@ -43,7 +43,7 @@ export const pagesG = [
     { table: 1, caption: `채끝과 등심의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('채끝', chae.all, '등심', deung.all), source: AU, note: NOTE },
     { h2: '등급 반응은 닮았고 규모는 다르다' },
     { p: `두 부위는 등급에 따라 값이 움직이는 정도가 비슷했습니다. 1++에서 1등급으로 내려가면 채끝은 ${won(chae.g1pp.avg - chae.g1.avg)}, 등심은 ${won(deung.g1pp.avg - deung.g1.avg)} 낮아집니다. 2등급에서는 채끝 ${won(chae.g2.avg)}, 등심 ${won(deung.g2.avg)}으로 차이가 ${won(chae.g2.avg - deung.g2.avg)}까지 좁혀졌습니다.` },
-    { p: `거래 규모는 등심이 컸습니다. 경락 두수는 등심 ${num(deung.all.heads)}두, 채끝 ${num(chae.all.heads)}두이고, 한 두당 거래 무게는 등심 ${kgHead(deung.all)}kg, 채끝 ${kgHead(chae.all)}kg으로 약 ${x1(perHead(deung.all), perHead(chae.all))}배입니다. 금액으로는 등심이 ${eok(deung.all.amount)}, 채끝이 ${eok(chae.all.amount)}였습니다.` },
+    { p: `거래 규모는 등심이 컸습니다. 경락 두수는 등심 ${num(deung.all.heads)}두, 채끝 ${num(chae.all.heads)}두이고, 한 두당 거래 무게는 등심 ${kgHead(deung.all)}kg, 채끝 ${kgHead(chae.all)}kg으로 약 ${x1(perHead(deung.all), perHead(chae.all))}배입니다. 금액으로는 등심이 ${eok(deung.all.amount)}, 채끝이 ${eok(chae.all.amount)}이었습니다.` },
     { p: `최고가는 채끝 ${won(chae.all.max)}, 등심 ${won(deung.all.max)}으로 거의 같은 높이였고, 최저가는 채끝 ${won(chae.all.min)}, 등심 ${won(deung.all.min)}이었습니다. 맨 위와 맨 아래 거래값은 두 부위가 비슷한 높이에 있었습니다.` },
     { verdict: `${AUC_MONTH} 경락가로 채끝은 등심보다 kg당 약 ${pct(chae.all.avg, deung.all.avg)}% 비쌌고, 등급에 따른 값의 움직임은 두 부위가 비슷했습니다.` },
   ],
@@ -57,13 +57,13 @@ export const pagesG = [
   blocks: [
     { g4: 1, label: `우둔과 설도의 등급별 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '우둔', b: '설도', source: AU, rows: g4rows(udun, seoldo) },
     { table: 1, caption: `우둔과 설도의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('우둔', udun.all, '설도', seoldo.all), source: AU, note: NOTE },
-    { h2: '등급을 거의 타지 않는 우둔' },
-    { p: `우둔은 1++ 등급 ${won(udun.g1pp.avg)}, 1등급 ${won(udun.g1.avg)}으로 값이 거의 같았습니다. 1+ 등급도 ${won(auc('우둔', '1+').avg)}이어서 세 등급이 kg당 1,000원 안쪽에 모였습니다. 설도는 1++ ${won(seoldo.g1pp.avg)}, 1등급 ${won(seoldo.g1.avg)}으로 차이가 ${won(seoldo.g1pp.avg - seoldo.g1.avg)}이었습니다. 이 달에는 우둔을 살 때 등급이 값을 거의 가르지 않았다는 뜻입니다.` },
+    { h2: '1++·1+·1등급 값이 거의 같았던 우둔' },
+    { p: `우둔은 1++ 등급 ${won(udun.g1pp.avg)}, 1등급 ${won(udun.g1.avg)}으로 값이 거의 같았습니다. 1+ 등급도 ${won(auc('우둔', '1+').avg)}이어서 세 등급이 kg당 1,000원 안쪽에 모였습니다. 설도는 1++ ${won(seoldo.g1pp.avg)}, 1등급 ${won(seoldo.g1.avg)}으로 차이가 ${won(seoldo.g1pp.avg - seoldo.g1.avg)}이었습니다. 우둔도 2등급은 ${won(udun.g2.avg)}으로 낮았습니다.` },
     { p: `거래 규모는 설도가 컸습니다. 경락 두수는 설도 ${num(seoldo.all.heads)}두, 우둔 ${num(udun.all.heads)}두로 약 ${x1(seoldo.all.heads, udun.all.heads)}배이고, 거래 무게도 설도 ${num(seoldo.all.weight)}kg, 우둔 ${num(udun.all.weight)}kg입니다. 한 두당 거래 무게는 우둔 ${kgHead(udun.all)}kg, 설도 ${kgHead(seoldo.all)}kg이었습니다.` },
     { p: `값의 폭은 둘 다 좁았습니다. 우둔은 kg당 ${won(udun.all.min)}~${won(udun.all.max)}, 설도는 ${won(seoldo.all.min)}~${won(seoldo.all.max)}에서 거래됐습니다. 평균 한 줄로도 실제 거래값을 비교적 잘 짐작할 수 있는 부위들입니다.` },
-    { verdict: `${AUC_MONTH} 경락가로 우둔이 설도보다 약 ${pct(udun.all.avg, seoldo.all.avg)}% 비쌌고, 우둔은 등급에 따른 값 차이가 거의 없었습니다.` },
+    { verdict: `${AUC_MONTH} 경락가로 우둔이 설도보다 약 ${pct(udun.all.avg, seoldo.all.avg)}% 비쌌고, 우둔은 1++·1+·1등급의 값이 거의 같았습니다.` },
   ],
-  voice: `청효 한우곰탕은 한 솥을 한 번에 끝내지 않습니다. 무쇠 가마솥에서 7시간 끓이는 일을 세 번 되풀이해 모두 21시간을 씁니다. 이 쪽의 우둔과 설도는 청효의 원재료가 아니어서 곰탕 이야기와는 따로 읽어 주세요. 끓이는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+  voice: `청효 한우곰탕은 한 번 끓이고 끝내지 않습니다. 무쇠 가마솥에서 7시간 끓이는 일을 세 번 되풀이해 모두 21시간을 씁니다. 이 쪽의 우둔과 설도는 청효의 원재료가 아니어서 곰탕 이야기와는 따로 읽어 주세요. 끓이는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
   id: 'cmp-moksim-apdari', type: 'cmp', slug: 'moksim-vs-apdari', rel: 'direct', sources: [AU, OW],

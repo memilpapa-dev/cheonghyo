@@ -16,6 +16,7 @@ const near = MEAT.filter(x => Math.abs(diff(x.f.avg, x.m.avg)) <= 5);
 const higherF = MEAT.filter(x => x.f.avg > x.m.avg);
 const lowest = MEAT.reduce((a, b) => (diff(b.f.avg, b.m.avg) < diff(a.f.avg, a.m.avg) ? b : a));
 const allParts = [...BONES, ...MEAT];
+const NOTE_MEAT = `암소는 고기 부위마다 경락 두수가 ${Math.min(...MEAT.map(x => x.f.heads))}~${Math.max(...MEAT.map(x => x.f.heads))}두뿐이라 한 달 기록으로만 보세요`;
 const NOTE_SMALL = `암소는 부위마다 경락 두수가 ${Math.min(...allParts.map(x => x.f.heads))}~${Math.max(...allParts.map(x => x.f.heads))}두뿐이라 한 달 기록으로만 보세요`;
 
 export const pagesH = [
@@ -42,13 +43,13 @@ export const pagesH = [
   related: ['amso-geose-ppyeo', 'buwi-gyeongrakga', 'ansim-vs-deungsim', 'galbi-vs-satae'],
   blocks: [
     { g4: 1, label: `암소와 거세우, 고기 부위 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '암소', b: '거세우', source: AU, rows: MEAT.slice(0, 6).map(x => [x.part, x.f.avg, x.m.avg, num(x.f.avg), num(x.m.avg)]) },
-    { table: 1, caption: `고기 부위의 성별 경락 평균가 (${AUC_MONTH})`, head: ['부위', '암소(원/kg)', '거세우(원/kg)', '암소가 높거나 낮은 정도', '암소 두수'], rows: MEAT.map(x => [x.part, num(x.f.avg), num(x.m.avg), `${diff(x.f.avg, x.m.avg) > 0 ? '+' : ''}${diff(x.f.avg, x.m.avg)}%`, `${num(x.f.heads)}두`]), source: AU, note: NOTE_SMALL },
+    { table: 1, caption: `고기 부위의 성별 경락 평균가 (${AUC_MONTH})`, head: ['부위', '암소(원/kg)', '거세우(원/kg)', '암소가 높거나 낮은 정도', '암소 두수'], rows: MEAT.map(x => [x.part, num(x.f.avg), num(x.m.avg), `${diff(x.f.avg, x.m.avg) > 0 ? '+' : ''}${diff(x.f.avg, x.m.avg)}%`, `${num(x.f.heads)}두`]), source: AU, note: NOTE_MEAT },
     { h2: '뼈와 달리 고기는 거의 붙어 있다' },
     { p: `국물 뼈에서는 암소 값이 거세우의 ${Math.min(...BONES.map(x => ratio(x.f.avg, x.m.avg)))}~${Math.max(...BONES.map(x => ratio(x.f.avg, x.m.avg)))}% 수준이었지만, 고기 부위는 사정이 달랐습니다. 표의 ${MEAT.length}가지 가운데 ${near.map(x => x.part).join('·')}는 두 성별의 차이가 5% 안쪽이었습니다. ${higherF.length ? `${higherF.map(x => x.part).join('·')}는 오히려 암소 쪽 평균이 조금 높았습니다.` : ''}` },
     { p: `차이가 컸던 곳은 ${MEAT.filter(x => Math.abs(diff(x.f.avg, x.m.avg)) > 5).map(x => `${x.part}(${diff(x.f.avg, x.m.avg)}%)`).join(', ')}입니다. ${lowest.part}는 암소 ${won(lowest.f.avg)}, 거세우 ${won(lowest.m.avg)}으로 가장 많이 벌어졌습니다. 암소는 이 달 거래가 부위마다 ${Math.min(...MEAT.map(x => x.f.heads))}~${Math.max(...MEAT.map(x => x.f.heads))}두뿐이어서, 한두 건의 거래가 평균을 크게 움직일 수 있습니다.` },
     { p: '이 표는 등급을 모두 합친 평균입니다. 암소와 거세우는 등급 구성이 다를 수 있어서, 같은 등급끼리 비교한 값과는 달라질 수 있습니다.' },
     { verdict: `${AUC_MONTH} 경락가로 고기 부위 대부분은 암소와 거세우의 값이 5% 안쪽으로 가까웠습니다. 성별에 따른 값 차이는 고기보다 뼈 부위에서 훨씬 뚜렷했습니다.` },
   ],
-  voice: `거래가 적은 자료는 결론을 내리기보다 다음 달 숫자와 함께 다시 봐야 한다는 것이 이 자료실이 숫자를 다루는 방식입니다. 경락 자료는 매달 새로 받아 확인일을 고쳐 적습니다. 청효 한우곰탕의 재료 등급에 관한 이야기는 [[grade-gap|1++와 1등급 비교]]에, 제품 소개는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+  voice: `거래가 적은 자료는 결론을 내리기보다 다음 달 숫자와 함께 다시 봐야 한다는 것이 이 자료실이 숫자를 다루는 방식입니다. 청효 한우곰탕의 재료 등급에 관한 이야기는 [[grade-gap|1++와 1등급 비교]]에, 제품 소개는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 ];

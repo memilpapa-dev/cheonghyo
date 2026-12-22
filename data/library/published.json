@@ -15,7 +15,8 @@
    "published": "2026-12-12T16:44:35+09:00"
   },
   "/library/": {
-   "published": "2026-12-12T16:44:35+09:00"
+   "published": "2026-12-12T16:44:35+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/sagol/": {
    "published": "2026-12-12T16:44:35+09:00",
@@ -39,7 +40,7 @@
   },
   "/library/yangji-vs-sagol/": {
    "published": "2026-12-12T16:44:35+09:00",
-   "modified": "2026-12-22T17:00:00+09:00"
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/yangji-vs-kkori/": {
    "published": "2026-12-12T16:44:35+09:00",
@@ -63,20 +64,22 @@
   },
   "/library/kkorigomtang/": {
    "published": "2026-12-12T16:44:35+09:00",
-   "modified": "2026-12-22T18:00:00+09:00"
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/deulgireum-chamgireum/": {
    "published": "2026-12-12T16:44:35+09:00",
    "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/makguksu-ilingbun/": {
-   "published": "2026-12-12T16:44:35+09:00"
+   "published": "2026-12-12T16:44:35+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/makguksu-vs-naengmyeon/": {
    "published": "2026-12-12T16:44:35+09:00"
   },
   "/library/memil-gongjeong/": {
-   "published": "2026-12-12T16:44:35+09:00"
+   "published": "2026-12-12T16:44:35+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/sobija-gagyeok-heureum/": {
    "published": "2026-12-12T16:44:35+09:00",
@@ -86,32 +89,39 @@
    "published": "2026-12-12T17:25:06+09:00"
   },
   "/library/jappyeo-vs-sagol/": {
-   "published": "2026-12-12T17:25:06+09:00"
+   "published": "2026-12-12T17:25:06+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/satae-vs-yangji/": {
-   "published": "2026-12-12T17:25:06+09:00"
+   "published": "2026-12-12T17:25:06+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/galbi-vs-satae/": {
-   "published": "2026-12-12T17:25:06+09:00"
+   "published": "2026-12-12T17:25:06+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/kkori-vs-ujok/": {
-   "published": "2026-12-12T17:25:06+09:00"
+   "published": "2026-12-12T17:25:06+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/kkori-vs-jappyeo/": {
    "published": "2026-12-13T10:15:40+09:00"
   },
   "/library/ujok-vs-jappyeo/": {
-   "published": "2026-12-13T10:15:40+09:00"
+   "published": "2026-12-13T10:15:40+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/galbi-vs-yangji/": {
-   "published": "2026-12-13T10:15:40+09:00"
+   "published": "2026-12-13T10:15:40+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/satae-vs-sagol/": {
-   "published": "2026-12-13T10:15:40+09:00"
+   "published": "2026-12-13T10:15:40+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/kkori-vs-galbi/": {
    "published": "2026-12-13T10:15:40+09:00",
-   "modified": "2026-12-22T18:00:00+09:00"
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/yangji-deunggeup-yeongyang/": {
    "published": "2026-12-14T10:15:31+09:00"
@@ -123,31 +133,38 @@
    "published": "2026-12-14T10:15:31+09:00"
   },
   "/library/kkori-vs-yangji-yeongyang/": {
-   "published": "2026-12-14T10:15:31+09:00"
+   "published": "2026-12-14T10:15:31+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/memil-soba-mukguk/": {
-   "published": "2026-12-14T10:15:31+09:00"
+   "published": "2026-12-14T10:15:31+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/ansim-vs-deungsim/": {
-   "published": "2026-12-15T10:15:02+09:00"
+   "published": "2026-12-15T10:15:02+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/deungsim-vs-chaekkeut/": {
-   "published": "2026-12-15T10:15:02+09:00"
+   "published": "2026-12-15T10:15:02+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/udun-vs-seoldo/": {
-   "published": "2026-12-15T10:15:02+09:00"
+   "published": "2026-12-15T10:15:02+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/moksim-vs-apdari/": {
    "published": "2026-12-15T10:15:02+09:00"
   },
   "/library/teuksubuwi-vs-ansim/": {
-   "published": "2026-12-15T10:15:02+09:00"
+   "published": "2026-12-15T10:15:02+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   },
   "/library/amso-geose-ppyeo/": {
    "published": "2026-12-16T10:14:36+09:00"
   },
   "/library/amso-geose-gogi/": {
-   "published": "2026-12-16T10:14:36+09:00"
+   "published": "2026-12-16T10:14:36+09:00",
+   "modified": "2026-12-22T20:00:00+09:00"
   }
  }
 }
