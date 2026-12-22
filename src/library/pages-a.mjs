@@ -34,9 +34,9 @@ export const pagesA = [
   blocks: [
     { map: 1, label: '꼬리의 위치', on: [2], names: [[], [], ['꼬리뼈와 둘레 살']], cap: '꼬리는 소의 맨 뒤쪽입니다. 마디진 뼈마다 힘줄과 살이 붙어 있습니다.' },
     { h2: '경락 시장에서 본 꼬리' },
-    { p: `${AUC_MONTH} 경락 시장에서 꼬리는 ${num(kkori.heads)}두가 거래됐고 평균 가격은 kg당 ${won(kkori.avg)}이었습니다. 같은 달 사골 평균 ${won(sagol.avg)}의 약 ${(kkori.avg / sagol.avg).toFixed(1)}배이고, 우족 ${won(ujok.avg)}, 잡뼈 ${won(jabppyeo.avg)}보다도 높아 국물용 뼈 부위 가운데 값이 가장 높은 편에 속합니다. 뼈만이 아니라 살코기와 힘줄이 함께 붙어 있다는 점이 값에 반영된 것으로 볼 수 있습니다.` },
+    { p: `${AUC_MONTH} 경락 시장에서 꼬리는 ${num(kkori.heads)}두가 거래됐고 평균 가격은 kg당 ${won(kkori.avg)}이었습니다. 같은 달 사골 평균 ${won(sagol.avg)}의 약 ${(kkori.avg / sagol.avg).toFixed(1)}배이고, 우족 ${won(ujok.avg)}, 잡뼈 ${won(jabppyeo.avg)}보다도 높아 국물용 뼈 부위 가운데 값이 가장 높은 편에 속합니다. 꼬리에는 뼈만이 아니라 살코기와 힘줄도 함께 붙어 있습니다.` },
     { table: 1, caption: `꼬리 등급별 경락가격 (${AUC_MONTH})`, head, rows: rowsFor('꼬리'), source: AU, note: '높은 등급이라고 항상 값이 높지는 않음' },
-    { p: `등급별로 보면 1++ 꼬리는 kg당 ${won(k1.avg)}, 1등급은 ${won(k3.avg)}입니다. 1++ 쪽이 약 ${pct(k1.avg, k3.avg)}% 높게 거래됐습니다. 같은 달 꼬리의 경락 두수는 ${num(kkori.heads)}두로, 한 마리에 하나뿐인 부위지만 안심(${num(ansim.heads)}두)보다 적지 않았습니다.` },
+    { p: `등급별로 보면 1++ 꼬리는 kg당 ${won(k1.avg)}, 1등급은 ${won(k3.avg)}입니다. 1++ 쪽이 약 ${pct(k1.avg, k3.avg)}% 높게 거래됐습니다. 같은 달 꼬리의 경락 두수는 ${num(kkori.heads)}두였습니다.` },
     { usage: ['꼬리곰탕: 토막 낸 꼬리를 오래 끓여 뼈와 고기를 함께 먹는 국물 요리입니다.', '곰탕의 깊이 더하기: 사골 위주의 국물에 꼬리를 섞으면 고기에서 나오는 맛이 보태집니다.', '찜과 수육: 연골과 힘줄이 부드러워질 때까지 삶거나 쪄서 먹기도 합니다.'] },
   ],
   voice: '청효 한우곰탕에서 꼬리는 원재료의 25%입니다. 사골 40%에 이어 두 번째로 큰 몫이고, 도가니 20%와 모둠뼈 15%가 그 뒤를 잇습니다. 한우 1++ 등급 재료를 무쇠 가마솥에 넣고 7시간씩 세 번 끓이는 동안 꼬리의 맛이 국물에 배어 나옵니다. 조미료·추출물·분말은 넣지 않습니다.',
@@ -49,7 +49,7 @@ export const pagesA = [
   blocks: [
     { map: 1, label: '양지의 위치', on: [0, 1], names: [['양지머리(가슴)'], ['업진살 등 배 쪽'], []], cap: '양지는 앞가슴의 양지머리부터 배 쪽의 업진살까지 이어지는 넓은 부위입니다.' },
     { h2: '경락과 소비자 시장의 양지' },
-    { p: `${AUC_MONTH} 경락 시장에서 양지는 ${num(yangji.heads)}두로, 한우 대분할 가운데 거래 두수가 가장 많았습니다. 평균 가격은 kg당 ${won(yangji.avg)}이고 가장 높게 거래된 값은 ${won(yangji.max)}에 이릅니다. 같은 부위 안에서도 양지머리와 업진살처럼 값이 다른 조각이 섞여 있어 최고와 최저의 폭이 큽니다.` },
+    { p: `${AUC_MONTH} 경락 시장에서 양지는 ${num(yangji.heads)}두로, 한우 대분할 가운데 거래 두수가 가장 많았습니다. 평균 가격은 kg당 ${won(yangji.avg)}이고 가장 높게 거래된 값은 ${won(yangji.max)}에 이릅니다. 가장 낮은 값은 ${won(yangji.min)}이어서 최고와 최저의 폭이 큽니다.` },
     { table: 1, caption: `양지 등급별 경락가격 (${AUC_MONTH})`, head, rows: rowsFor('양지'), source: AU },
     { g3: 1, label: '양지 소비자가격, 5월부터 10월까지', months: cons('양지', '1++등급').months, series: [{ name: '1++등급', v: cons('양지', '1++등급').v }, { name: '1등급', v: cons('양지', '1등급').v }], source: CO, unit: '원(100g 기준 소비자가격)' },
     { p: `소비자가격은 경락가격과 별개로 움직입니다. 5월부터 10월까지 1++ 양지의 소비자가격은 ${num(cons('양지', '1++등급').v[0])}원에서 ${num(cons('양지', '1++등급').v[5])}원으로 바뀌었습니다. 같은 기간 1등급은 ${num(cons('양지', '1등급').v[0])}원에서 ${num(cons('양지', '1등급').v[5])}원이었습니다.` },
@@ -81,7 +81,7 @@ export const pagesA = [
   blocks: [
     { g4: 1, label: `사골과 꼬리, 같은 달 경락 값 비교 (${AUC_MONTH})`, a: '사골', b: '꼬리', source: AU, rows: [['평균가 (원/kg)', sagol.avg, kkori.avg, num(sagol.avg), num(kkori.avg)], ['최고가 (원/kg)', sagol.max, kkori.max, num(sagol.max), num(kkori.max)], ['경락 두수 (두)', sagol.heads, kkori.heads, num(sagol.heads), num(kkori.heads)]] },
     { table: 1, caption: '사골과 꼬리, 1++ 등급 경락 값', head: ['구분', '사골 1++', '꼬리 1++', '꼬리 ÷ 사골'], rows: [['평균가(원/kg)', num(s1.avg), num(k1.avg), `${(k1.avg / s1.avg).toFixed(1)}배`], ['최고가(원/kg)', num(s1.max), num(k1.max), `${(k1.max / s1.max).toFixed(1)}배`], ['최저가(원/kg)', num(s1.min), num(k1.min), `${(k1.min / s1.min).toFixed(1)}배`], ['경락 두수', `${num(s1.heads)}두`, `${num(k1.heads)}두`, `${(k1.heads / s1.heads).toFixed(1)}배`]], source: AU },
-    { p: `같은 달 1++ 등급 기준으로 꼬리의 평균 경락가는 사골의 ${(k1.avg / s1.avg).toFixed(1)}배입니다. 거래 두수는 비슷해서(사골 ${num(s1.heads)}두, 꼬리 ${num(k1.heads)}두) 값의 차이는 공급량보다 부위의 성격에서 온다고 볼 수 있습니다. 꼬리는 뼈에 살과 힘줄이 붙어 있고, 사골은 뼈 중심입니다.` },
+    { p: `같은 달 1++ 등급 기준으로 꼬리의 평균 경락가는 사골의 ${(k1.avg / s1.avg).toFixed(1)}배입니다. 거래 두수는 사골 ${num(s1.heads)}두, 꼬리 ${num(k1.heads)}두로 비슷했습니다. 꼬리는 뼈에 살과 힘줄이 붙어 있고, 사골은 뼈 중심입니다.` },
     { p: '맛의 차이를 숫자로 재 둔 공공자료는 없어서, 여기서는 일반적으로 알려진 성격만 적습니다. 사골 국물은 뼈에서 나오는 구수한 맛이 바탕이 되고, 꼬리를 섞으면 고기에서 나오는 맛이 더해진다고들 이야기합니다. 어느 쪽이 더 낫다고 가르기보다 비율을 어떻게 섞느냐의 문제에 가깝습니다.' },
     { verdict: '한 솥에 둘을 섞어 끓일 수도 있습니다. 한 가지만 고른다면 국물의 구수한 바탕을 원하면 사골, 고기의 깊이를 원하면 꼬리입니다.' },
   ],
