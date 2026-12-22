@@ -1,8 +1,8 @@
 // 매일 한 건 소식: 대기열 글의 형식·말 규칙과, 하루 한 번만 올라가는지 본다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { QUEUE } from '../src/queue.js';
-import { publishQueued } from '../src/index.js';
+import { QUEUE, FIXES } from '../src/queue.js';
+import { publishQueued, applyFixes } from '../src/index.js';
 import { boardById, riskyWords } from '../src/boards.js';
 import { shouldNoindex } from '../src/lib.js';
 
@@ -54,4 +54,31 @@ test('날짜 없는 날·hold 글·위험 단어 글은 안 올린다', async ()
   await publishQueued({ DB: f.db }, at('2026-12-22'), [{ date: '2026-12-22', board: 'note', title: '면역에 좋은', body: '가'.repeat(250) }]);
   assert.equal(f.posts.length, 0);
   assert.equal(f.logs.at(-1)[1], 0);
+});
+
+test('올라간 글 고치기: 그 문장이 있을 때만 한 번 바꾸고, 다른 글은 그대로 둔다', async () => {
+  const f = FIXES[0], now = at('2026-12-23');
+  const posts = new Map([[3, { id: 3, body: `앞 문단\n\n${f.from} 뒤 문장` }], [4, { id: 4, body: '다른 글' }]]);
+  const settings = new Map([[`queue:${f.date}`, '3']]);
+  let updates = 0;
+  const stmt = (sql, a = []) => ({
+    bind: (...x) => stmt(sql, x),
+    first: async () => (sql.includes('FROM settings') ? (settings.has(a[0]) ? { v: settings.get(a[0]) } : null) : posts.get(a[0]) ?? null),
+    run: async () => { if (sql.startsWith('UPDATE posts')) { updates++; posts.get(a[2]).body = a[0]; } return { meta: {} }; },
+  });
+  const env = { DB: { prepare: (sql) => stmt(sql) } };
+  assert.equal(await applyFixes(env, now), 1);
+  assert.equal(await applyFixes(env, now), 0);
+  assert.equal(updates, 1);
+  assert.equal(posts.get(3).body, `앞 문단\n\n${f.to} 뒤 문장`);
+  assert.equal(posts.get(4).body, '다른 글');
+  settings.clear();
+  assert.equal(await applyFixes(env, now), 0);
+});
+test('고칠 문장은 대기열 글에 남아 있지 않고, 새 문장은 들어 있다', () => {
+  for (const f of FIXES) {
+    const q = QUEUE.find((x) => x.date === f.date);
+    assert.ok(q && !q.body.includes(f.from) && q.body.includes(f.to), f.date);
+    assert.deepEqual(riskyWords(f.to), []);
+  }
 });

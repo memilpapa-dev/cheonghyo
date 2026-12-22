@@ -34,7 +34,7 @@ export function page({ title, description = '', canonical = '', noindex = false,
 <body><header class="top"><a class="home" href="/">청효</a><a href="/news/" style="color:var(--sub);text-decoration:none">소식판</a></header>
 <nav class="tabs" aria-label="게시판">${tabs}</nav>
 <main class="wrap">${body}</main>
-<footer>청효 소식판은 청효 대표가 직접 올립니다. 문의는 <a href="/contact/">문의 양식</a>으로 보내 주세요.</footer></body></html>`;
+<footer>지월리 메밀향 · 청효 한우곰탕 소식판</footer></body></html>`;
 }
 
 export const html = (s, status = 200, headers = {}) => new Response(s, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...headers } });

@@ -4,7 +4,7 @@ import { BOARDS, boardById, riskyWords } from './boards.js';
 import { esc, slugify, paragraphs, shouldNoindex, kst, kstDate, postPath, summary, change } from './lib.js';
 import { adminEmail, sameOrigin, tokenOk, setting } from './auth.js';
 import { fetchDay, SOURCE_NAME } from './prices.js';
-import { QUEUE } from './queue.js';
+import { QUEUE, FIXES } from './queue.js';
 
 // 인증키: Worker 비밀값이 있으면 그것, 없으면 D1 settings(data_go_key). 화면·로그에는 나가지 않는다.
 async function withKey(env) {
@@ -142,7 +142,7 @@ async function feed(env, req) {
   const site = SITE(env, req);
   const rows = (await latest(env, null, 30)).filter((p) => !shouldNoindex(p));
   const items = rows.map((p) => `<item><title>${esc(p.title)}</title><link>${esc(site + postPath(p))}</link><guid>${esc(site + postPath(p))}</guid><pubDate>${new Date(p.publish_at).toUTCString()}</pubDate><description>${esc(summary(p.body, 200))}</description></item>`).join('');
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>청효 소식판</title><link>${esc(site)}/news/</link><description>청효 대표가 올리는 소식</description>${items}</channel></rss>`, { headers: { 'content-type': 'application/rss+xml; charset=utf-8' } });
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>청효 소식판</title><link>${esc(site)}/news/</link><description>지월리 메밀향과 청효 한우곰탕 소식</description>${items}</channel></rss>`, { headers: { 'content-type': 'application/rss+xml; charset=utf-8' } });
 }
 
 /** 새 글이 공개되면 네이버·빙에 바로 알림(IndexNow). 실제 도메인이 정해진 뒤에만 보낸다. */
@@ -309,6 +309,22 @@ export async function publishQueued(env, now = Date.now(), queue = QUEUE) {
   return { ok: true, id };
 }
 
+/** 이미 올라간 매일 글의 틀린 문장을 고친다. 글 번호는 올릴 때 적어 둔 settings queue:<날짜> 에서 찾는다. */
+export async function applyFixes(env, now = Date.now(), fixes = FIXES) {
+  const t = new Date(now).toISOString();
+  let changed = 0;
+  for (const f of fixes) {
+    const id = Number(await setting(env, `queue:${f.date}`));
+    if (!id) continue;
+    const p = await env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first();
+    if (!p || !p.body.includes(f.from)) continue;
+    await env.DB.prepare('UPDATE posts SET body=?, updated_at=? WHERE id=?').bind(p.body.replace(f.from, () => f.to), t, id).run();
+    await env.DB.prepare('INSERT INTO collect_log (at, ok, note) VALUES (?,?,?)').bind(t, 1, `${f.date} 글 문장 고침: ${id}`).run().catch(() => {});
+    changed++;
+  }
+  return changed;
+}
+
 /* ---------------- 고정 페이지에 끼울 최근 소식(작은 JSON) ---------------- */
 async function liveJson(env) {
   const posts = (await latest(env, null, 3)).map((p) => ({ title: p.title, url: postPath(p), board: boardById(p.board)?.name, at: p.publish_at }));
@@ -334,7 +350,7 @@ export default {
     return tagRobots(await route(req, env, ctx), env);
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(Promise.allSettled([collect(env), publishQueued(env)]));
+    ctx.waitUntil(Promise.allSettled([collect(env), publishQueued(env), applyFixes(env)]));
   },
 };
 
@@ -360,9 +376,9 @@ async function route(req, env, ctx) {
         const posts = await latest(env, null, 20);
         const price = await priceBlock(env), list = listHtml(posts);
         const empty = !price && !list;
-        const body = `${head('Journal', '브랜드 소식', '지월리 메밀향과 청효 한우곰탕 소식을 대표가 직접 올립니다.')}${boardTabs(shownBoards(st), '')}${empty ? emptyNote() : `${await weatherBlock(env)}${price}${list}`}`;
+        const body = `${head('Journal', '브랜드 소식', '지월리 메밀향과 청효 한우곰탕 매장 소식, 국물 노트, 한우 시세를 올립니다.')}${boardTabs(shownBoards(st), '')}${empty ? emptyNote() : `${await weatherBlock(env)}${price}${list}`}`;
         // 글도 시세도 없으면 검색에 내지 않는다(빈 쪽이 색인되지 않게)
-        return html(await bpage(env, { title: '브랜드 소식', description: '지월리 메밀향과 청효 한우곰탕 대표가 직접 올리는 매장 소식, 국물 노트, 한우 시세.', path: '/news/', canonical: `${SITE(env, req)}/news/`, noindex: empty, body }), 200, { 'cache-control': 'public, max-age=60' });
+        return html(await bpage(env, { title: '브랜드 소식', description: '지월리 메밀향과 청효 한우곰탕의 매장 소식, 국물 노트, 한우 시세.', path: '/news/', canonical: `${SITE(env, req)}/news/`, noindex: empty, body }), 200, { 'cache-control': 'public, max-age=60' });
       }
       const m = path.match(/^\/news\/([a-z]+)\/(?:(\d+)(?:-[^/]*)?\/?)?$/);
       if (m) {

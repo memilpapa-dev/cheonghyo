@@ -24,7 +24,7 @@ const num = s => (s === '' || s == null ? null : Number(String(s).replace(/,/g, 
 // KFIC 영양
 { const r = csv(read('kfic-nutrition-20261019.csv')); const h = r[0]; const ix = k => h.indexOf(k);
   const want = x => /^(들기름|참기름|막국수|꼬리곰탕|도가니탕)$/.test(x) || /^(메밀, 도정|메밀 국수|소 부산물, 꼬리|소고기, 한우, 양지|소고기, 한우\(1\+\+등급\), 양지|소고기, 한우\(3등급\), 양지|소고기, 한우\(1등급\), 양지|소고기, 한우\(1\+등급\), 양지|사골국)/.test(x);
-  const cols = { name: '식품명한글', kcal: '일반성분에너지', water: '일반성분수분', protein: '일반성분단백질', fat: '일반성분지질', carb: '일반성분탄수화물', ash: '일반성분회분' };
+  const cols = { name: '식품명한글', kcal: '일반성분에너지', water: '일반성분수분', protein: '일반성분단백질', fat: '일반성분지질', carb: '일반성분탄수화물', ash: '일반성분회분', mufa: '지방산총단일불포화', pufa: '지방산총다중불포화' };
   const rows = r.slice(1).filter(x => want(x[ix('식품명한글')])).map(x => Object.fromEntries(Object.entries(cols).map(([k, c]) => [k, k === 'name' ? x[ix(c)] : num(x[ix(c)])])));
   fs.writeFileSync(path.join(out, 'kfic.json'), JSON.stringify({ basis: '100g', rows })); console.log('kfic', rows.length); }
 // 식약처 음식 영양
