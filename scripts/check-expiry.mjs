@@ -4,7 +4,7 @@
 import { PAGES } from '../src/library/pages.mjs';
 import { source } from '../src/library/data.mjs';
 
-const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1] || d;
+const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').slice(k.length + 3).trim() || d;
 const today = arg('today', new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)); // 한국 날짜
 const warn = Number(arg('warn', 14));
 const badArg = process.argv.slice(2).some(a => !/^--(today|warn)=./.test(a));
