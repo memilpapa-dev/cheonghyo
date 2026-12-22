@@ -2,6 +2,9 @@
 // 얇은 쪽 관문(thin-gate.mjs)이 읽는 표시: data-page-type·data-relation·data-voice·data-tpl·data-public·data-source·data-checked
 import { esc } from '../lib.mjs';
 import { source } from './data.mjs';
+import { SITE, BRAND } from '../config.mjs';
+
+const MAP = `https://map.naver.com/p/search/${encodeURIComponent(BRAND.store.address)}`;
 
 export const TYPE_LABEL = { cut: '한우 부위', cmp: '부위 비교', nutrition: '국·탕 영양', recipe: '레시피', ingredient: '재료', buckwheat: '메밀·막국수' };
 const dateKo = d => { const [y, m, dd] = d.slice(0, 10).split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
@@ -45,6 +48,9 @@ const block = {
   public: (b, x) => `<section data-public><h2>${esc(x.h)}</h2>${x.html}</section>`,
 };
 
+// 첫 답 바로 아래 버튼 하나: 막국수·메밀·재료 쪽은 매장 길찾기, 나머지는 스마트스토어. 글자는 브랜드 쪽에서 쓰는 그대로.
+const go = P => { const store = P.voiceBrand === 'jiwolli' || P.type === 'buckwheat' || P.type === 'ingredient'; const [href, label] = store ? [MAP, '네이버 지도에서 길찾기'] : [SITE.shopUrl, '공식 스마트스토어']; return `<p class="go" data-tpl><a class="btn sub" href="${esc(href)}">${label}<i>↗</i></a></p>`; };
+
 export function renderPage(b, P, dates = null) {
   const body = P.blocks.map(x => { const k = Object.keys(x).find(k => block[k]); if (!k) throw new Error(`알 수 없는 조각 ${JSON.stringify(Object.keys(x))} in ${P.slug}`); return block[k](b, x); }).join('\n');
   const ids = [...new Set(P.sources)];
@@ -56,6 +62,7 @@ export function renderPage(b, P, dates = null) {
 <p class="crumb" data-tpl><a href="${b}/">홈</a> · <a href="${b}/library/">자료실</a> · ${esc(TYPE_LABEL[P.type])}</p>
 <h1 class="qh">${esc(P.title)}</h1>
 <p class="ans" data-answer>${inline(b, P.answer)}</p>
+${go(P)}
 ${body}
 <section data-voice class="voice"><h2>${voiceHead}</h2><p>${inline(b, P.voice)}</p></section>
 <section class="more2"><h2>함께 보면 좋은 쪽</h2><ul>${rel.map(r => `<li><a href="${b}/library/${r.slug}/">${esc(r.title)}</a></li>`).join('')}<li><a href="${P.voiceBrand === 'jiwolli' ? b + '/jiwolli/' : b + '/cheonghyo/'}">${P.voiceBrand === 'jiwolli' ? '지월리 메밀향 소개' : '청효 한우곰탕 소개'}</a></li></ul></section>

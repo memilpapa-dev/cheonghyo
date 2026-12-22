@@ -36,6 +36,7 @@ fs.mkdirSync(path.join(OUT, 'assets/brand'), { recursive: true });
 for (const f of ['tokens.css', 'brand.css']) fs.copyFileSync(path.join(ROOT, 'theme/brand', f), path.join(OUT, 'assets/brand', f));
 fs.copyFileSync(path.join(ROOT, 'static/brand.js'), path.join(OUT, 'assets/brand/brand.js'));
 fs.cpSync(path.join(ROOT, 'static/photos'), path.join(OUT, 'assets/photos'), { recursive: true });
+fs.cpSync(path.join(ROOT, 'static/media'), path.join(OUT, 'assets/media'), { recursive: true });
 write(path.join(OUT, 'robots.txt'), open ? `User-agent: *\nAllow: /\n\nSitemap: ${process.env.SITE_URL.replace(/\/$/, '')}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 if (open) {
   const u = process.env.SITE_URL.replace(/\/$/, '');
