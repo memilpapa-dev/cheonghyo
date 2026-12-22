@@ -16,6 +16,10 @@ const SUB = ['양지머리', '업진살', '앞치마살', '업진안살', '차�
 const subMax = SUB.reduce((a, b) => (b.r.fat > a.r.fat ? b : a)), subMin = SUB.reduce((a, b) => (b.r.fat < a.r.fat ? b : a));
 const ys = kfic('소고기, 한우, 양지, 생것'), yb = kfic('소고기, 한우, 양지, 삶은것'), yg = kfic('소고기, 한우, 양지, 구운것(팬)'), kt = kfic('소 부산물, 꼬리, 생것');
 const sumNote = rs => `표의 각 줄은 수분·단백질·지방·탄수화물·회분을 더하면 ${num(Math.min(...rs.map(sum)), 1)}~${num(Math.max(...rs.map(sum)), 1)}g이 되어 100g 기준 값으로 읽었습니다`;
+// 물의 몫만(또는 물과 지방의 몫을) 익힌 것에 맞췄을 때 생것의 100g당 값이 어떻게 되는지
+const onlyWater = (raw, ck) => { const k = (100 - ck.water) / (100 - raw.water); return { protein: raw.protein * k, fat: raw.fat * k }; };
+const waterFat = (raw, ck) => raw.protein * (100 - ck.water - ck.fat) / (100 - raw.water - raw.fat);
+const SY = { yield: 62.33, water: [65.43, 50.06], protein: [19.58, 28.30], fat: [8.49, 19.36], keep: 90.36 }; // ref-suyuk 표 1·2·4, 양지머리(육우 1등급)
 const soba = mfds('메밀소바')[0], mkOut = mfds('막국수').find(r => /외식/.test(r.origin)), mukOut = mfds('메밀묵국').find(r => /외식/.test(r.origin)), onm = mfds('메밀국수_온면')[0];
 
 export const pagesF = [
@@ -30,7 +34,7 @@ export const pagesF = [
     { h2: '지방이 늘면 수분이 줄어든다' },
     { p: `양지머리 1++ 등급은 3등급보다 지방이 ${n1(y1pp.fat - y3.fat)}g 많고, 수분은 ${n1(y3.water - y1pp.water)}g 적습니다. 업진살도 1++ 등급의 지방이 ${n1(u1pp.fat)}g, 3등급이 ${n1(u3.fat)}g으로 같은 방향입니다. 100g이라는 같은 무게 안에서 지방이 차지하는 몫이 커지면 수분의 몫이 줄어드는 모습이 표에서 그대로 보입니다.` },
     { p: `단백질은 반대로 움직였습니다. 양지머리는 3등급 ${n1(y3.protein)}g, 1등급 ${n1(y1.protein)}g, 1++ 등급 ${n1(y1pp.protein)}g으로 등급이 높을수록 조금씩 낮았습니다. 열량의 차이는 대부분 지방에서 옵니다. 양지머리 1++ 등급의 열량은 3등급의 약 ${(y1pp.kcal / y3.kcal).toFixed(1)}배입니다.` },
-    { p: '이 값은 날것 100g을 잰 일반 자료입니다. 같은 등급이라도 소마다, 부위를 자른 위치마다 숫자는 달라질 수 있고, 국에 넣어 끓이면 지방 일부가 국물로 빠져나갑니다.' },
+    { p: '이 값은 날것 100g을 잰 일반 자료입니다. 같은 등급이라도 소마다, 부위를 자른 위치마다 숫자는 달라질 수 있습니다.' },
   ],
   voice: `청효 한우곰탕은 1++ 등급 한우를 씁니다. 다만 청효의 원재료는 사골 40%, 꼬리 25%, 도가니 20%, 모둠뼈 15%의 뼈 네 가지이고, 이 쪽에서 본 양지는 그 목록에 없습니다. 그래서 이 표의 숫자를 청효 곰탕의 영양으로 옮겨 읽으면 안 됩니다. 청효의 원재료 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
@@ -50,19 +54,26 @@ export const pagesF = [
   voice: `청효 한우곰탕의 원재료 네 가지는 모두 뼈 부위이고 양지는 들어 있지 않습니다. 이 쪽의 양지 부위 숫자는 국거리나 수육용 고기를 고를 때 참고할 일반 자료로 읽어 주세요. 청효의 원재료 비율은 [[sagol|사골 쪽]]의 막대 그림에, 제품 소개는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
-  id: 'nut-yangji-cook', type: 'nutrition', slug: 'yangji-salmeun-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  id: 'nut-yangji-cook', type: 'nutrition', slug: 'yangji-salmeun-yeongyang', rel: 'direct', sources: [KF, OW], refs: ['ref-suyuk'], note: NOTE_KF,
   title: '양지를 삶으면 100g당 단백질이 왜 늘어날까요?',
-  answer: `식품 영양정보에서 한우 양지 100g의 단백질은 생것 ${n1(ys.protein)}g, 삶은것 ${n1(yb.protein)}g, 팬에 구운것 ${n1(yg.protein)}g입니다. 익히면서 수분이 ${n1(ys.water)}g에서 ${n1(yb.water)}g으로 빠지고, 남은 성분이 같은 100g 안에 더 많이 담기기 때문입니다.`,
+  answer: `삶은 고기는 무게가 줄어, 같은 100g에 단백질이 더 많이 담기기 때문입니다. 식품 영양정보에서 한우 양지 100g당 단백질은 생것 ${n1(ys.protein)}g, 삶은것 ${n1(yb.protein)}g입니다. 단백질이 새로 생긴 것은 아닙니다.`,
   related: ['yangji', 'yangji-deunggeup-yeongyang', 'yangji-sobuwi-yeongyang', 'kkorigomtang'],
   blocks: [
     { table: 1, caption: '한우 양지의 조리 상태별 100g당 영양 (식품 영양정보)', head: kHead, rows: [kRow('양지 생것', ys), kRow('양지 삶은것', yb), kRow('양지 구운것(팬)', yg)], source: KF, note: sumNote([ys, yb, yg]) },
     { g5: 1, label: '한우 양지 100g당 단백질 (g)', rows: [['삶은것', yb.protein, n1(yb.protein), true], ['구운것(팬)', yg.protein, n1(yg.protein), false], ['생것', ys.protein, n1(ys.protein), false]], source: KF, note: NOTE_KF },
-    { h2: '무게가 줄면 성분이 진해진다' },
-    { p: `삶은 양지는 생것보다 수분이 ${n1(ys.water - yb.water)}g 적고 단백질은 ${n1(yb.protein - ys.protein)}g 많습니다. 고기를 삶아도 단백질이 새로 생기지는 않습니다. 물이 빠져 같은 100g 안에 고기 성분이 더 많이 들어가니 숫자가 커진 것입니다. 지방은 생것 ${n1(ys.fat)}g에서 삶은것 ${n1(yb.fat)}g으로 오히려 줄었는데, 끓는 물에 지방 일부가 빠져나간 것으로 볼 수 있습니다.` },
-    { p: `팬에 구운 양지는 다릅니다. 수분은 ${n1(yg.water)}g으로 삶은것과 비슷하게 줄었지만 지방이 ${n1(yg.fat)}g으로 생것보다 많아졌고, 열량도 ${yg.kcal}kcal로 셋 가운데 가장 높습니다. 구울 때 빠진 기름이 팬에 남아도 고기 안의 지방은 물에 삶을 때만큼 빠져나가지 않았다는 뜻으로 읽을 수 있습니다.` },
-    { p: '그래서 영양 표를 읽을 때는 그 숫자가 날것 기준인지 익힌 것 기준인지를 먼저 봐야 합니다. 같은 양지라도 상태가 다르면 100g당 단백질이 두 배 가까이 달라집니다.' },
+    { h2: '생고기 100g을 삶으면 단백질은 얼마나 남을까요?' },
+    { p: `${n1(yb.protein)}g이 아닙니다. ${n1(yb.protein)}g은 삶은 뒤에 무게를 단 고기 100g의 값입니다. 생고기 100g은 삶으면 100g보다 가벼워집니다. 양지머리를 500g씩 나누어 삶고, 삶기 전과 뒤의 무게와 성분을 잰 2014년 연구가 있어 숫자를 옮겨 보았습니다. 논문 본문에는 육우 1등급이라고 적혀 있습니다.` },
+    { table: 1, caption: '육우 양지머리를 1시간 삶은 시험 (2014년 연구)', head: ['잰 것', '삶기 전', '삶은 뒤'], rows: [['무게', '100%', `${n1(SY.yield)}%`], ['100g당 수분', `${n1(SY.water[0])}g`, `${n1(SY.water[1])}g`], ['100g당 단백질', `${n1(SY.protein[0])}g`, `${n1(SY.protein[1])}g`], ['생고기 100g에서 나온 고기의 단백질(계산)', `${n1(SY.protein[0])}g`, `${n1(SY.protein[1] * SY.yield / 100)}g`]], source: 'ref-suyuk', note: '500g을 물 3,000mL에 넣고 95℃ 안팎에서 1시간 삶음. 마지막 줄은 삶은 뒤 무게와 100g당 단백질을 곱한 계산값' },
+    { p: `생고기 100g은 삶은 뒤 ${n1(SY.yield)}g이 됐습니다. 100g당 단백질은 ${n1(SY.protein[0])}g에서 ${n1(SY.protein[1])}g으로 커졌지만, 줄어든 무게를 곱하면 ${n1(SY.protein[1] * SY.yield / 100)}g입니다. 100g당 숫자는 커졌지만, 이 시험에서 고기에 남은 단백질은 생고기 때보다 조금 적었습니다. 논문은 고기에 남은 단백질을 약 ${num(SY.keep)}%로 적었습니다.` },
+    { h2: '물이 빠진 것만으로 설명될까요?' },
+    { p: `식품 영양정보의 한우 양지는 물만으로 다 설명되지 않습니다. 생고기에서 물만 빠져 수분이 ${n1(yb.water)}g이 됐다고 치고, 단백질이 몇 g이 되는지 계산해 보았습니다.` },
+    { table: 1, caption: '한우 양지 생것에서 물과 지방의 몫만 바꿔 본 계산 (100g당 g)', head: ['구분', '단백질', '지방'], rows: [['생것 (자료)', n1(ys.protein), n1(ys.fat)], ['물만 빠졌다고 친 계산', n1(onlyWater(ys, yb).protein), n1(onlyWater(ys, yb).fat)], ['지방의 몫까지 맞춘 계산', n1(waterFat(ys, yb)), n1(yb.fat)], ['삶은것 (자료)', n1(yb.protein), n1(yb.fat)]], source: KF, note: '가운데 두 줄은 생것의 값으로 우리가 계산한 숫자' },
+    { p: `물만 빠졌다면 단백질은 ${n1(onlyWater(ys, yb).protein)}g에 그쳐야 합니다. 그런데 자료의 삶은것은 ${n1(yb.protein)}g입니다. 삶은것은 100g 안에서 지방의 몫도 생것보다 작습니다. 이것까지 맞추면 ${n1(waterFat(ys, yb))}g으로 자료와 가까워집니다.` },
+    { p: `다만 생것과 삶은것이 같은 고깃덩이인지는 자료에 적혀 있지 않습니다. 앞에서 본 2014년 시험은 지방이 100g당 ${n1(SY.fat[0])}g에서 ${n1(SY.fat[1])}g으로 오히려 높게 나왔고, 연구진은 익힌 고기의 어느 자리를 떼어 쟀는지에 따른 오차를 생각해 볼 수 있다고 적었습니다. 그래서 삶을 때 지방이 얼마나 줄거나 느는지는 이 두 자료로 말할 수 없습니다.` },
+    { h2: '팬에 구우면 다를까요?' },
+    { p: `구운 양지의 단백질은 100g당 ${n1(yg.protein)}g으로 삶은것보다 적습니다. 수분은 ${n1(yg.water)}g으로 삶은것(${n1(yb.water)}g)과 비슷한데 지방이 ${n1(yg.fat)}g으로 더 많습니다. 열량도 구운것이 ${yg.kcal}kcal로 삶은것 ${yb.kcal}kcal보다 높습니다.` },
   ],
-  voice: `표에서 삶은 양지의 지방이 줄어든 만큼, 그 일부는 국물 쪽으로 옮겨 간 것으로 볼 수 있습니다. 청효 한우곰탕은 양지가 아니라 1++ 한우 뼈 네 가지를 무쇠 가마솥에 넣고 7시간씩 세 번 끓이는 국물입니다. 한 봉은 550g에 13,000원이며, 만드는 순서는 [[@cheonghyo|청효 한우곰탕 소개]]에서 볼 수 있습니다.`,
+  voice: `청효 한우곰탕의 원재료는 사골·꼬리·도가니·모둠뼈이고 양지는 들어 있지 않습니다. 그래서 이 쪽의 숫자는 청효 곰탕의 영양이 아닙니다. 뼈를 오래 끓이면 국물이 얼마나 진해지는지는 [[sagol|사골 쪽]]에 연구 자료로 정리했습니다.`,
 },
 {
   id: 'cmp-kkori-yangji-nut', type: 'cmp', slug: 'kkori-vs-yangji-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
