@@ -98,7 +98,7 @@ export const pagesF = [
     { p: `삶은 양지는 100g에 ${yb.kcal}kcal, 단백질 ${n1(yb.protein)}g, 지방 ${n1(yb.fat)}g입니다. 꼬리는 삶은 고기만 잰 값이 같은 자료에 없고, 국물 음식인 꼬리곰탕이 100g에 ${kkt.kcal}kcal로 올라 있습니다. 둘은 고기와 국이라 바로 견줄 수 없습니다. 양지는 [[yangji-salmeun-yeongyang|삶은 양지]] 쪽에, 꼬리는 [[kkorigomtang|꼬리곰탕]] 쪽에 따로 정리했습니다.` },
     { verdict: `이 두 줄로 보면 날것 100g의 열량과 지방은 꼬리와 양지가 거의 같고, 단백질은 양지가 조금 많습니다. 같은 무게를 사면 먹는 부분은 꼬리가 절반쯤입니다.` },
   ],
-  voice: `청효 한우곰탕 국물에서 꼬리는 25%로 사골 다음으로 큰 몫입니다. 이 표의 성분이 국물에 얼마나 옮겨 가는지 잰 자료가 이 자료실에 없어, 여기서 청효 곰탕의 영양을 말하지 않습니다. 원재료와 끓이는 방식은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+  voice: `청효 한우곰탕 국물에 쓰는 뼈 가운데 꼬리는 25%로 사골 다음으로 큰 몫입니다. 이 표의 성분이 국물에 얼마나 옮겨 가는지 잰 자료가 이 자료실에 없어, 여기서 청효 곰탕의 영양을 말하지 않습니다. 원재료와 끓이는 방식은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
   id: 'bw-soba', type: 'buckwheat', slug: 'memil-soba-mukguk', rel: 'direct', sources: [MF, KF, OW], refs: ['ref-oesik'], note: NOTE_GEN, voiceBrand: 'jiwolli',

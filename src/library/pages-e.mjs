@@ -77,7 +77,7 @@ export const pagesE = [
     { p: `값의 폭도 다릅니다. 사태는 최저 ${won(satae.all.min)}, 최고 ${won(satae.all.max)}으로 평균 근처에 모여 있었지만, 사골은 ${won(sagol.all.min)}에서 ${won(sagol.all.max)}까지 열 배가 넘게 벌어졌습니다. 뼈는 거래마다 값이 크게 다를 수 있다는 점이 숫자로 보입니다.` },
     { verdict: `${AUC_MONTH} 경락가로 사태는 사골의 약 ${Math.round(satae.all.avg / sagol.all.avg)}배였습니다. 등급에 따른 비율 차이는 비슷했지만, 금액으로는 사태 쪽이 훨씬 크게 움직였습니다.` },
   ],
-  voice: `청효 한우곰탕의 국물은 무쇠 가마솥에서 한 번에 7시간씩, 모두 세 번 끓여 얻습니다. 원재료에서 가장 큰 몫인 사골이 40%이고, 네 가지 재료 모두 1++ 한우입니다. 끓이는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+  voice: `청효 한우곰탕의 국물은 무쇠 가마솥에서 한 번에 7시간씩, 모두 세 번 끓여 얻습니다. 국물에 쓰는 뼈 가운데 사골이 40%로 가장 많고, 네 가지 뼈 모두 1++ 한우입니다. 끓이는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
   id: 'cmp-kkori-galbi', type: 'cmp', slug: 'kkori-vs-galbi', rel: 'direct', sources: [AU, OW],
