@@ -1,6 +1,8 @@
 // 매일 한 건 소식: 대기열 글의 형식·말 규칙과, 하루 한 번만 올라가는지 본다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { QUEUE } from '../src/queue.js';
 import { publishQueued } from '../src/index.js';
 import { boardById, riskyWords } from '../src/boards.js';
@@ -20,6 +22,14 @@ test('대기열: 날짜는 하나씩, 형식과 말 규칙을 지킨다', () => 
     for (const w of EXTRA) assert.ok(!(q.title + q.body).includes(w), `${q.date} 금지 말: ${w}`);
     assert.equal(shouldNoindex({ ...q, status: 'published', noindex: 0 }), false, `${q.date} 본문이 짧아 검색에서 빠짐`);
   }
+});
+
+// 검수와 대표 승인을 거친 글은 지문(sha256)을 남긴다. 한 글자라도 바꾸면 다시 검수·승인받고 지문을 새로 적어야 한다.
+const APPROVED = JSON.parse(readFileSync(new URL('./queue-approved.json', import.meta.url), 'utf8'));
+test('대기열: 2027-01-03부터의 글은 승인받은 본문과 똑같다', () => {
+  const sha = (q) => createHash('sha256').update(JSON.stringify([q.date, q.board, q.title, q.body])).digest('hex');
+  const now = Object.fromEntries(QUEUE.filter((q) => q.date >= '2027-01-03').map((q) => [q.date, sha(q)]));
+  assert.deepEqual(now, APPROVED);
 });
 
 function fakeDb() {
