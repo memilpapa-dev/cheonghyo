@@ -188,12 +188,12 @@
       "notes": "압착참기름·압착들기름 정의. 볶음은 나오지 않는다"
     },
     "ref-unit": {
-      "name": "축산물품질평가원 축산유통정보 「기간별 가격」 (소비자가격 단위)",
-      "url": "https://www.ekapepia.com/v3/price/consumer/periodPrice.do?boardInfoNo=&menuSn=40",
+      "name": "축산물품질평가원 축산유통정보 「지역별평균가격」 (소비자가격 단위)",
+      "url": "https://www.ekapepia.com/priceComparison/poducerPrice/retail/periodPrice.do?menuId=menu100236",
       "checked_at": "2026-12-22",
       "recheck_days": 365,
       "commercial_ok": null,
-      "notes": "단위 원/100g, 부위 5종(안심·등심·양지·갈비·설도)"
+      "notes": "단위 원/100g, 부위 5종(안심·등심·양지·갈비·설도), 등급 1++·1+·1"
     },
     "store-info": {
       "name": "지월리 메밀향 매장 정보 (주소·영업시간·휴무·전화·메뉴 가격)",
@@ -204,5 +204,5 @@
       "notes": "모든 쪽 머리·바닥과 지월리 쪽에 쓰임. 다시 확인은 대표만 할 수 있음"
     }
   },
-  "sources_note": " as_of=자료가 가리키는 시점, checked_at=받아서 확인한 날, 다음 확인일=checked_at+30일(§2.6)."
+  "sources_note": " as_of=자료가 가리키는 시점, checked_at=받아서 확인한 날, 다음 확인일=checked_at+30일(§2.6). recheck_days 가 있으면 그 날수(뜻풀이 근거 문서 ref-*는 365일)."
 }

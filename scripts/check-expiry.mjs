@@ -7,7 +7,9 @@ import { source } from '../src/library/data.mjs';
 const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1] || d;
 const today = arg('today', new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)); // 한국 날짜
 const warn = Number(arg('warn', 14));
-if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || Number.isNaN(Date.parse(today)) || !Number.isFinite(warn)) { console.error('날짜는 --today=YYYY-MM-DD, 알림 날수는 --warn=숫자 로 적습니다.'); process.exit(2); }
+const badArg = process.argv.slice(2).some(a => !/^--(today|warn)=./.test(a));
+const real = /^\d{4}-\d{2}-\d{2}$/.test(today) && !Number.isNaN(Date.parse(today)) && new Date(today).toISOString().slice(0, 10) === today;
+if (badArg || !real || !(warn >= 0)) { console.error('날짜는 --today=YYYY-MM-DD, 알림 날수는 --warn=숫자 로 적습니다.'); process.exit(2); }
 const day = 86400e3;
 
 // 자료 → 쓰는 쪽. 매장 정보와 대표 확인 사실은 브랜드 쪽에도 쓰인다.
