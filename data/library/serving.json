@@ -36,7 +36,8 @@
    "kcal": 580,
    "protein": 70,
    "fat": 30,
-   "sodium": 823
+   "sodium": 823,
+   "carb": 7
   },
   {
    "name": "도가니탕",
@@ -45,7 +46,8 @@
    "kcal": 573,
    "protein": 101,
    "fat": 17,
-   "sodium": 598
+   "sodium": 598,
+   "carb": 5
   },
   {
    "name": "꼬리곰탕",
@@ -54,7 +56,8 @@
    "kcal": 766,
    "protein": 102,
    "fat": 38,
-   "sodium": 766
+   "sodium": 766,
+   "carb": 5
   },
   {
    "name": "갈비탕",
@@ -63,7 +66,8 @@
    "kcal": 237,
    "protein": 27,
    "fat": 11,
-   "sodium": 1718
+   "sodium": 1718,
+   "carb": 8
   }
  ]
 }

@@ -213,6 +213,15 @@
       "commercial_ok": null,
       "notes": "전국 6개 권역에서 모은 외식 72개 음식의 대푯값. 1인분 중량이 적혀 있음. 식품 영양정보의 100g 값과 같은 측정으로 보여 서로 독립된 확인으로 쓰지 않는다"
     },
+    "ref-sobijawon-naengmyeon": {
+      "name": "한국소비자원 간편식 냉면 품질비교",
+      "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/80/selectInfoCmprDetail.do?infoId=A1080959",
+      "as_of": "2025-06-19",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "포장 냉면 물 5개·비빔 5개 제품. 1인분 평균 나트륨과 육수·비빔장·면이 차지하는 비율만 인용. 식당 냉면 값이 아님"
+    },
     "ref-suyuk": {
       "name": "이근종 외 「국내산 쇠고기 수육 및 육수의 영양소 잔존량에 관한 연구」 (한국지역사회생활과학회지)",
       "url": "https://koreascience.kr/article/JAKO201421154209510.pdf",

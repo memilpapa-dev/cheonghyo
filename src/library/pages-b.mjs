@@ -1,50 +1,54 @@
 // 영양 4쪽 + 재료 1쪽. 영양 수치는 식약처·식품산업클러스터진흥원 일반 자료이며 청효·지월리 제품 수치가 아니다.
-import { mfds, kfic, bowl, num } from './data.mjs';
+import { mfds, kfic, serving, bowl, num } from './data.mjs';
 const MF = 'mfds-food-nutrition', KF = 'kfic-nutrition', OW = 'cheonghyo-owner';
 const NOTE_GEN = '식약처 일반 음식 자료이며 청효·지월리 제품 수치가 아닙니다';
 const NOTE_KF = '식품 영양 일반 자료이며 청효·지월리 제품 수치가 아닙니다';
 const mrow = r => [r.name, r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출'), num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)];
 const mhead = ['음식', '측정 방식', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'];
-const g = mfds('곰탕', '100g'), g100 = mfds('곰탕', '100ml'), ug = mfds('곰탕_우거지'), sg = mfds('설렁탕', '100g')[0], sm = mfds('설렁탕', '100ml'), dg = mfds('도가니탕', '100g')[0];
+const g = mfds('곰탕', '100g'), sg = mfds('설렁탕', '100g')[0], sm = mfds('설렁탕', '100ml'), dg = mfds('도가니탕', '100g')[0];
 const kk = kfic('꼬리곰탕'), kd = kfic('도가니탕'), kt = kfic('소 부산물, 꼬리, 생것');
 const gh = g.find(r => /가정식/.test(r.origin)), go = g.find(r => /외식/.test(r.origin)); // 곰탕 100g 가정식·외식 분석값
-const gAll = [...g, ...g100];
-const kcalMin = Math.min(...g100.map(r => r.kcal)), kcalMax = Math.max(...g100.map(r => r.kcal)), naMin = Math.min(...g100.map(r => r.sodium)), naMax = Math.max(...g100.map(r => r.sodium));
-const how = r => r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출');
 // 100g·100mL 값에 자료에 적힌 전체 양을 곱한 한 그릇 줄
 const bowlRow = (label, r) => { const x = bowl(r); return [label, `${num(r.kcal)}kcal`, `${num(x.weight, x.weight % 1 ? 1 : 0)}${x.unit}`, `${num(x.kcal)}kcal`, `${num(x.sodium)}mg`]; };
 const bowlHead = unit => ['음식', `${unit}당 열량`, '적힌 양', '열량(계산)', '나트륨(계산)'];
 const NOTE_BOWL = "자료의 '식품중량' 칸에 적힌 양을 모두 먹는다고 보고 곱한 계산값. 자료가 이 양을 1인분이라고 밝힌 것은 아닙니다. 청효·지월리 제품 수치가 아닙니다";
 const okk = mfds('꼬리곰탕'), kkOut = okk.find(r => /외식/.test(r.origin)), kkIn = okk.find(r => /산업체/.test(r.origin)), kkDang = mfds('꼬리곰탕_당면')[0];
 const sgk = mfds('사골국', '100g')[0];
+const S4 = { kk: serving('꼬리곰탕'), gt: serving('곰탕'), dg: serving('도가니탕'), gb: serving('갈비탕') }; // 식당 음식 1인분
+const gb = mfds('갈비탕', '100g')[0];
 export const pagesB = [
 {
-  id: 'nut-4jong', type: 'nutrition', slug: 'gomtang-4jong', rel: 'direct', sources: [MF, OW], note: NOTE_GEN,
-  title: '곰탕·설렁탕·도가니탕, 100g당 열량과 나트륨은 어떻게 다를까요?',
-  answer: `식약처 자료에서 가정식을 분석한 값끼리 보면 100g당 곰탕 ${gh.kcal}kcal, 설렁탕 ${sg.kcal}kcal, 도가니탕 ${dg.kcal}kcal입니다. 같은 곰탕도 외식을 분석한 값은 ${go.kcal}kcal로 가정식의 두 배가 넘습니다.`,
+  id: 'nut-4jong', type: 'nutrition', slug: 'gomtang-4jong', rel: 'direct', sources: [MF, OW], refs: ['ref-oesik'], note: NOTE_GEN,
+  title: '곰탕·설렁탕·갈비탕·도가니탕·꼬리곰탕, 열량과 나트륨은 얼마나 다를까요?',
+  answer: `2012년 식당 음식 자료집의 1인분을 보면 열량은 꼬리곰탕 ${num(S4.kk.kcal)}kcal, 곰탕 ${num(S4.gt.kcal)}kcal, 도가니탕 ${num(S4.dg.kcal)}kcal, 갈비탕 ${num(S4.gb.kcal)}kcal입니다. 나트륨은 갈비탕이 ${num(S4.gb.sodium)}mg으로 가장 많습니다. 설렁탕은 자료집에 없고, 집 음식 분석값이 100g에 ${sg.kcal}kcal입니다.`,
   related: ['gomtang-beom', 'seolleongtang', 'kkorigomtang', 'sagol'],
   blocks: [
-    { p: '곰탕, 설렁탕, 도가니탕은 모두 소에서 나온 재료로 끓이는 국물 음식이라 한 그릇의 구성이 비슷해 보입니다. 하지만 식약처가 공개한 음식 영양 자료에서는 같은 이름의 음식도 가정식이냐 외식이냐에 따라 숫자가 꽤 다르게 나옵니다. 여기서는 기준량이 같은 100g 자료만 골라 나란히 놓았습니다.' },
-    { table: 1, caption: '곰탕 계열 국물 음식의 100g당 영양 (식약처 음식 영양 자료)', head: mhead, rows: [...g, ...ug, sg, dg].map(mrow), source: MF, note: NOTE_GEN },
-    { g5: 1, label: '100g당 나트륨 (mg)', rows: [...g, ...ug, sg, dg].sort((a, b) => b.sodium - a.sodium).map(r => [`${r.name}·${/분석/.test(r.origin) && /가정/.test(r.origin) ? '가정식' : '외식'}`, r.sodium, num(r.sodium), false]), source: MF, note: '막대는 가장 높은 값 기준' },
-    { p: `나트륨을 가정식끼리 보면 곰탕 ${gh.sodium}mg, 설렁탕 ${sg.sodium}mg, 도가니탕 ${dg.sodium}mg입니다. 가장 높은 값은 외식 곰탕의 ${go.sodium}mg인데, 가정식과는 조건이 달라 음식끼리의 차이로 읽을 수는 없습니다. 또 이 값은 국물 100g에 들어 있는 양이며, 한 그릇을 먹을 때의 양은 그릇 크기와 국물을 얼마나 먹느냐에 따라 달라집니다.` },
-    { p: '표의 어느 줄도 청효 한우곰탕이나 지월리 메밀향 메뉴를 직접 잰 값이 아닙니다. 같은 이름의 음식이라도 레시피와 재료의 양이 다르면 숫자가 달라지므로, 이 표는 곰탕 계열 국물이 대략 어느 범위에 있는지를 가늠하는 참고 자료로만 쓰는 것이 알맞습니다.' },
+    { table: 1, caption: '식당 곰탕류 1인분 (외식 영양성분 자료집, 2012년)', head: ['음식', '1인분', '에너지(kcal)', '나트륨(mg)', '단백질(g)', '지방(g)'], rows: Object.values(S4).map(r => [r.name, `${r.weight}g`, num(r.kcal), num(r.sodium), num(r.protein), num(r.fat)]), source: 'ref-oesik', note: '전국에서 모은 식당 음식을 분석한 대푯값' },
+    { p: `갈비탕은 열량이 가장 낮은데 나트륨은 가장 많습니다. 곰탕의 약 ${num(S4.gb.sodium / S4.gt.sodium, 1)}배입니다. 까닭은 자료에서 찾지 못했습니다. 소금을 넣기 전에 쟀는지 넣은 뒤에 쟀는지도 확인하지 못했습니다. 어느 탕이든 상에서 소금을 더 넣으면 그만큼 나트륨이 늘어납니다.` },
+    { h2: '집에서 끓인 음식도 순서가 같을까요?' },
+    { table: 1, caption: '집 음식을 직접 분석한 값 (식약처 자료, 100g당)', head: ['음식', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [gb, dg, gh, sg].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF, note: '음식마다 한 줄뿐이라 집마다 다를 수 있음. 꼬리곰탕은 직접 분석한 줄이 없음' },
+    { p: `열량 순서는 다릅니다. 집 음식은 갈비탕이 100g에 ${gb.kcal}kcal로 가장 높고 곰탕과 설렁탕이 ${gh.kcal}kcal로 가장 낮습니다. 식당 자료를 100g으로 나누면 곰탕이 약 ${num(Math.round(S4.gt.kcal / S4.gt.weight * 100))}kcal, 갈비탕이 약 ${num(Math.round(S4.gb.kcal / S4.gb.weight * 100))}kcal로 거꾸로입니다. 나트륨은 두 자료 모두 갈비탕이 가장 많습니다. 음식 이름만으로 어느 탕이 가볍다고 정하기 어려운 까닭입니다. 고기와 건더기를 얼마나 담아 쟀는지는 두 자료 모두에서 확인하지 못했습니다.` },
+    { p: `같은 곰탕도 차이가 큽니다. 식약처 자료의 식당 곰탕은 100g에 ${go.kcal}kcal, 나트륨 ${go.sodium}mg으로 집 곰탕(${gh.kcal}kcal, ${gh.sodium}mg)보다 열량은 약 ${num(go.kcal / gh.kcal, 1)}배, 나트륨은 약 ${num(go.sodium / gh.sodium, 1)}배입니다. 곰탕 한 그릇만 따로 보시려면 [[gomtang-beom|곰탕 한 그릇의 열량과 나트륨]]에 정리해 두었습니다.` },
   ],
   voice: '청효 한우곰탕의 영양성분 수치는 이 사이트에 싣지 않습니다. 위 표는 식약처가 공개한 일반 음식 자료이고 청효·지월리 제품 수치가 아닙니다. 청효가 직접 확인해 알려 드릴 수 있는 것은 원재료 비율(사골 40, 꼬리 25, 도가니 20, 모둠뼈 15%)과 조미료·추출물·분말을 넣지 않는다는 점입니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
 },
 {
-  id: 'nut-range', type: 'nutrition', slug: 'gomtang-beom', rel: 'direct', sources: [MF, OW], note: NOTE_GEN,
-  title: '곰탕 한 그릇 영양, 왜 자료마다 값이 다를까요?',
-  answer: `식약처 자료에서 곰탕의 100mL당 열량은 ${kcalMin}~${kcalMax}kcal, 나트륨은 ${naMin}~${naMax}mg으로 갈립니다. 네 값 모두 급식이나 외식의 재료량으로 계산한 것이라, 재료를 얼마나 잡았느냐에 따라 달라집니다.`,
+  id: 'nut-range', type: 'nutrition', slug: 'gomtang-beom', rel: 'direct', sources: [MF, OW], refs: ['ref-oesik'], note: NOTE_GEN,
+  title: '곰탕 한 그릇의 열량과 나트륨은 얼마나 될까요?',
+  answer: `2012년 식당 음식 자료집에는 곰탕 1인분이 ${S4.gt.weight}g에 ${S4.gt.kcal}kcal, 나트륨 ${S4.gt.sodium}mg으로 적혀 있습니다. 100g으로 나누면 약 ${Math.round(S4.gt.kcal / 7)}kcal입니다. 식약처 음식 자료에서 직접 분석한 곰탕은 100g에 식당 ${go.kcal}kcal, 집 ${gh.kcal}kcal로 더 낮습니다.`,
   related: ['gomtang-4jong', 'seolleongtang', 'kkorigomtang', 'yangji-vs-sagol'],
   blocks: [
-    { p: `식약처 통합식품영양성분정보에는 곰탕이 한 줄이 아니라 여러 줄로 올라 있습니다. 급식 현장(초등학교, 중·고등학교, 산업체)의 재료량으로 계산한 값과 외식 식당 곰탕을 분석한 값, 가정식 레시피를 분석한 값이 따로 있기 때문입니다. 이 중 100mL 기준 4줄만 봐도 열량은 ${kcalMin}kcal에서 ${kcalMax}kcal까지, 나트륨은 ${naMin}mg에서 ${naMax}mg까지 벌어집니다.` },
-    { table: 1, caption: '곰탕의 측정 방식별 영양 (식약처 음식 영양 자료, 기준량 구분)', head: ['측정 방식', '기준량', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: gAll.map(r => [r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출'), r.basis, num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF, note: '100g 기준과 100mL 기준은 서로 직접 비교할 수 없음' },
-    { g5: 1, label: '곰탕 100mL당 열량 (kcal), 급식·외식 산출값', rows: [...g100].sort((a, b) => b.kcal - a.kcal).map(r => [r.origin.replace(/\(.*$/, ''), r.kcal, num(r.kcal), false]), source: MF },
-    { p: `가장 높은 값은 산업체 급식 산출값(${kcalMax}kcal)이고 가장 낮은 값은 외식 산출값(${kcalMin}kcal)으로, 같은 이름의 곰탕에서 약 ${(kcalMax / kcalMin).toFixed(1)}배 차이가 납니다. 산출값은 레시피의 재료량을 계산해 얻은 숫자라 실제로 끓인 국물의 농도와 다를 수 있고, 분석값은 가정식과 외식이 한 줄씩뿐이라 대표성에 한계가 있습니다. 그래서 하나의 숫자로 곰탕을 말하기보다 범위로 이해하는 편이 정직합니다.` },
-    { p: '기준량의 단위에도 주의가 필요합니다. 100g 기준과 100mL 기준은 국물의 밀도가 달라 같은 숫자라도 같은 양이 아닙니다. 이 쪽의 표는 두 기준을 한 표에 두되 기준량 칸으로 구분했고, 서로 크기를 견주는 일은 같은 기준량 안에서만 하는 것이 맞습니다.' },
+    { p: `이 1인분에는 단백질 ${S4.gt.protein}g, 지방 ${S4.gt.fat}g, 탄수화물 ${S4.gt.carb}g이 들어 있습니다. 탄수화물이 이만큼 적어 밥은 빼고 잰 값으로 보입니다. 밥을 말아 드시면 밥의 열량이 더해집니다. 소금을 넣기 전에 쟀는지는 자료에서 확인하지 못했습니다.` },
+    { h2: '다른 자료의 곰탕은 얼마일까요?' },
+    { table: 1, caption: '직접 분석한 곰탕 (100g당, 자료별)', head: ['자료', '에너지(kcal)', '단백질(g)', '지방(g)', '탄수화물(g)', '나트륨(mg)'], rows: [['식당 곰탕 (2012년 자료집, 100g으로 나눔)', num(Math.round(S4.gt.kcal / 7)), num(S4.gt.protein / 7, 1), num(S4.gt.fat / 7, 1), num(S4.gt.carb / 7, 1), num(Math.round(S4.gt.sodium / 7))], ...[['식당 곰탕 (식약처 음식 자료)', go], ['집 곰탕 (식약처 음식 자료)', gh]].map(([n, r]) => [n, num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.carb, 1), num(r.sodium)])], source: MF, note: '첫 줄은 「외식 영양성분 자료집」 1인분 값을 100g으로 나눈 계산값' },
+    { p: `같은 100g인데 열량이 ${gh.kcal}kcal에서 ${Math.round(S4.gt.kcal / 7)}kcal까지 벌어집니다. 식약처 자료의 식당 곰탕이 집 곰탕보다 높은 것은 탄수화물 몫이 가장 크고 단백질이 그다음입니다. 2012년 자료집의 곰탕은 단백질과 지방이 가장 많습니다. 무엇을 얼마나 담아 쟀는지는 자료에서 확인하지 못했습니다. 나트륨은 ${Math.round(S4.gt.sodium / 7)}mg에서 ${go.sodium}mg까지이고, 열량이 높다고 나트륨도 높지는 않습니다.` },
+    { h2: '적힌 양을 다 먹는다면' },
+    { table: 1, caption: '식약처 음식 자료의 곰탕, 적힌 양을 곱한 값', head: ['음식', '적힌 양', '열량(계산)', '나트륨(계산)'], rows: [go, gh].map(r => { const x = bowl(r); return [/외식/.test(r.origin) ? '식당 곰탕' : '집 곰탕', `${num(x.weight)}${x.unit}`, `${num(x.kcal)}kcal`, `${num(x.sodium)}mg`]; }), source: MF, note: NOTE_BOWL },
+    { p: `앞의 자료집과 달리 이 자료에 적힌 양은 1인분이라고 되어 있지 않아, 곱한 값은 참고로만 보시면 됩니다. 급식과 외식의 재료량으로 계산만 한 줄도 네 개 있는데, 직접 잰 값이 아니어서 이 쪽에서는 뺐습니다.` },
+    { h2: '내가 먹는 곰탕은 어떻게 어림할까요?' },
+    { p: '포장 곰탕은 봉지에 영양성분 표시가 있으면 그 숫자가 가장 정확합니다. 1봉 기준인지 100g 기준인지 확인하고, 100g 기준이면 먹는 양만큼 곱하면 됩니다. 식당 곰탕은 표시가 없으면 정확히 알기 어렵습니다. 국물을 남기거나 소금을 덜 넣으면 나트륨은 줄어듭니다.' },
   ],
-  voice: '곰탕의 숫자가 자료마다 다르다는 것은 청효 한우곰탕의 숫자도 한 번의 측정으로 단정하기 어렵다는 뜻입니다. 청효는 무쇠 가마솥에서 7시간씩 세 번, 21시간을 끓이고 식혀서 굳은 기름을 걷어 내는 과정을 직접 합니다. 그 과정의 결과를 수치로 확인한 자료가 아직 없어서 이 사이트에는 제품의 영양성분을 싣지 않았습니다. 만드는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에서 볼 수 있습니다.',
+  voice: '청효는 무쇠 가마솥에서 7시간씩 세 번, 21시간을 끓이고 식혀서 굳은 기름을 걷어 내는 과정을 직접 합니다. 그 과정의 결과를 수치로 확인한 자료가 아직 없어서 이 사이트에는 제품의 영양성분을 싣지 않았습니다. 만드는 과정은 [[@cheonghyo|청효 한우곰탕 소개]]에서 볼 수 있습니다.',
 },
 {
   id: 'nut-seolleong', type: 'nutrition', slug: 'seolleongtang', rel: 'direct', sources: [MF, OW], refs: ['ref-seolleong', 'ref-gomguk'], note: NOTE_GEN,
