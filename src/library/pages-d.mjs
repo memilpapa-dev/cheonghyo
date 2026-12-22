@@ -21,7 +21,7 @@ export const pagesD = [
   id: 'cmp-ujok-sagol', type: 'cmp', slug: 'ujok-vs-sagol', rel: 'direct', sources: [AU, OW],
   title: '우족과 사골, 경락 시장에서는 어느 쪽이 더 비쌀까요?',
   answer: `${AUC_MONTH} 한우 경락 평균가는 우족이 kg당 ${won(ujok.all.avg)}, 사골이 ${won(sagol.all.avg)}으로 우족이 약 ${x1(ujok.all.avg, sagol.all.avg)}배였습니다. 등급에 따른 값 차이는 우족 쪽이 훨씬 작았습니다.`,
-  related: ['sagol', 'kkori-vs-ujok', 'jappyeo-vs-sagol', 'buwi-gyeongrakga'],
+  related: ['sagol', 'kkori-vs-ujok', 'jappyeo-vs-sagol', 'buwi-gyeongrakga', 'ujok-vs-jappyeo'],
   blocks: [
     { g4: 1, label: `우족과 사골의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '우족', b: '사골', source: AU, rows: g4rows(ujok, sagol) },
     { table: 1, caption: `우족과 사골의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('우족', ujok.all, '사골', sagol.all), source: AU, note: NOTE_HEAD },
@@ -37,7 +37,7 @@ export const pagesD = [
   id: 'cmp-jappyeo-sagol', type: 'cmp', slug: 'jappyeo-vs-sagol', rel: 'direct', sources: [AU, OW],
   title: '잡뼈와 사골은 값과 등급 차이가 어떻게 다를까요?',
   answer: `${AUC_MONTH} 경락 평균가는 사골 kg당 ${won(sagol.all.avg)}, 잡뼈 ${won(jab.all.avg)}으로 사골이 약 ${pct(sagol.all.avg, jab.all.avg)}% 높았습니다. 1++와 1등급의 값 차이는 잡뼈가 ${gap(jab)}%로 사골 ${gap(sagol)}%보다 컸습니다.`,
-  related: ['sagol', 'ujok-vs-sagol', 'grade-gap', 'buwi-gyeongrakga'],
+  related: ['sagol', 'ujok-vs-sagol', 'grade-gap', 'buwi-gyeongrakga', 'ujok-vs-jappyeo', 'kkori-vs-jappyeo'],
   blocks: [
     { g4: 1, label: `잡뼈와 사골의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '잡뼈', b: '사골', source: AU, rows: g4rows(jab, sagol) },
     { table: 1, caption: `잡뼈와 사골의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('잡뼈', jab.all, '사골', sagol.all), source: AU, note: NOTE_HEAD },
@@ -53,7 +53,7 @@ export const pagesD = [
   id: 'cmp-satae-yangji', type: 'cmp', slug: 'satae-vs-yangji', rel: 'direct', sources: [AU, OW],
   title: '사태와 양지, 국거리 고기는 값이 얼마나 차이 날까요?',
   answer: `${AUC_MONTH} 경락 평균가는 양지가 kg당 ${won(yangji.all.avg)}, 사태가 ${won(satae.all.avg)}으로 양지가 약 ${x1(yangji.all.avg, satae.all.avg)}배였습니다. 거래 두수는 양지가 약 ${x1(yangji.all.heads, satae.all.heads)}배 많았습니다.`,
-  related: ['yangji', 'galbi-vs-satae', 'yangji-vs-sagol', 'buwi-gyeongrakga'],
+  related: ['yangji', 'galbi-vs-satae', 'yangji-vs-sagol', 'buwi-gyeongrakga', 'satae-vs-sagol', 'galbi-vs-yangji'],
   blocks: [
     { g4: 1, label: `사태와 양지의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '사태', b: '양지', source: AU, rows: g4rows(satae, yangji) },
     { table: 1, caption: `사태와 양지의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('사태', satae.all, '양지', yangji.all), source: AU, note: NOTE_HEAD },
@@ -70,7 +70,7 @@ export const pagesD = [
   id: 'cmp-galbi-satae', type: 'cmp', slug: 'galbi-vs-satae', rel: 'direct', sources: [AU, OW],
   title: '갈비와 사태는 kg당 값이 비슷한데, 무엇이 다를까요?',
   answer: `${AUC_MONTH} 경락 평균가는 갈비 kg당 ${won(galbi.all.avg)}, 사태 ${won(satae.all.avg)}으로 차이가 ${Math.abs(pct(galbi.all.avg, satae.all.avg))}% 남짓이었습니다. 대신 거래 규모는 갈비가 훨씬 컸습니다.`,
-  related: ['satae-vs-yangji', 'buwi-gyeongrakga', 'grade-gap', 'yangji'],
+  related: ['satae-vs-yangji', 'buwi-gyeongrakga', 'grade-gap', 'yangji', 'kkori-vs-galbi'],
   blocks: [
     { g4: 1, label: `갈비와 사태의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '갈비', b: '사태', source: AU, rows: g4rows(galbi, satae) },
     { table: 1, caption: `갈비와 사태의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('갈비', galbi.all, '사태', satae.all), source: AU, note: NOTE_HEAD },
@@ -86,7 +86,7 @@ export const pagesD = [
   id: 'cmp-kkori-ujok', type: 'cmp', slug: 'kkori-vs-ujok', rel: 'direct', sources: [AU, OW],
   title: '꼬리와 우족, 뼈 부위 가운데 어느 쪽이 더 비쌀까요?',
   answer: `${AUC_MONTH} 경락 평균가는 꼬리 kg당 ${won(kkori.all.avg)}, 우족 ${won(ujok.all.avg)}으로 꼬리가 약 ${x1(kkori.all.avg, ujok.all.avg)}배였습니다. 1++와 1등급의 차이는 꼬리 ${gap(kkori)}%, 우족 ${gap(ujok)}%였습니다.`,
-  related: ['kkori', 'ujok-vs-sagol', 'kkori-vs-sagol', 'kkorigomtang'],
+  related: ['kkori', 'ujok-vs-sagol', 'kkori-vs-sagol', 'kkorigomtang', 'kkori-vs-jappyeo'],
   blocks: [
     { g4: 1, label: `꼬리와 우족의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '꼬리', b: '우족', source: AU, rows: g4rows(kkori, ujok) },
     { table: 1, caption: `꼬리와 우족의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('꼬리', kkori.all, '우족', ujok.all), source: AU, note: NOTE_HEAD },

@@ -14,7 +14,7 @@ export const pagesA = [
   id: 'cut-sagol', type: 'cut', slug: 'sagol', rel: 'direct', sources: [AU, OW], refs: ['ref-sagol', 'ref-tteokguk'],
   title: '사골은 소의 어느 부위이고, 곰탕에서 어떤 몫을 할까요?',
   answer: '사골은 소의 앞다리와 뒷다리 뼈로, 곰탕과 설렁탕의 재료로 널리 쓰입니다. 청효 한우곰탕에서는 원재료의 40%를 차지합니다.',
-  related: ['kkori', 'kkori-vs-sagol', 'buwi-gyeongrakga', 'gomtang-4jong'],
+  related: ['kkori', 'kkori-vs-sagol', 'buwi-gyeongrakga', 'gomtang-4jong', 'satae-vs-sagol', 'amso-geose-ppyeo'],
   blocks: [
     { map: 1, label: '사골의 위치', on: [0, 2], names: [['앞다리 뼈'], [], ['뒷다리 뼈']], cap: '앞다리 뼈는 앞사골, 뒷다리 뼈는 뒷사골이라고 부릅니다. 소 한 마리에 모두 8개입니다. (축산물등급판정소 자료)' },
     { h2: '경락 시장에서 본 사골' },
@@ -30,7 +30,7 @@ export const pagesA = [
   id: 'cut-kkori', type: 'cut', slug: 'kkori', rel: 'direct', sources: [AU, OW], refs: ['ref-gomguk'],
   title: '꼬리는 어떤 부위이고, 사골과는 무엇이 다를까요?',
   answer: '꼬리는 말 그대로 소의 꼬리입니다. 다리뼈인 사골과 달리 뼈에 살이 붙어 있습니다. 청효 한우곰탕에서는 원재료의 25%를 차지합니다.',
-  related: ['sagol', 'kkori-vs-sagol', 'kkorigomtang', 'buwi-gyeongrakga'],
+  related: ['sagol', 'kkori-vs-sagol', 'kkorigomtang', 'buwi-gyeongrakga', 'kkori-vs-yangji-yeongyang', 'kkori-vs-galbi'],
   blocks: [
     { map: 1, label: '꼬리의 위치', on: [2], names: [[], [], ['꼬리']], cap: '꼬리는 소의 맨 뒤쪽입니다.' },
     { h2: '경락 시장에서 본 꼬리' },
@@ -45,7 +45,7 @@ export const pagesA = [
   id: 'cut-yangji', type: 'cut', slug: 'yangji', rel: 'direct', sources: [AU, CO, OW], refs: ['ref-cuts', 'ref-uses', 'ref-yangji', 'ref-tteok', 'ref-unit'],
   title: '양지는 어떤 부위이고, 곰탕에 넣는 고기로 왜 많이 쓰일까요?',
   answer: '양지는 소의 앞가슴에서 배 아래쪽까지 걸친 살코기입니다. 오래 끓이면 국물이 진해져 탕거리로 쓰입니다.',
-  related: ['yangji-vs-sagol', 'yangji-vs-kkori', 'yangji-haejangguk', 'buwi-gyeongrakga'],
+  related: ['yangji-vs-sagol', 'yangji-vs-kkori', 'yangji-haejangguk', 'buwi-gyeongrakga', 'galbi-vs-yangji', 'sobija-gagyeok-heureum'],
   blocks: [
     { map: 1, label: '양지의 위치', on: [0, 1], names: [['앞가슴'], ['배 아래쪽'], []], cap: '양지에는 양지머리, 차돌박이, 업진살, 업진안살, 치마살, 앞치마살 등이 들어갑니다. (농사로 자료)' },
     { h2: '경락과 소비자 시장의 양지' },
@@ -61,7 +61,7 @@ export const pagesA = [
   id: 'cut-prices', type: 'cut', slug: 'buwi-gyeongrakga', rel: 'direct', sources: [AU, OW], refs: ['ref-cuts', 'ref-uses', 'ref-sagol', 'ref-gomguk', 'ref-seolleong'],
   title: '한우 15개 부위, 경락가는 얼마나 차이 날까요?',
   answer: `경락 시장에서 가장 비싼 부위와 가장 싼 뼈 부위는 약 ${Math.round(auc('특수부위').avg / auc('잡뼈').avg)}배 차이가 납니다. 곰탕에 쓰는 사골·꼬리는 아래쪽에 있습니다.`,
-  related: ['sagol', 'kkori', 'yangji', 'grade-gap'],
+  related: ['sagol', 'kkori', 'yangji', 'grade-gap', 'moksim-vs-apdari', 'udun-vs-seoldo', 'amso-geose-gogi'],
   blocks: [
     { map: 1, label: '대분할 부위의 위치', on: [0, 1, 2], names: [['목심', '앞다리', '양지', '사태'], ['등심', '채끝', '안심', '갈비', '양지'], ['우둔', '설도', '사태']], cap: '농사로의 부위 설명을 크게 세 칸으로 나눈 그림입니다. 양지는 앞가슴에서 배까지, 사태는 앞다리와 뒷다리에 걸쳐 있어 두 칸에 적었습니다. 뼈 부위(사골·우족·꼬리·잡뼈)는 뺐습니다.' },
     (() => { const parts = ['특수부위', '안심', '채끝', '등심', '양지', '앞다리', '우둔', '목심', '설도', '사태', '갈비', '꼬리', '우족', '사골', '잡뼈'].map(p => [p, auc(p).avg]).sort((a, b) => b[1] - a[1]);
@@ -106,7 +106,7 @@ export const pagesA = [
   id: 'cmp-yangji-kkori', type: 'cmp', slug: 'yangji-vs-kkori', rel: 'direct', sources: [AU, OW],
   title: '양지와 꼬리, 곰탕에 넣는 두 재료는 값과 성격이 어떻게 다를까요?',
   answer: `경락 평균가는 양지가 kg당 ${won(yangji.avg)}, 꼬리가 ${won(kkori.avg)}으로 양지가 약 ${(yangji.avg / kkori.avg).toFixed(0)}배입니다. 하지만 꼬리가 뼈와 살을 함께 내놓는 재료라는 점이 값 비교를 어렵게 만듭니다.`,
-  related: ['yangji', 'kkori', 'yangji-vs-sagol', 'kkori-vs-sagol'],
+  related: ['yangji', 'kkori', 'yangji-vs-sagol', 'kkori-vs-sagol', 'kkori-vs-yangji-yeongyang'],
   blocks: [
     { g4: 1, label: `양지와 꼬리, 등급별 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '양지', b: '꼬리', source: AU, rows: [['1++ 등급', y1.avg, k1.avg, num(y1.avg), num(k1.avg)], ['1등급', y3.avg, k3.avg, num(y3.avg), num(k3.avg)], ['전체 등급', yangji.avg, kkori.avg, num(yangji.avg), num(kkori.avg)]] },
     { table: 1, caption: '양지와 꼬리의 경락 거래 요약', head: ['구분', '양지', '꼬리', '큰 쪽'], rows: [['평균가(원/kg)', num(yangji.avg), num(kkori.avg), '양지'], ['경락 두수', `${num(yangji.heads)}두`, `${num(kkori.heads)}두`, '양지'], ['최고가(원/kg)', num(yangji.max), num(kkori.max), '양지'], ['최저가(원/kg)', num(yangji.min), num(kkori.min), '꼬리']], source: AU },
@@ -120,7 +120,7 @@ export const pagesA = [
   id: 'cmp-grade', type: 'cmp', slug: 'grade-gap', rel: 'direct', sources: [AU, OW],
   title: '1++ 등급과 1등급, 국물 부위는 값이 얼마나 다를까요?',
   answer: `${AUC_MONTH} 경락가에서 1++는 1등급보다 사골 약 ${gap('사골')}%, 꼬리 약 ${gap('꼬리')}%, 양지 약 ${gap('양지')}% 높게 거래됐습니다. 구이용은 부위마다 달라 안심은 약 ${gap('안심')}%, 등심은 약 ${gap('등심')}%, 채끝은 약 ${gap('채끝')}%였습니다.`,
-  related: ['sagol', 'yangji', 'buwi-gyeongrakga', 'yangji-vs-kkori'],
+  related: ['sagol', 'yangji', 'buwi-gyeongrakga', 'yangji-vs-kkori', 'udun-vs-seoldo', 'sobija-gagyeok-heureum'],
   blocks: [
     { g4: 1, label: `1++ 등급과 1등급의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '1++ 등급', b: '1등급', source: AU, rows: [['사골', s1.avg, s3.avg, num(s1.avg), num(s3.avg)], ['꼬리', k1.avg, k3.avg, num(k1.avg), num(k3.avg)], ['양지', y1.avg, y3.avg, num(y1.avg), num(y3.avg)], ['안심', auc('안심', '1++').avg, auc('안심', '1').avg, num(auc('안심', '1++').avg), num(auc('안심', '1').avg)]] },
     { table: 1, caption: '1++ 등급이 1등급보다 높은 정도', head: ['부위', '1++ 평균(원/kg)', '1등급 평균(원/kg)', '1++가 높은 정도'], rows: ['사골', '꼬리', '우족', '잡뼈', '양지', '안심', '등심', '채끝'].map(p => [p, num(auc(p, '1++').avg), num(auc(p, '1').avg), `${gap(p)}%`]), source: AU, note: '안심·등심·채끝은 구이용 비교. 1등급은 거래가 적어(사골 39두, 안심 40두) 참고용' },

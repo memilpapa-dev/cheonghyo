@@ -50,7 +50,7 @@ export const pagesE = [
   id: 'cmp-galbi-yangji', type: 'cmp', slug: 'galbi-vs-yangji', rel: 'direct', sources: [AU, OW],
   title: '갈비와 양지, 거래 금액은 비슷한데 무엇이 다를까요?',
   answer: `${AUC_MONTH} 경락 평균가는 양지 kg당 ${won(yangji.all.avg)}, 갈비 ${won(galbi.all.avg)}으로 양지가 약 ${x1(yangji.all.avg, galbi.all.avg)}배였습니다. 거꾸로 거래 무게는 갈비가 약 ${x1(galbi.all.weight, yangji.all.weight)}배여서, 한 달 거래 금액은 둘이 거의 같았습니다.`,
-  related: ['yangji', 'galbi-vs-satae', 'satae-vs-yangji', 'buwi-gyeongrakga'],
+  related: ['yangji', 'galbi-vs-satae', 'satae-vs-yangji', 'buwi-gyeongrakga', 'moksim-vs-apdari'],
   blocks: [
     { g4: 1, label: `갈비와 양지의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '갈비', b: '양지', source: AU, rows: g4rows(galbi, yangji) },
     { table: 1, caption: `갈비와 양지의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('갈비', galbi.all, '양지', yangji.all), source: AU, note: NOTE },
@@ -67,7 +67,7 @@ export const pagesE = [
   id: 'cmp-satae-sagol', type: 'cmp', slug: 'satae-vs-sagol', rel: 'direct', sources: [AU, OW],
   title: '사태와 사골, 고기와 뼈는 kg당 값이 몇 배나 차이 날까요?',
   answer: `${AUC_MONTH} 경락 평균가는 사태 kg당 ${won(satae.all.avg)}, 사골 ${won(sagol.all.avg)}으로 사태가 약 ${Math.round(satae.all.avg / sagol.all.avg)}배였습니다. 거래 두수는 거의 같았지만 거래 금액은 사태가 약 ${x1(satae.all.amount, sagol.all.amount)}배였습니다.`,
-  related: ['sagol', 'satae-vs-yangji', 'yangji-vs-sagol', 'grade-gap'],
+  related: ['sagol', 'satae-vs-yangji', 'yangji-vs-sagol', 'grade-gap', 'amso-geose-gogi'],
   blocks: [
     { g4: 1, label: `사태와 사골의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '사태', b: '사골', source: AU, rows: g4rows(satae, sagol) },
     { table: 1, caption: `사태와 사골의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('사태', satae.all, '사골', sagol.all), source: AU, note: NOTE },

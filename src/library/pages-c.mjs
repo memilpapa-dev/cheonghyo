@@ -73,7 +73,7 @@ export const pagesC = [
   id: 'bw-vs-naeng', type: 'buckwheat', slug: 'makguksu-vs-naengmyeon', rel: 'direct', sources: [MF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
   title: '막국수와 냉면, 한 그릇 열량과 나트륨은 얼마나 다를까요?',
   answer: `외식 기준 100mL당 열량은 비빔막국수 ${bmk[0].kcal}kcal, 비빔냉면 ${bnm.kcal}kcal로 막국수 쪽이 조금 높고, 나트륨은 비빔막국수 ${bmk[0].sodium}mg, 비빔냉면 ${bnm.sodium}mg으로 막국수 쪽이 ${Math.round((bmk[0].sodium / bnm.sodium - 1) * 100)}% 높습니다.`,
-  related: ['makguksu-ilingbun', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-4jong'],
+  related: ['makguksu-ilingbun', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-4jong', 'memil-soba-mukguk'],
   blocks: [
     { g4: 1, label: '막국수와 냉면, 외식 산출값 100mL당 비교', a: '막국수', b: '냉면', source: MF, rows: [['비빔 열량 (kcal)', bmk[0].kcal, bnm.kcal, num(bmk[0].kcal), num(bnm.kcal)], ['비빔 나트륨 (mg)', bmk[0].sodium, bnm.sodium, num(bmk[0].sodium), num(bnm.sodium)], ['막국수·물냉면 열량 (kcal)', mkOut.kcal, mul.kcal, num(mkOut.kcal), num(mul.kcal)], ['막국수·물냉면 나트륨 (mg)', mkOut.sodium, mul.sodium, num(mkOut.sodium), num(mul.sodium)]] },
     { table: 1, caption: '막국수와 냉면의 외식 산출값 (식약처 음식 영양 자료, 100mL 기준)', head: ['음식', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [bmk[0], bnm, mkOut, mul].map(r => [r.name, num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF },
@@ -86,7 +86,7 @@ export const pagesC = [
   id: 'bw-grain', type: 'buckwheat', slug: 'memil-gongjeong', rel: 'direct', sources: [KF, OW], note: NOTE_KF, voiceBrand: 'jiwolli',
   title: '메밀이 가루가 되고 국수가 되고 삶기면, 영양은 어떻게 바뀔까요?',
   answer: `100g 기준으로 메밀 도정 생것은 ${mg('메밀, 도정, 생것').kcal}kcal이고, 삶은 메밀국수는 ${mg('메밀 국수, 생것, 삶은것').kcal}kcal로 3분의 1 수준입니다. 가장 큰 이유는 삶는 동안 수분이 늘기 때문입니다.`,
-  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'gomtang-beom'],
+  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'gomtang-beom', 'memil-soba-mukguk'],
   blocks: [
     { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '지방(g)'], rows: grains.map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.fat, 1)]), source: KF, note: NOTE_KF },
     { g5: 1, label: '메밀 형태별 100g당 열량 (kcal)', rows: [...grains].sort((a, b) => b.kcal - a.kcal).map(r => [r.name.replace('메밀 국수', '국수').replace('메밀, 도정', '도정'), r.kcal, num(r.kcal), /삶은것/.test(r.name)]), source: KF, note: '굵은 막대는 삶은 것' },
