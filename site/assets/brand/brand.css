@@ -211,6 +211,7 @@ article>figure,article>.tbl,article>.zones{max-width:var(--w-max)}
 .go{margin:var(--s-4) 0 0;max-width:var(--w-letter)}
 .notes{margin:0 0 var(--s-5);padding-left:var(--s-5);font-size:var(--fs-ui);line-height:var(--lh-ui);color:var(--mud)}
 .go .btn{max-width:var(--w-prose)}
+#price .tbl td{text-align:right}
 .photos video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--cream)}
 .crumb{margin:0 0 var(--s-5);font-size:var(--fs-sm);color:var(--mud)}
 .crumb a{display:inline-flex;align-items:center;min-height:var(--tap-pc)}

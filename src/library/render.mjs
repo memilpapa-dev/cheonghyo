@@ -49,7 +49,7 @@ const block = {
 };
 
 // 첫 답 바로 아래 버튼 하나: 막국수·메밀·재료 쪽은 매장 길찾기, 나머지는 스마트스토어. 글자는 브랜드 쪽에서 쓰는 그대로.
-const go = P => { const store = P.voiceBrand === 'jiwolli' || P.type === 'buckwheat' || P.type === 'ingredient'; const [href, label] = store ? [MAP, '네이버 지도에서 길찾기'] : [SITE.shopUrl, '공식 스마트스토어']; return `<p class="go" data-tpl><a class="btn sub" href="${esc(href)}">${label}<i>↗</i></a></p>`; };
+const go = P => { const store = !['satae-vs-yangji', 'galbi-vs-yangji'].includes(P.slug) && (P.voiceBrand === 'jiwolli' || P.type === 'buckwheat' || P.type === 'ingredient'); const [href, label] = store ? [MAP, '지월리 메밀향 길찾기'] : [SITE.shopUrl, '공식 스마트스토어']; return `<p class="go" data-tpl><a class="btn sub" href="${esc(href)}">${label}<i>↗</i></a></p>`; };
 
 export function renderPage(b, P, dates = null) {
   const body = P.blocks.map(x => { const k = Object.keys(x).find(k => block[k]); if (!k) throw new Error(`알 수 없는 조각 ${JSON.stringify(Object.keys(x))} in ${P.slug}`); return block[k](b, x); }).join('\n');
