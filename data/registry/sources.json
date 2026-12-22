@@ -203,6 +203,69 @@
       "as_of": "네이버 플레이스 캡처 4장 + 대표 확정",
       "notes": "모든 쪽 머리·바닥과 지월리 쪽에 쓰임. 다시 확인은 대표만 할 수 있음",
       "check_note": "2026-12-22 대표가 확인 카드에서 \"그대로예요\" 선택(영업시간·휴무·전화·메뉴 가격)"
+    },
+    "ref-matsungbun": {
+      "name": "조은자·정은정 「조리조건에 따른 양지머리와 사골곰국의 맛성분 변화」 (한국식품조리과학회지)",
+      "url": "https://koreascience.kr/article/JAKO199911921858337.do",
+      "as_of": "1999년 12월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "한우 암소. 초록만 확인. 글루탐산 양지 8.73(침지·저온 6시간)·사골 2.49(구움·고온 6시간), IMP 양지 38.37(데침·저온 5시간)·사골 1.55(구움·고온 6시간) mg%"
+    },
+    "ref-chuchul": {
+      "name": "김진형 외 「한우 성숙도와 추출횟수가 사골용출액의 화학적 특성에 미치는 영향」 (한국축산식품학회지)",
+      "url": "https://koreascience.kr/article/JAKO200706414514187.page",
+      "as_of": "2007년 12월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "초록만 확인. 최대 4회 추출. 탁도·명도 1·2차 증가, 3·4차 감소"
+    },
+    "ref-gwanneung": {
+      "name": "김진형 외 「한우 성숙도와 추출횟수가 사골용출액의 관능 특성에 미치는 영향」 (한국축산식품학회지)",
+      "url": "https://koreascience.kr/article/JAKO200817154058700.page?lang=ko",
+      "as_of": "2008년 3월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "초록만 확인. 2차 이후 백색도·향·맛·전체기호도 감소"
+    },
+    "ref-sangap": {
+      "name": "문상하 외 「상압과 가압조건에서 제조한 소뼈 용출액의 이화학 및 관능 특성」 (한국식품과학회지)",
+      "url": "https://koreascience.kr/article/JAKO201502151148027.pdf",
+      "as_of": "2015년 12월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "거세 한우 사골5:잡뼈3:마구리2, 물 2배. 상압 고형분 0.24/0.42/0.80/1.55/2.50%, 투명도 점수 3.20/2.81/2.01/1.63/1.28 (1·2·4·6·12시간)"
+    },
+    "ref-deulgireum": {
+      "name": "농촌진흥청 보도자료 「들기름, 냉장 보관해야 신선하고 안전」",
+      "url": "https://rda.go.kr/board/board.do?boardId=farmprmninfo&currPage=1&dataNo=100000727650&mode=updateCnt&prgId=day_farmprmninfoEntry&searchEDate=&searchSDate=",
+      "as_of": "2016년 11월 21일",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "25℃ 20주부터 산가·과산화물가 급증, 4℃ 40주까지 변화 없음. 건강 문장은 쓰지 않는다"
+    },
+    "ref-makguksu": {
+      "name": "한국민족문화대백과사전 「막국수」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017500",
+      "as_of": "확인일 기준 공개본",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "메밀가루 익반죽, 김칫국물, 밤참"
+    },
+    "ref-naengmyeon": {
+      "name": "한국민족문화대백과사전 「냉면」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0012595",
+      "as_of": "확인일 기준 공개본",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "메밀가루에 녹말을 약간 섞은 압착형 국수, 고기 국물·동치미"
     }
   },
   "sources_note": " as_of=자료가 가리키는 시점, checked_at=받아서 확인한 날, 다음 확인일=checked_at+30일(§2.6). recheck_days 가 있으면 그 날수(뜻풀이 근거 문서 ref-*는 365일)."

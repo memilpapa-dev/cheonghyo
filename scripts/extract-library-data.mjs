@@ -23,15 +23,15 @@ const num = s => (s === '' || s == null ? null : Number(String(s).replace(/,/g, 
   fs.writeFileSync(path.join(out, 'consumer.json'), JSON.stringify({ months, rows: r.slice(1).map(x => ({ part: x[0], grade: x[1], v: x.slice(2).map(num).reverse() })) })); console.log('consumer', r.length - 1, months); }
 // KFIC 영양
 { const r = csv(read('kfic-nutrition-20261019.csv')); const h = r[0]; const ix = k => h.indexOf(k);
-  const want = x => /^(들기름|참기름|막국수|꼬리곰탕|도가니탕)$/.test(x) || /^(메밀, 도정|메밀 국수|소 부산물, 꼬리|소고기, 한우, 양지|소고기, 한우\(1\+\+등급\), 양지|소고기, 한우\(3등급\), 양지|소고기, 한우\(1등급\), 양지|소고기, 한우\(1\+등급\), 양지|사골국)/.test(x);
-  const cols = { name: '식품명한글', kcal: '일반성분에너지', water: '일반성분수분', protein: '일반성분단백질', fat: '일반성분지질', carb: '일반성분탄수화물', ash: '일반성분회분', mufa: '지방산총단일불포화', pufa: '지방산총다중불포화' };
+  const want = x => /^(들기름|참기름|막국수|꼬리곰탕|도가니탕|잡뼈국물|우족국물, 중량3배물|들깨, 말린것|참깨, 흰깨, 볶은것)$/.test(x) || /^(메밀, 도정|메밀 국수|소 부산물, 꼬리|소고기, 한우, 양지|소고기, 한우\(1\+\+등급\), 양지|소고기, 한우\(3등급\), 양지|소고기, 한우\(1등급\), 양지|소고기, 한우\(1\+등급\), 양지|사골국)/.test(x);
+  const cols = { name: '식품명한글', kcal: '일반성분에너지', water: '일반성분수분', protein: '일반성분단백질', fat: '일반성분지질', carb: '일반성분탄수화물', ash: '일반성분회분', sfa: '지방산총포화', mufa: '지방산총단일불포화', pufa: '지방산총다중불포화' };
   const rows = r.slice(1).filter(x => want(x[ix('식품명한글')])).map(x => Object.fromEntries(Object.entries(cols).map(([k, c]) => [k, k === 'name' ? x[ix(c)] : num(x[ix(c)])])));
   fs.writeFileSync(path.join(out, 'kfic.json'), JSON.stringify({ basis: '100g', rows })); console.log('kfic', rows.length); }
 // 식약처 음식 영양
 { const r = csv(read('mfds-food-nutrition.csv')); const h = r[0]; const ix = k => h.indexOf(k);
-  const want = n => /^(곰탕|설렁탕|꼬리곰탕|도가니탕|곰탕_우거지|막국수|비빔막국수|국수_막국수|국수_쟁반막국수|물냉면|비빔냉면|메밀묵국|메밀소바|메밀국수_온면)$/.test(n);
-  const cols = { name: '식품명', basis: '영양성분함량기준량', kcal: '에너지(kcal)', water: '수분(g)', protein: '단백질(g)', fat: '지방(g)', carb: '탄수화물(g)', sodium: '나트륨(mg)', origin: '식품기원명', cat: '식품대분류명' };
-  const rows = r.slice(1).filter(x => want(x[ix('식품명')])).map(x => Object.fromEntries(Object.entries(cols).map(([k, c]) => [k, ['name', 'basis', 'origin', 'cat'].includes(k) ? x[ix(c)] : num(x[ix(c)])])));
+  const want = n => /^(곰탕|설렁탕|꼬리곰탕|도가니탕|곰탕_우거지|막국수|비빔막국수|국수_막국수|국수_쟁반막국수|물냉면|비빔냉면|메밀묵국|메밀소바|메밀국수_온면|사골국|수육_소고기_꼬리|꼬리곰탕_당면|냉면_물냉면|냉면_비빔냉면)$/.test(n);
+  const cols = { name: '식품명', basis: '영양성분함량기준량', kcal: '에너지(kcal)', water: '수분(g)', protein: '단백질(g)', fat: '지방(g)', carb: '탄수화물(g)', sodium: '나트륨(mg)', origin: '식품기원명', cat: '식품대분류명', weight: '식품중량' }; // weight: 자료에 적힌 음식 전체 양(g 또는 mL)
+  const rows = r.slice(1).filter(x => want(x[ix('식품명')])).map(x => Object.fromEntries(Object.entries(cols).map(([k, c]) => [k, ['name', 'basis', 'origin', 'cat'].includes(k) ? x[ix(c)] : num(k === 'weight' ? x[ix(c)].replace(/\s*(g|ml)$/i, '') : x[ix(c)])])));
   fs.writeFileSync(path.join(out, 'mfds.json'), JSON.stringify({ rows })); console.log('mfds', rows.length, [...new Set(rows.map(x => x.origin))]); }
 // 레시피
 { const all = JSON.parse(fs.readFileSync(path.resolve(out, '..', 'source/cookrcp01.json'), 'utf8')).rows; const names = ['양지해장국', '인삼갈비탕', '맑은육개장'];
