@@ -23,10 +23,10 @@ export const pagesB = [
   related: ['gomtang-beom', 'seolleongtang', 'kkorigomtang', 'sagol'],
   blocks: [
     { table: 1, caption: '식당 곰탕류 1인분 (외식 영양성분 자료집, 2012년)', head: ['음식', '1인분', '에너지(kcal)', '나트륨(mg)', '단백질(g)', '지방(g)'], rows: Object.values(S4).map(r => [r.name, `${r.weight}g`, num(r.kcal), num(r.sodium), num(r.protein), num(r.fat)]), source: 'ref-oesik', note: '전국에서 모은 식당 음식을 분석한 대푯값' },
-    { p: `갈비탕은 열량이 가장 낮은데 나트륨은 가장 많습니다. 곰탕의 약 ${num(S4.gb.sodium / S4.gt.sodium, 1)}배입니다. 까닭은 자료에서 찾지 못했습니다. 소금을 넣기 전에 쟀는지 넣은 뒤에 쟀는지도 확인하지 못했습니다. 어느 탕이든 상에서 소금을 더 넣으면 그만큼 나트륨이 늘어납니다.` },
+    { p: `갈비탕은 열량이 가장 낮은데 나트륨은 가장 많습니다. 곰탕의 약 ${num(S4.gb.sodium / S4.gt.sodium, 1)}배입니다. 까닭은 자료에서 찾지 못했습니다. 소금을 넣기 전에 쟀는지 넣은 뒤에 쟀는지도 확인하지 못했습니다. 어느 탕이든 상에서 소금을 더 넣으면 그만큼 나트륨이 늘어납니다. 네 탕 모두 탄수화물이 ${Math.min(...Object.values(S4).map(r => r.carb))}~${Math.max(...Object.values(S4).map(r => r.carb))}g뿐이라 밥은 빼고 잰 값으로 보입니다.` },
     { h2: '집에서 끓인 음식도 순서가 같을까요?' },
     { table: 1, caption: '집 음식을 직접 분석한 값 (식약처 자료, 100g당)', head: ['음식', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [gb, dg, gh, sg].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF, note: '음식마다 한 줄뿐이라 집마다 다를 수 있음. 꼬리곰탕은 직접 분석한 줄이 없음' },
-    { p: `열량 순서는 다릅니다. 집 음식은 갈비탕이 100g에 ${gb.kcal}kcal로 가장 높고 곰탕과 설렁탕이 ${gh.kcal}kcal로 가장 낮습니다. 식당 자료를 100g으로 나누면 곰탕이 약 ${num(Math.round(S4.gt.kcal / S4.gt.weight * 100))}kcal, 갈비탕이 약 ${num(Math.round(S4.gb.kcal / S4.gb.weight * 100))}kcal로 거꾸로입니다. 나트륨은 두 자료 모두 갈비탕이 가장 많습니다. 음식 이름만으로 어느 탕이 가볍다고 정하기 어려운 까닭입니다. 고기와 건더기를 얼마나 담아 쟀는지는 두 자료 모두에서 확인하지 못했습니다.` },
+    { p: `열량 순서는 다릅니다. 집 음식은 갈비탕이 100g에 ${gb.kcal}kcal로 가장 높고 곰탕과 설렁탕이 ${gh.kcal}kcal로 가장 낮습니다. 식당 자료를 100g으로 나누면 곰탕이 약 ${num(Math.round(S4.gt.kcal / S4.gt.weight * 100))}kcal, 갈비탕이 약 ${num(Math.round(S4.gb.kcal / S4.gb.weight * 100))}kcal로 거꾸로입니다. 그래서 음식 이름만으로 어느 탕이 가볍다고 정하기 어렵습니다. 다만 나트륨은 두 자료 모두 갈비탕이 가장 많습니다. 고기와 건더기를 얼마나 담아 쟀는지는 두 자료 모두에서 확인하지 못했습니다.` },
     { p: `같은 곰탕도 차이가 큽니다. 식약처 자료의 식당 곰탕은 100g에 ${go.kcal}kcal, 나트륨 ${go.sodium}mg으로 집 곰탕(${gh.kcal}kcal, ${gh.sodium}mg)보다 열량은 약 ${num(go.kcal / gh.kcal, 1)}배, 나트륨은 약 ${num(go.sodium / gh.sodium, 1)}배입니다. 곰탕 한 그릇만 따로 보시려면 [[gomtang-beom|곰탕 한 그릇의 열량과 나트륨]]에 정리해 두었습니다.` },
   ],
   voice: '청효 한우곰탕의 영양성분 수치는 이 사이트에 싣지 않습니다. 위 표는 식약처가 공개한 일반 음식 자료이고 청효·지월리 제품 수치가 아닙니다. 청효가 직접 확인해 알려 드릴 수 있는 것은 원재료 비율(사골 40, 꼬리 25, 도가니 20, 모둠뼈 15%)과 조미료·추출물·분말을 넣지 않는다는 점입니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',

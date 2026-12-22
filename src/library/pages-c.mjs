@@ -99,7 +99,7 @@ export const pagesC = [
 {
   id: 'bw-grain', type: 'buckwheat', slug: 'memil-gongjeong', rel: 'direct', sources: [KF, OW], note: NOTE_KF, voiceBrand: 'jiwolli',
   title: '메밀이 가루가 되고 국수가 되고 삶기면, 영양은 어떻게 바뀔까요?',
-  answer: `식품 영양정보에서 100g당 열량은 메밀 알곡(도정) ${GR.g.kcal}kcal, 생면 ${GR.n.kcal}kcal, 삶은 면 ${GR.nb.kcal}kcal입니다. 삶은 면이 낮은 것은 대부분 물이 더 많기 때문입니다. 나트륨은 생면 ${GR.n.sodium}mg, 삶은 면 ${GR.nb.sodium}mg으로 열 배 넘게 차이가 납니다.`,
+  answer: `식품 영양정보에서 100g당 열량은 껍질을 벗긴 메밀 알곡 ${GR.g.kcal}kcal, 가루 ${GR.f.kcal}kcal, 생면 ${GR.n.kcal}kcal, 삶은 면 ${GR.nb.kcal}kcal입니다. 삶은 면이 낮은 것은 대부분 물이 더 많기 때문입니다. 나트륨은 생면 ${GR.n.sodium}mg, 삶은 면 ${GR.nb.sodium}mg으로 열 배 넘게 차이가 납니다.`,
   related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'memil-soba-mukguk'],
   blocks: [
     { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '나트륨(mg)'], rows: grains.map(r => [r.name.replace('메밀, 도정, 생것', '메밀 알곡(도정)').replace('메밀, 도정, 가루', '메밀가루(도정)').replace('메밀 국수, 생것, 삶은것', '생면을 삶은 것').replace('메밀 국수, 말린것, 삶은것', '말린 면을 삶은 것').replace('메밀 국수, 생것', '메밀 생면').replace('메밀 국수, 말린것', '메밀 말린 면'), num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.sodium)]), source: KF, note: NOTE_KF },
@@ -109,7 +109,7 @@ export const pagesC = [
     { p: `물만으로는 이만큼 낮아지지 않습니다. 생면은 100g에 ${GR.n.sodium}mg, 삶은 면은 ${GR.nb.sodium}mg입니다. 물만 늘었다고 치면 ${num(Math.round(wet(GR.n, GR.nb, 'sodium')))}mg쯤이어야 합니다. 말린 면도 ${GR.d.sodium}mg에서 ${Math.round(wet(GR.d, GR.db, 'sodium'))}mg쯤이어야 하는데 표에는 ${GR.db.sodium}mg입니다. 삶는 물에 녹아 나왔을 수 있지만, 삶은 물을 잰 값이 이 자료에 없어 확인할 수는 없습니다.` },
     { h2: '단백질도 물 때문에 달라질까요?' },
     { p: `삶을 때 낮아지는 것은 대부분 물로 설명됩니다. 물만 늘었다고 치면 생면은 ${num(wet(GR.n, GR.nb, 'protein'), 1)}g, 말린 면은 ${num(wet(GR.d, GR.db, 'protein'), 1)}g이 되는데, 표의 삶은 면은 ${num(GR.nb.protein, 1)}g과 ${num(GR.db.protein, 1)}g입니다. 하지만 생면과 말린 면의 차이는 물만으로 설명되지 않습니다. 물을 빼고 100g으로 계산하면 알곡 ${dryP(GR.g)}g, 말린 면 ${dryP(GR.d)}g, 생면 ${dryP(GR.n)}g입니다. 국수에 메밀가루가 얼마나 들어갔는지는 이 자료에 적혀 있지 않아 왜 다른지는 알 수 없습니다.` },
-    { p: `식당에서 드시는 막국수의 면은 표에서 삶은 면에 가깝습니다. 여기에 국물과 양념이 더해진 한 그릇의 값은 [[makguksu-ilingbun|막국수 한 그릇의 열량과 나트륨]]에 있습니다.` },
+    { p: `막국수에는 삶은 면이 들어갑니다. 여기에 국물과 양념이 더해진 한 그릇의 값은 [[makguksu-ilingbun|막국수 한 그릇의 열량과 나트륨]]에 있습니다.` },
   ],
   voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표는 일반 메밀과 메밀국수의 값이며, 이 매장의 면을 잰 값이 아닙니다. 매장 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
 },
