@@ -1,0 +1,69 @@
+{
+ "source": "ref-oesik",
+ "note": "외식 영양성분 자료집(2012년 2월) 1인분 값. kfic = 같은 음식의 식품 영양정보 이름(100g 값 × 1인분 중량이 서로 맞는지 check-library-data.py 가 본다)",
+ "rows": [
+  {
+   "name": "막국수",
+   "kfic": "막국수",
+   "weight": 550,
+   "kcal": 600,
+   "protein": 21,
+   "fat": 6,
+   "sodium": 1503
+  },
+  {
+   "name": "물냉면",
+   "kfic": "냉면, 물냉면",
+   "weight": 800,
+   "kcal": 552,
+   "protein": 16,
+   "fat": 4.1,
+   "sodium": 2618
+  },
+  {
+   "name": "비빔냉면",
+   "kfic": "냉면, 비빔냉면",
+   "weight": 550,
+   "kcal": 623,
+   "protein": 20,
+   "fat": 6,
+   "sodium": 1664
+  },
+  {
+   "name": "곰탕",
+   "kfic": "곰탕",
+   "weight": 700,
+   "kcal": 580,
+   "protein": 70,
+   "fat": 30,
+   "sodium": 823
+  },
+  {
+   "name": "도가니탕",
+   "kfic": "도가니탕",
+   "weight": 800,
+   "kcal": 573,
+   "protein": 101,
+   "fat": 17,
+   "sodium": 598
+  },
+  {
+   "name": "꼬리곰탕",
+   "kfic": "꼬리곰탕",
+   "weight": 700,
+   "kcal": 766,
+   "protein": 102,
+   "fat": 38,
+   "sodium": 766
+  },
+  {
+   "name": "갈비탕",
+   "kfic": "갈비탕",
+   "weight": 600,
+   "kcal": 237,
+   "protein": 27,
+   "fat": 11,
+   "sodium": 1718
+  }
+ ]
+}

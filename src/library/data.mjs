@@ -28,5 +28,8 @@ export function kfic(name) { const r = K.rows.find(x => x.name === name); if (!r
 export function mfds(name, basis) { return M.rows.filter(x => x.name === name && (!basis || x.basis === basis)); }
 // 자료에 적힌 '식품중량'을 모두 먹는다고 보고 곱한 값(100g·100mL 기준값 × 중량)
 export const bowl = r => ({ weight: r.weight, unit: r.basis.replace('100', '').replace('ml', 'mL'), kcal: r.kcal * r.weight / 100, sodium: r.sodium * r.weight / 100 });
+// 식당 음식 1인분 (2012년 외식 영양성분 자료집). 식약처 통합자료의 '식품중량'과 달리 1인분이라고 적힌 값이다
+const S = J('serving.json');
+export const serving = name => { const r = S.rows.find(x => x.name === name); if (!r) throw new Error(`1인분 자료 없음: ${name}`); return r; };
 export const recipe = name => { const r = R.rows.find(x => x.name === name); if (!r) throw new Error(`레시피 없음: ${name}`); return r; };
 export const SHOP = 'https://mkt.shopping.naver.com/link/6ae5aab7948a054a699bdf99';

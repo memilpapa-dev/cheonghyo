@@ -50,6 +50,12 @@ for r in json.loads((ROOT / 'data/library/mfds.json').read_text())['rows']:
         bad.append(f'{key}: 원본에 없음')
         continue
     check(' '.join(key), r, mfds[key], MFDS, bad, notes)
+for r in json.loads((ROOT / 'data/library/serving.json').read_text())['rows']:  # 1인분 값: 원본 PDF 대신 식품 영양정보 100g 값으로 맞춘다
+    n += 1
+    for k in ('kcal', 'sodium'):
+        want = value(kfic[r['kfic']][KFIC[k]]) * r['weight'] / 100
+        if abs(want - r[k]) > max(4, r[k] * 0.015):
+            bad.append(f"1인분 {r['name']} {k}: 100g 값으로 계산하면 {want:.0f}, 적힌 값 {r[k]}")
 print(f'자료 {n}줄 · 틀림 {len(bad)} · 글자 칸 {len(notes)}')
 print('\n'.join(bad + notes))
 sys.exit(1 if bad else 0)

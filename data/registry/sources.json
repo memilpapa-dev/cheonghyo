@@ -204,6 +204,15 @@
       "notes": "모든 쪽 머리·바닥과 지월리 쪽에 쓰임. 다시 확인은 대표만 할 수 있음",
       "check_note": "2026-12-22 대표가 확인 카드에서 \"그대로예요\" 선택(영업시간·휴무·전화·메뉴 가격)"
     },
+    "ref-oesik": {
+      "name": "식품의약품안전청 「외식 영양성분 자료집」 (식당 음식 1인분)",
+      "url": "https://www.foodsafetykorea.go.kr/upload/mkisna/2012.pdf",
+      "as_of": "2012년 2월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "전국 6개 권역에서 모은 외식 72개 음식의 대푯값. 1인분 중량이 적혀 있음. 식품 영양정보의 100g 값과 같은 측정으로 보여 서로 독립된 확인으로 쓰지 않는다"
+    },
     "ref-suyuk": {
       "name": "이근종 외 「국내산 쇠고기 수육 및 육수의 영양소 잔존량에 관한 연구」 (한국지역사회생활과학회지)",
       "url": "https://koreascience.kr/article/JAKO201421154209510.pdf",

@@ -2,7 +2,7 @@
 // 영양 수치는 식품산업클러스터진흥원 식품 영양정보와 식약처 음식 영양 자료의 일반값이며 청효·지월리 제품 수치가 아니다.
 // 식품 영양정보의 100g 기준: 원자료 설명에 단위가 없어(P-01 U-09) 수분·단백질·지방·탄수화물·회분 합이 100g 안팎인지로 확인해 적는다.
 // "무첨가"는 새로 쓰지 않는다(총괄 기준 12-13).
-import { mfds, kfic, num } from './data.mjs';
+import { mfds, kfic, serving, num } from './data.mjs';
 const KF = 'kfic-nutrition', MF = 'mfds-food-nutrition', OW = 'cheonghyo-owner';
 const NOTE_KF = '식품 영양 일반 자료이며 청효·지월리 제품 수치가 아닙니다';
 const NOTE_GEN = '식약처 일반 음식 자료이며 청효·지월리 제품 수치가 아닙니다';
@@ -20,7 +20,9 @@ const sumNote = rs => `표의 각 줄은 수분·단백질·지방·탄수화물
 const onlyWater = (raw, ck) => { const k = (100 - ck.water) / (100 - raw.water); return { protein: raw.protein * k, fat: raw.fat * k }; };
 const waterFat = (raw, ck) => raw.protein * (100 - ck.water - ck.fat) / (100 - raw.water - raw.fat);
 const SY = { yield: 62.33, water: [65.43, 50.06], protein: [19.58, 28.30], fat: [8.49, 19.36], keep: 90.36 }; // ref-suyuk 표 1·2·4, 양지머리(육우 1등급)
-const soba = mfds('메밀소바')[0], mkOut = mfds('막국수').find(r => /외식/.test(r.origin)), mukOut = mfds('메밀묵국').find(r => /외식/.test(r.origin)), onm = mfds('메밀국수_온면')[0];
+const soba = mfds('메밀소바')[0], mukOut = mfds('메밀묵국').find(r => /외식/.test(r.origin)), onm = mfds('메밀국수_온면')[0], mukA = mfds('묵국_메밀묵')[0];
+const mkEat = mfds('국수_막국수').find(r => /외식/.test(r.origin)), mkHome = mfds('국수_막국수').find(r => /가정/.test(r.origin)), mkTray = mfds('국수_쟁반막국수')[0]; // 막국수 100g 분석값
+const sMk = serving('막국수'), nd = kfic('메밀 국수, 생것, 삶은것'), mukK = kfic('메밀묵, 생것');
 
 export const pagesF = [
 {
@@ -91,18 +93,21 @@ export const pagesF = [
   voice: `청효 한우곰탕에서 꼬리는 원재료의 25%로 사골 다음으로 큰 몫이고, 양지는 원재료 목록에 없습니다. 이 표의 성분이 국물에 얼마나 옮겨 가는지 잰 자료가 이 자료실에 없어, 여기서 청효 곰탕의 영양을 말하지 않습니다. 원재료와 끓이는 방식은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
-  id: 'bw-soba', type: 'buckwheat', slug: 'memil-soba-mukguk', rel: 'direct', sources: [MF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
-  title: '메밀소바·메밀묵국·막국수, 메밀 음식 100mL당 나트륨은 어떻게 다를까요?',
-  answer: `식약처 외식 산출값으로 100mL당 나트륨은 메밀소바 ${soba.sodium}mg, 메밀묵국 ${mukOut.sodium}mg, 막국수 ${mkOut.sodium}mg입니다. 열량은 메밀소바가 ${soba.kcal}kcal로 셋 가운데 가장 높습니다.`,
+  id: 'bw-soba', type: 'buckwheat', slug: 'memil-soba-mukguk', rel: 'direct', sources: [MF, KF, OW], refs: ['ref-oesik'], note: NOTE_GEN, voiceBrand: 'jiwolli',
+  title: '메밀소바·메밀묵국·막국수, 열량과 나트륨은 얼마나 다를까요?',
+  answer: `식약처 자료에서 직접 분석한 값을 보면 100g당 메밀묵국은 ${mukA.kcal}kcal에 나트륨 ${mukA.sodium}mg, 식당 막국수는 ${mkEat.kcal}kcal에 ${mkEat.sodium}mg, 집에서 만든 막국수는 ${mkHome.kcal}kcal에 ${mkHome.sodium}mg입니다. 일반 메밀소바는 재료량으로 계산한 값만 있습니다.`,
   related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'memil-gongjeong', 'deulgireum-chamgireum'],
   blocks: [
-    { table: 1, caption: '메밀로 만든 음식의 100mL·100g당 영양 (식약처 음식 영양 자료)', head: ['음식', '기준', '에너지(kcal)', '단백질(g)', '지방(g)', '탄수화물(g)', '나트륨(mg)'], rows: [soba, mukOut, mkOut, onm].map(r => [r.name.replace('_', ' '), `${r.basis}·${r.origin.replace(/\(.*$/, '')}`, num(r.kcal), n1(r.protein), n1(r.fat), n1(r.carb), num(r.sodium)]), source: MF, note: '외식 3줄은 100mL 재료량 산출값, 메밀국수 온면은 100g 가정식 분석값. 수분 칸은 산출값에서 국물 음식으로 맞지 않는 값이 있어 싣지 않음' },
-    { g5: 1, label: '100mL당 나트륨 (mg, 외식 산출값)', rows: [['메밀소바', soba.sodium, num(soba.sodium), true], ['메밀묵국', mukOut.sodium, num(mukOut.sodium), false], ['막국수', mkOut.sodium, num(mkOut.sodium), false]].sort((a, b) => b[1] - a[1]), source: MF, note: NOTE_GEN },
-    { h2: '열량은 소바, 나트륨은 비슷' },
-    { p: `세 음식의 외식 산출값을 나란히 놓으면 나트륨은 ${Math.min(soba.sodium, mukOut.sodium, mkOut.sodium)}~${Math.max(soba.sodium, mukOut.sodium, mkOut.sodium)}mg 사이로 크게 벌어지지 않습니다. 차이는 열량에서 납니다. 메밀소바 ${soba.kcal}kcal, 메밀묵국 ${mukOut.kcal}kcal, 막국수 ${mkOut.kcal}kcal로, 메밀소바는 탄수화물이 ${n1(soba.carb)}g으로 가장 많습니다.` },
-    { p: `메밀국수 온면은 가정식을 직접 분석한 값이라 기준이 100g입니다. 열량 ${onm.kcal}kcal, 나트륨 ${onm.sodium}mg으로 외식 산출값과 비슷한 범위에 있지만, 무게와 부피는 같은 잣대가 아니어서 한 줄로 순위를 매기지는 않았습니다. 메밀묵국은 급식과 외식 산출값이 거의 같아 외식 줄만 실었습니다.` },
-    { p: '모두 일반 레시피로 계산하거나 분석한 값입니다. 같은 이름이라도 쯔유나 육수의 양, 면과 국물의 비율에 따라 숫자가 달라집니다.' },
+    { table: 1, caption: '메밀 음식을 직접 분석한 값 (식약처 자료, 100g당)', head: ['음식', '구분', '에너지(kcal)', '수분(g)', '탄수화물(g)', '나트륨(mg)'], rows: [['메밀묵국', mukA], ['메밀국수 온면', onm], ['막국수', mkEat], ['막국수', mkHome], ['쟁반막국수', mkTray]].map(([n, r]) => [n, /외식/.test(r.origin) ? '식당 음식' : '집 음식', num(r.kcal), n1(r.water), n1(r.carb), num(r.sodium)]), source: MF, note: '줄마다 자료 하나의 값이라 가게나 집마다 다를 수 있음' },
+    { p: `다섯 줄 가운데 메밀묵국의 열량이 가장 낮습니다. 100g 가운데 ${n1(mukA.water)}g이 물이기 때문입니다. 같은 막국수도 식당 음식과 집 음식의 값이 두 배 넘게 다릅니다. 물의 양도 ${n1(mkEat.water)}g과 ${n1(mkHome.water)}g으로 다릅니다.` },
+    { h2: '메밀소바는 왜 표에 없을까요?' },
+    { p: `식약처 자료의 일반 메밀소바는 실제 음식을 잰 값이 아니라 재료량으로 계산한 값입니다. 100mL에 ${soba.kcal}kcal, 나트륨 ${soba.sodium}mg으로 적혀 있습니다. 직접 분석한 줄은 '마제소바' 간편조리세트 하나뿐입니다. 한 회사 제품이라 메밀소바를 대표하는 값으로 쓰지 않았습니다.` },
+    { p: `계산한 값은 조심해서 봐야 합니다. 메밀묵국도 식당 음식으로 계산한 줄은 100mL에 ${mukOut.kcal}kcal로, 직접 분석한 ${mukA.kcal}kcal보다 훨씬 높습니다. 이 줄은 '메밀묵 무침'이라는 다른 음식과 열량, 나트륨, 적힌 양이 모두 같습니다. 국물이 있는 묵국의 값으로 읽기는 어렵습니다.` },
+    { h2: '식당 막국수 한 그릇에는 얼마나 들어 있을까요?' },
+    { p: `2012년 「외식 영양성분 자료집」에는 막국수 1인분이 ${num(sMk.weight)}g에 ${num(sMk.kcal)}kcal, 나트륨 ${num(sMk.sodium)}mg으로 적혀 있습니다. 전국에서 모은 식당 음식을 분석한 대푯값입니다. 100g으로 나누면 약 ${num(Math.round(sMk.kcal / sMk.weight * 100))}kcal, 나트륨 약 ${num(Math.round(sMk.sodium / sMk.weight * 100))}mg이라 위 표의 식당 막국수와 다릅니다. 같은 식당 막국수도 자료마다 값이 이만큼 다르고, 까닭은 자료에 적혀 있지 않습니다. 메밀소바와 메밀묵국은 이 자료집에 없습니다.` },
+    { h2: '나트륨은 면에 있을까요, 국물과 양념에 있을까요?' },
+    { p: `면보다는 국물과 양념 쪽에 많을 것으로 보입니다. 식품 영양정보에서 삶은 메밀국수 100g의 나트륨은 ${nd.sodium}mg, 메밀묵은 ${mukK.sodium}mg으로, 식약처 자료의 막국수 100g(${mkEat.sodium}~${mkHome.sodium}mg)보다 훨씬 적습니다. 다만 국물과 양념만 따로 잰 값은 아닙니다. 국물을 남기면 그만큼 덜 드시게 됩니다.` },
   ],
-  voice: `이 표의 어느 줄도 지월리 메밀향 한 그릇을 잰 숫자가 아닙니다. 지월리가 직접 확인한 영양 값은 아직 없어서, 매장 막국수의 나트륨을 여기서 짐작해 적지 않았습니다. 막국수 가운데 국물이 담기는 것은 한우 사골 물막국수이고, 메밀소바나 묵국은 메뉴에 없습니다. 막국수 메뉴는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.`,
+  voice: `지월리 메밀향은 막국수집이라 메밀소바와 메밀묵국은 메뉴에 없습니다. 이 쪽의 숫자는 식약처와 식품 영양정보의 일반 음식 값이며, 지월리 음식을 재서 얻은 값이 아닙니다. 국물 있는 메밀을 찾으시면 한우 사골 물막국수가 있습니다. 메뉴와 영업시간은 [[@jiwolli|지월리 메밀향 소개]]에서 보실 수 있습니다.`,
 },
 ];
