@@ -91,9 +91,9 @@ export const pagesD = [
   blocks: [
     { g4: 1, label: `꼬리와 우족의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '꼬리', b: '우족', source: AU, rows: g4rows(kkori, ujok) },
     { table: 1, caption: `꼬리와 우족의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('꼬리', kkori.all, '우족', ujok.all), source: AU, note: NOTE_HEAD },
-    { h2: '두수는 같고 값은 두 배 가까이' },
+    { h2: '두수는 비슷하고 값은 약 1.7배' },
     { p: `꼬리 ${num(kkori.all.heads)}두, 우족 ${num(ujok.all.heads)}두로 거래된 소의 수는 거의 같았습니다. 거래 무게도 꼬리 ${num(kkori.all.weight)}kg, 우족 ${num(ujok.all.weight)}kg으로 꼬리가 약 ${x1(kkori.all.weight, ujok.all.weight)}배였습니다. 한 두당으로는 꼬리 ${kgHead(kkori.all)}kg, 우족 ${kgHead(ujok.all)}kg입니다. 값과 무게가 함께 높다 보니 거래 금액은 꼬리가 우족의 약 ${x1(kkori.all.amount, ujok.all.amount)}배였습니다.` },
-    { p: `등급이 값에 주는 영향은 반대였습니다. 꼬리는 1++ 등급이 ${won(kkori.g1pp.avg)}, 1등급이 ${won(kkori.g1.avg)}으로 1++가 ${gapWord(kkori)}. 우족은 1++가 ${gapWord(ujok)}. 이 달 우족은 1++와 1등급의 값이 거의 같았습니다.` },
+    { p: `등급에 따른 값 차이는 두 부위가 달랐습니다. 꼬리는 1++ 등급이 ${won(kkori.g1pp.avg)}, 1등급이 ${won(kkori.g1.avg)}으로 1++가 ${gapWord(kkori)}. 우족은 1++가 ${gapWord(ujok)}. 이 달 우족은 1++와 1등급의 값이 거의 같았습니다.` },
     { p: `최고가로 보면 꼬리는 kg당 ${won(kkori.all.max)}, 우족은 ${won(auc('우족').max)}까지 거래됐습니다. 최저가는 꼬리 ${won(kkori.all.min)}, 우족 ${won(ujok.all.min)}입니다. 최저가가 평균보다 한참 낮아, 평균 한 줄만으로 실제 거래값을 짐작하기는 어렵습니다.` },
     { verdict: `${AUC_MONTH} 경락가로 꼬리는 우족보다 kg당 약 ${x1(kkori.all.avg, ujok.all.avg)}배 비쌌습니다. 1++와 1등급의 값 차이는 꼬리에서만 뚜렷했습니다.` },
   ],
