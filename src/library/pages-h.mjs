@@ -15,9 +15,8 @@ const bHi = BONES.reduce((a, b) => (ratio(b.f.avg, b.m.avg) > ratio(a.f.avg, a.m
 const near = MEAT.filter(x => Math.abs(diff(x.f.avg, x.m.avg)) <= 5);
 const higherF = MEAT.filter(x => x.f.avg > x.m.avg);
 const lowest = MEAT.reduce((a, b) => (diff(b.f.avg, b.m.avg) < diff(a.f.avg, a.m.avg) ? b : a));
-const allParts = [...BONES, ...MEAT];
 const NOTE_MEAT = `암소는 고기 부위마다 경락 두수가 ${Math.min(...MEAT.map(x => x.f.heads))}~${Math.max(...MEAT.map(x => x.f.heads))}두뿐이라 한 달 기록으로만 보세요`;
-const NOTE_SMALL = `암소는 부위마다 경락 두수가 ${Math.min(...allParts.map(x => x.f.heads))}~${Math.max(...allParts.map(x => x.f.heads))}두뿐이라 한 달 기록으로만 보세요`;
+const NOTE_SMALL = `암소는 뼈 부위마다 경락 두수가 ${Math.min(...BONES.map(x => x.f.heads))}~${Math.max(...BONES.map(x => x.f.heads))}두뿐이라 한 달 기록으로만 보세요`;
 
 export const pagesH = [
 {
@@ -29,7 +28,7 @@ export const pagesH = [
     { g4: 1, label: `암소와 거세우, 국물 뼈의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '암소', b: '거세우', source: AU, rows: BONES.map(x => [x.part, x.f.avg, x.m.avg, num(x.f.avg), num(x.m.avg)]) },
     { table: 1, caption: `국물 뼈 네 가지의 성별 경락 요약 (${AUC_MONTH})`, head: ['부위', '암소 평균(원/kg)', '거세우 평균(원/kg)', '암소 ÷ 거세우', '암소 두수', '거세우 두수'], rows: BONES.map(x => [x.part, num(x.f.avg), num(x.m.avg), `${ratio(x.f.avg, x.m.avg)}%`, `${num(x.f.heads)}두`, `${num(x.m.heads)}두`]), source: AU, note: NOTE_SMALL },
     { h2: '네 가지 뼈 모두 암소 쪽이 낮았다' },
-    { p: `이 달 한우 경락에서 암소는 모두 ${num(all.f.heads)}두로 전체의 ${share}%였습니다. 거래의 대부분이 거세우라서, 부위별 평균가도 거세우 값에 거의 맞춰져 있습니다. 성별로 나누어 보면 국물에 쓰는 뼈 네 가지는 모두 암소 쪽 값이 낮았습니다. 사골은 암소 ${won(BONES[0].f.avg)}, 거세우 ${won(BONES[0].m.avg)}이고, 꼬리는 ${won(BONES[1].f.avg)}과 ${won(BONES[1].m.avg)}입니다.` },
+    { p: `경락 두수를 부위마다 모두 더하면 암소는 ${num(all.f.heads)}두로 전체 ${num(all.f.heads + all.m.heads)}두의 ${share}%였습니다. 여러 부위를 더한 수라 소의 마릿수와는 다릅니다. 거래의 대부분이 거세우라서, 부위별 평균가도 거세우 값에 거의 맞춰져 있습니다. 성별로 나누어 보면 국물에 쓰는 뼈 네 가지는 모두 암소 쪽 값이 낮았습니다. 사골은 암소 ${won(BONES[0].f.avg)}, 거세우 ${won(BONES[0].m.avg)}이고, 꼬리는 ${won(BONES[1].f.avg)}과 ${won(BONES[1].m.avg)}입니다.` },
     { p: `같은 1++ 등급끼리 견줘도 방향은 같았습니다. 1++ 사골은 암소 ${won(s1pp.f.avg)}, 거세우 ${won(s1pp.m.avg)}이고, 1++ 꼬리는 ${won(k1pp.f.avg)}, ${won(k1pp.m.avg)}입니다. 등급이 같아도 성별에 따라 뼈 값이 갈렸다는 뜻입니다. 다만 1++ 암소 사골은 ${num(s1pp.f.heads)}두, 꼬리는 ${num(k1pp.f.heads)}두의 거래라서 값의 이유까지 이 자료로 말하기는 어렵습니다.` },
     { p: `한 두당 거래 무게도 달랐습니다. 사골은 암소 ${num(BONES[0].f.weight / BONES[0].f.heads, 1)}kg, 거세우 ${num(BONES[0].m.weight / BONES[0].m.heads, 1)}kg이었습니다. 경락 자료는 거래 기록만 담고 있어서, 이 차이가 소의 크기 때문인지 다른 까닭인지는 나와 있지 않습니다.` },
     { verdict: `${AUC_MONTH} 경락가로 국물 뼈 네 가지는 모두 암소가 거세우보다 쌌습니다. 암소 거래가 적어 한 달 숫자로 굳혀 말하기는 이르니, 다음 달 자료와 함께 보는 편이 좋습니다.` },

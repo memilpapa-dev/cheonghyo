@@ -47,7 +47,7 @@ export const pagesG = [
     { p: `최고가는 채끝 ${won(chae.all.max)}, 등심 ${won(deung.all.max)}으로 거의 같은 높이였고, 최저가는 채끝 ${won(chae.all.min)}, 등심 ${won(deung.all.min)}이었습니다. 맨 위와 맨 아래 거래값은 두 부위가 비슷한 높이에 있었습니다.` },
     { verdict: `${AUC_MONTH} 경락가로 채끝은 등심보다 kg당 약 ${pct(chae.all.avg, deung.all.avg)}% 비쌌고, 등급에 따른 값의 움직임은 두 부위가 비슷했습니다.` },
   ],
-  voice: `경락가는 kg당 값이라 완성된 음식의 값과 바로 견줄 수 없습니다. 예를 들어 청효 한우곰탕은 한 봉 ${num(PACK.g)}g에 ${num(PACK.won)}원으로, kg으로 바꾸면 약 ${won(PACK.won / PACK.g * 1000)}입니다. 하지만 이 값은 오래 끓여 완성한 국물의 값이어서 날고기 경매값과 같은 줄에 놓을 수 없습니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+  voice: `경락가는 kg당 값이라 완성된 음식의 값과 바로 견줄 수 없습니다. 예를 들어 청효 한우곰탕은 한 봉 ${num(PACK.g)}g에 ${num(PACK.won)}원으로, kg으로 바꾸면 약 ${won(PACK.won / PACK.g * 1000)}입니다. 하지만 이 값은 오래 끓인 국물로 만든 곰탕의 값이어서 날고기 경매값과 같은 줄에 놓을 수 없습니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },
 {
   id: 'cmp-udun-seoldo', type: 'cmp', slug: 'udun-vs-seoldo', rel: 'direct', sources: [AU, OW],
@@ -79,7 +79,7 @@ export const pagesG = [
     { p: '경락 자료는 부위의 이름과 등급, 거래 기록만 담고 있습니다. 두 부위를 어떤 요리에 쓰는지는 이 자료에 없어서 이 쪽에서 다루지 않았습니다.' },
     { verdict: `${AUC_MONTH} 경락가로 앞다리는 목심보다 kg당 약 ${x1(apd.all.avg, mok.all.avg)}배 비쌌고, 한 두당 거래 무게와 금액 모두 앞다리가 컸습니다.` },
   ],
-  voice: `청효 원재료 가운데 도가니가 20%를 차지합니다. 도가니는 이번 경락 자료에 따로 나오지 않아서 값을 싣지 못했지만, 사골 40%와 꼬리 25%, 모둠뼈 15%와 함께 1++ 한우에서 나온 재료입니다. 비율을 그림으로 보려면 [[sagol|사골 쪽]]을 열어 보세요.`,
+  voice: `청효 한우곰탕 국물에 쓰는 뼈 가운데 도가니가 20%를 차지합니다. 도가니는 이번 경락 자료에 따로 나오지 않아서 값을 싣지 못했지만, 사골 40%와 꼬리 25%, 모둠뼈 15%와 함께 1++ 한우에서 나온 뼈 재료입니다. 비율을 그림으로 보려면 [[sagol|사골 쪽]]을 열어 보세요.`,
 },
 {
   id: 'cmp-teuksu-ansim', type: 'cmp', slug: 'teuksubuwi-vs-ansim', rel: 'direct', sources: [AU, OW],
