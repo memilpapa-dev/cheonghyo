@@ -81,13 +81,13 @@ export const pagesC = [
 },
 {
   id: 'bw-vs-naeng', type: 'buckwheat', slug: 'makguksu-vs-naengmyeon', rel: 'direct', sources: [MF, OW], refs: ['ref-makguksu', 'ref-naengmyeon'], note: NOTE_GEN, voiceBrand: 'jiwolli',
-  title: '막국수와 냉면, 한 그릇 열량과 나트륨은 얼마나 다를까요?',
+  title: '막국수와 냉면, 열량과 나트륨은 얼마나 다를까요?',
   answer: `외식 기준 100mL당 열량은 비빔막국수 ${bmk[0].kcal}kcal, 비빔냉면 ${bnm.kcal}kcal로 막국수 쪽이 조금 높고, 나트륨은 비빔막국수 ${bmk[0].sodium}mg, 비빔냉면 ${bnm.sodium}mg으로 막국수 쪽이 ${Math.round((bmk[0].sodium / bnm.sodium - 1) * 100)}% 높습니다.`,
   related: ['makguksu-ilingbun', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-4jong', 'memil-soba-mukguk'],
   blocks: [
     { g4: 1, label: '막국수와 냉면, 외식 산출값 100mL당 비교', a: '막국수', b: '냉면', source: MF, rows: [['비빔 열량 (kcal)', bmk[0].kcal, bnm.kcal, num(bmk[0].kcal), num(bnm.kcal)], ['비빔 나트륨 (mg)', bmk[0].sodium, bnm.sodium, num(bmk[0].sodium), num(bnm.sodium)], ['막국수·물냉면 열량 (kcal)', mkOut.kcal, mul.kcal, num(mkOut.kcal), num(mul.kcal)], ['막국수·물냉면 나트륨 (mg)', mkOut.sodium, mul.sodium, num(mkOut.sodium), num(mul.sodium)]] },
     { table: 1, caption: '막국수와 냉면의 외식 산출값 (식약처 음식 영양 자료, 100mL 기준)', head: ['음식', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [bmk[0], bnm, mkOut, mul].map(r => [r.name, num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF },
-    { p: `두 음식을 같은 기준(외식, 100mL)에 놓으면 비빔 쪽은 막국수가 열량 ${bmk[0].kcal}kcal로 냉면(${bnm.kcal}kcal)보다 높고 나트륨도 ${bmk[0].sodium}mg 대 ${bnm.sodium}mg으로 높습니다. 반대로 국물이 있는 쪽은 물냉면(${mul.kcal}kcal)이 막국수(${mkOut.kcal}kcal)보다 높게 나옵니다. 막국수와 냉면 중 어느 쪽이 더 가볍다고 단정하기 어렵다는 뜻입니다.` },
+    { p: `두 음식을 같은 기준(외식, 100mL)에 놓으면 비빔 쪽은 막국수가 열량 ${bmk[0].kcal}kcal로 냉면(${bnm.kcal}kcal)보다 높고 나트륨도 ${bmk[0].sodium}mg 대 ${bnm.sodium}mg으로 높습니다. 반대로 이름에 '비빔'이 없는 쪽은 물냉면(${mul.kcal}kcal)이 막국수(${mkOut.kcal}kcal)보다 높게 나옵니다. 막국수와 냉면 중 어느 쪽이 더 가볍다고 단정하기 어렵다는 뜻입니다.` },
     { p: '이 값은 모두 레시피의 재료량으로 산출한 숫자입니다. 같은 냉면이라도 급식 산출값에서는 물냉면이 78~83kcal, 나트륨 361~369mg으로 외식과 상당히 다르게 나옵니다.' },
     { h2: '적힌 양을 다 먹는다면' },
     { table: 1, caption: '막국수와 냉면, 자료에 적힌 양을 곱한 값', head: ['음식', '적힌 양', '열량(계산)', '나트륨(계산)'], rows: [bowlRow('비빔막국수 (외식·산출)', bmk[0]), bowlRow('비빔냉면 (외식·산출)', bnm), bowlRow('막국수 (외식·산출)', mkOut), bowlRow('물냉면 (외식·산출)', mul), bowlRow('막국수 (가정식·분석)', mkHome), bowlRow('물냉면 (가정식·분석)', nmHome), bowlRow('비빔냉면 (가정식·분석)', nbHome)], source: MF, note: NOTE_BOWL },
@@ -96,7 +96,7 @@ export const pagesC = [
     { table: 1, caption: '백과사전이 설명하는 막국수와 냉면', head: ['구분', '막국수', '냉면'], rows: [['면', '메밀가루를 익반죽해 만든 국수', '메밀가루에 녹말을 조금 섞어 눌러 뽑은 국수'], ['국물', '동치미·나박김치 같은 김칫국물, 식힌 육수를 섞기도 함', '쇠고기 육수, 꿩이나 닭 국물, 동치미 국물 또는 섞은 것'], ['이름난 곳', '강원도', '평양, 함흥, 진주']], source: 'ref-naengmyeon', note: '막국수 칸은 같은 사전 「막국수」, 냉면 칸은 「냉면」 항목' },
     { p: '한국민족문화대백과사전은 막국수를 메밀국수를 김칫국물에 말아 먹는 강원도 향토음식으로 풀이합니다. 원래 밤참으로 많이 먹다가 차츰 점심으로도 먹게 되었다고 합니다. 냉면은 차게 식힌 국물에 국수를 만 음식이고, 메밀이 많이 나는 북쪽 지방에서 발달했다고 적었습니다. 함흥냉면처럼 감자녹말 면에 회를 올려 비비는 냉면도 있어, 냉면이라고 모두 메밀면은 아닙니다.' },
   ],
-  voice: '지월리 메밀향은 막국수 전문점이어서 냉면은 팔지 않습니다. 메뉴는 고소한 들기름 막국수 11,000원, 향긋한 참기름 막국수 11,000원, 황태 비빔 막국수 12,000원, 비빔 막국수 10,000원, 한우 사골 물막국수 10,000원입니다. 같은 면의 막국수라도 비비는 쪽과 국물이 있는 쪽이 있어 위 비교의 비빔과 물이 그대로 대응합니다. 메뉴와 영업시간은 [[@visit|지월리 메밀향 방문 안내]]에서 볼 수 있습니다.',
+  voice: '지월리 메밀향은 막국수 전문점이어서 냉면은 팔지 않습니다. 메뉴는 고소한 들기름 막국수 11,000원, 향긋한 참기름 막국수 11,000원, 황태 비빔 막국수 12,000원, 비빔 막국수 10,000원, 한우 사골 물막국수 10,000원입니다. 메뉴와 영업시간은 [[@visit|지월리 메밀향 방문 안내]]에서 볼 수 있습니다.',
 },
 {
   id: 'bw-grain', type: 'buckwheat', slug: 'memil-gongjeong', rel: 'direct', sources: [KF, OW], note: NOTE_KF, voiceBrand: 'jiwolli',
