@@ -6,11 +6,9 @@ const NOTE_KF = '식품 영양 일반 자료이며 청효·지월리 제품 수�
 const mrow = r => [r.name, r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출'), num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)];
 const mhead = ['음식', '측정 방식', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'];
 const g = mfds('곰탕', '100g'), sg = mfds('설렁탕', '100g')[0], sm = mfds('설렁탕', '100ml'), dg = mfds('도가니탕', '100g')[0];
-const kk = kfic('꼬리곰탕'), kd = kfic('도가니탕'), kt = kfic('소 부산물, 꼬리, 생것');
+const kk = kfic('꼬리곰탕'), kt = kfic('소 부산물, 꼬리, 생것');
 const gh = g.find(r => /가정식/.test(r.origin)), go = g.find(r => /외식/.test(r.origin)); // 곰탕 100g 가정식·외식 분석값
-// 100g·100mL 값에 자료에 적힌 전체 양을 곱한 한 그릇 줄
-const bowlRow = (label, r) => { const x = bowl(r); return [label, `${num(r.kcal)}kcal`, `${num(x.weight, x.weight % 1 ? 1 : 0)}${x.unit}`, `${num(x.kcal)}kcal`, `${num(x.sodium)}mg`]; };
-const bowlHead = unit => ['음식', `${unit}당 열량`, '적힌 양', '열량(계산)', '나트륨(계산)'];
+
 const NOTE_BOWL = "자료의 '식품중량' 칸에 적힌 양을 모두 먹는다고 보고 곱한 계산값. 자료가 이 양을 1인분이라고 밝힌 것은 아닙니다. 청효·지월리 제품 수치가 아닙니다";
 const okk = mfds('꼬리곰탕'), kkOut = okk.find(r => /외식/.test(r.origin)), kkIn = okk.find(r => /산업체/.test(r.origin)), kkDang = mfds('꼬리곰탕_당면')[0];
 const sgk = mfds('사골국', '100g')[0];
@@ -53,38 +51,35 @@ export const pagesB = [
 {
   id: 'nut-seolleong', type: 'nutrition', slug: 'seolleongtang', rel: 'direct', sources: [MF, OW], refs: ['ref-seolleong', 'ref-gomguk'], note: NOTE_GEN,
   title: '설렁탕 영양은 곰탕과 얼마나 다를까요?',
-  answer: `식약처의 설렁탕 자료는 가정식 분석값 한 줄(100g)과 급식 산출값 두 줄(100mL)뿐입니다. 100g 기준 가정식은 설렁탕이 ${sg.kcal}kcal로 곰탕 가정식 ${g[0].kcal}kcal${sg.kcal === g[0].kcal ? '와 같습니다' : '와 비슷합니다'}.`,
+  answer: `식약처가 집 음식을 분석한 자료에서 설렁탕과 곰탕은 100g에 ${sg.kcal}kcal로 같습니다. 나트륨은 설렁탕 ${sg.sodium}mg, 곰탕 ${gh.sodium}mg이지만, 음식마다 한 줄뿐이라 설렁탕이 늘 싱겁다고 보기는 어렵습니다.`,
   related: ['gomtang-4jong', 'gomtang-beom', 'kkorigomtang', 'kkori-vs-sagol'],
   blocks: [
-    { table: 1, caption: '설렁탕의 영양 (식약처 음식 영양 자료)', head: ['측정 방식', '기준량', '에너지(kcal)', '수분(g)', '탄수화물(g)', '나트륨(mg)'], rows: mfds('설렁탕').map(r => [r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출'), r.basis, num(r.kcal), num(r.water, 1), num(r.carb, 1), num(r.sodium)]), source: MF, note: '급식·산출 두 줄의 수분은 원자료에 적힌 계산값 그대로이며, 국물 음식의 실제 수분으로 보기 어려움' },
-    { p: `설렁탕 자료는 세 줄입니다. 가정식으로 끓인 국물을 분석한 값은 100g에 ${sg.kcal}kcal, 수분 ${num(sg.water, 1)}g, 나트륨 ${sg.sodium}mg입니다. 초등학교와 산업체 급식의 재료량으로 계산한 값은 100mL에 각각 ${sm[0].kcal}kcal, ${sm[1].kcal}kcal이며 나트륨은 ${sm[0].sodium}mg, ${sm[1].sodium}mg으로 서로 비슷합니다.` },
-    { p: `곰탕 가정식 분석값(${g[0].kcal}kcal, 나트륨 ${g[0].sodium}mg)과 견주면 열량은 같은 수준이지만 나트륨은 설렁탕 쪽이 ${Math.round((1 - sg.sodium / g[0].sodium) * 100)}% 낮게 나옵니다. 그렇다고 설렁탕이 본래 싱겁다고 말하기는 어렵습니다. 가정식 분석값이 한 줄뿐이어서, 식당에서 나오는 설렁탕에 같은 기준을 그대로 대입할 수는 없기 때문입니다.` },
-    { p: '재료로는 두 음식을 딱 잘라 나누기 어렵습니다. 한국민족문화대백과사전은 설렁탕을 쇠머리·쇠족·쇠고기·뼈·내장 등을 모두 넣고 오래 고아 만든 곰국이라고 풀이합니다. 같은 사전은 넓은 뜻으로는 쇠머리·사골·도가니·양지머리·내장 등을 섞거나 한 가지만 넣어 여러 시간 곤 국을 곰국(곰탕)이라 부른다고 설명합니다. 겹치는 재료가 많습니다. 이 쪽은 식약처 자료에 적힌 이름대로 곰탕과 설렁탕을 나눠 비교했습니다.' },
-    { h2: '사골국까지 놓고 보면' },
-    { table: 1, caption: '가정식 분석값으로 본 세 국물 (100g당)', head: ['음식', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [sg, gh, sgk].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF, note: NOTE_GEN },
-    { p: `같은 가정식 분석값에 사골국도 한 줄 있습니다. 사골국은 100g에 ${sgk.kcal}kcal로 설렁탕과 곰탕의 두 배가 넘고, 수분은 ${num(sgk.water, 1)}g으로 두 음식보다 적습니다. 단백질과 지방도 사골국이 가장 많습니다. 세 음식 모두 한 줄씩뿐이라, 이름마다 늘 이렇다고 볼 수는 없습니다.` },
-    { h2: '양이 다르면 값은 얼마나 달라질까요?' },
-    { table: 1, caption: '설렁탕과 곰탕, 자료에 적힌 양을 곱한 값', head: bowlHead('100g·100mL'), rows: [bowlRow('설렁탕 (가정식·분석)', sg), bowlRow('설렁탕 (초등학교 급식·산출)', sm.find(r => /초등/.test(r.origin))), bowlRow('설렁탕 (산업체 급식·산출)', sm.find(r => /산업체/.test(r.origin))), bowlRow('곰탕 (가정식·분석)', gh)], source: MF, note: NOTE_BOWL },
-    { p: `급식 두 줄은 100mL당 열량이 비슷한데, 곱한 값은 산업체 쪽이 약 ${(bowl(sm.find(r => /산업체/.test(r.origin))).kcal / bowl(sm.find(r => /초등/.test(r.origin))).kcal).toFixed(1)}배입니다. 적힌 양이 ${num(sm.find(r => /초등/.test(r.origin)).weight)}mL와 ${num(sm.find(r => /산업체/.test(r.origin)).weight)}mL로 다르기 때문입니다. 국물을 남기면 그만큼 줄어드니, 숫자는 다 마셨을 때의 값으로 읽어 주세요.` },
+    { table: 1, caption: '집 음식(가정식) 설렁탕·곰탕·사골국을 분석한 값 (100g당)', head: ['음식', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [sg, gh, sgk].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF, note: '음식마다 한 줄뿐이라 집마다 다를 수 있음' },
+    { p: `설렁탕은 단백질이 ${num(sg.protein, 1)}g으로 곰탕보다 조금 많고, 지방은 ${num(sg.fat, 1)}g으로 조금 적습니다. 사골국은 ${sgk.kcal}kcal로 두 음식의 두 배가 넘습니다. 물이 ${num(sgk.water, 1)}g으로 더 적고 단백질과 지방, 탄수화물(${num(sgk.carb, 1)}g)이 모두 많습니다.` },
+    { h2: '설렁탕이 곰탕보다 싱거운 걸까요?' },
+    { p: `이 자료만으로는 그렇게 말하기 어렵습니다. 두 음식 모두 한 줄뿐이고, 소금을 넣기 전에 쟀는지도 적혀 있지 않습니다. 상에서 소금을 넣어 드시면 나트륨은 그만큼 늘어납니다.` },
+    { h2: '식당 설렁탕 한 그릇은 얼마일까요?' },
+    { p: `식당 설렁탕을 직접 분석한 값은 확인한 자료에서 찾지 못했습니다. 집 설렁탕 자료에 적힌 양은 ${num(sg.weight)}g이고, 다 드시면 약 ${num(bowl(sg).kcal)}kcal, 나트륨 ${num(bowl(sg).sodium)}mg입니다. 1인분이라는 표시는 없습니다. 식약처 자료의 나머지 설렁탕 두 줄은 급식 재료량으로 계산한 값이고, 100mL에 초등학교 ${sm.find(r => /초등/.test(r.origin)).kcal}kcal, 산업체 ${sm.find(r => /산업체/.test(r.origin)).kcal}kcal입니다. 곰탕은 식당 1인분 값이 있어 [[gomtang-beom|곰탕 한 그릇의 열량과 나트륨]]에 정리했습니다. 이름이 비슷해도 설렁탕에 그대로 옮겨 읽을 수는 없습니다.` },
+    { h2: '재료로는 어떻게 다를까요?' },
+    { p: '딱 잘라 나누기 어렵습니다. 한국민족문화대백과사전은 설렁탕을 쇠머리·쇠족·쇠고기·뼈·내장 등을 모두 넣고 오래 고아 만든 곰국이라고 풀이합니다. 같은 사전은 넓은 뜻으로는 쇠머리·사골·도가니·양지머리·내장 등을 섞거나 한 가지만 넣어 여러 시간 곤 국을 곰국(곰탕)이라 부른다고 설명합니다. 겹치는 재료가 많습니다.' },
   ],
-  voice: '청효가 만드는 제품은 한우곰탕입니다. 한 봉은 550g이며 가격은 13,000원입니다. 여러 가지 뼈를 섞어 21시간 끓이는 구성이라, 이 쪽의 설렁탕 숫자를 청효 한우곰탕에 그대로 옮겨 읽어서는 안 됩니다. 이름이 비슷한 국물 음식을 비교할 때는 자료의 기준부터 확인해야 한다는 뜻으로 이 쪽을 만들었습니다. 상세한 제품 정보는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
+  voice: '청효가 만드는 제품은 한우곰탕입니다. 한 봉은 550g이며 가격은 13,000원입니다. 여러 가지 뼈를 섞어 21시간 끓이는 구성이라, 이 쪽의 설렁탕 숫자를 청효 한우곰탕에 그대로 옮겨 읽어서는 안 됩니다. 상세한 제품 정보는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
 },
 {
-  id: 'nut-kkori', type: 'nutrition', slug: 'kkorigomtang', rel: 'direct', sources: [KF, MF, OW], note: NOTE_KF,
-  title: '꼬리곰탕은 꼬리 그대로보다 열량이 왜 훨씬 낮을까요?',
-  answer: `100g당 꼬리 생것은 ${kt.kcal}kcal인데 꼬리곰탕은 ${kk.kcal}kcal입니다. 국물이 되면서 수분이 ${num(kt.water, 1)}g에서 ${num(kk.water, 1)}g으로 늘고 지방은 ${num(kt.fat, 1)}g에서 ${num(kk.fat, 1)}g으로 줄기 때문입니다.`,
-  related: ['kkori', 'gomtang-4jong', 'gomtang-beom', 'seolleongtang'],
+  id: 'nut-kkori', type: 'nutrition', slug: 'kkorigomtang', rel: 'direct', sources: [KF, MF, OW], refs: ['ref-oesik'], note: NOTE_KF,
+  title: '꼬리곰탕의 열량과 나트륨은 얼마이고, 꼬리 생것과는 얼마나 다를까요?',
+  answer: `2012년 식당 음식 자료집의 꼬리곰탕 1인분은 ${S4.kk.weight}g에 ${S4.kk.kcal}kcal, 나트륨 ${S4.kk.sodium}mg입니다. 식품 영양정보로 100g씩 견주면 꼬리곰탕은 ${kk.kcal}kcal, 꼬리 생것은 ${kt.kcal}kcal로 꼬리곰탕이 절반보다 적습니다.`,
+  related: ['kkori', 'gomtang-4jong', 'gomtang-beom', 'seolleongtang', 'kkori-vs-yangji-yeongyang'],
   blocks: [
-    { table: 1, caption: '꼬리와 곰탕 계열 국물의 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)'], rows: [kt, kk, kd, kfic('사골국, 인스턴트')].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1)]), source: KF, note: NOTE_KF },
-    { p: `재료와 완성된 국물의 차이는 수분에서 시작합니다. 날것의 꼬리는 수분이 ${num(kt.water, 1)}g이고 지방이 ${num(kt.fat, 1)}g이지만, 꼬리곰탕은 수분이 ${num(kk.water, 1)}g으로 높고 지방은 ${num(kk.fat, 1)}g으로 낮습니다. 어떻게 끓였고 건더기를 얼마나 담아 쟀는지는 자료에 나오지 않습니다.` },
-    { p: `단백질은 꼬리 생것이 ${num(kt.protein, 1)}g, 꼬리곰탕이 ${num(kk.protein, 1)}g으로 크게 줄지 않았습니다. 도가니탕은 열량 ${kd.kcal}kcal에 지방 ${num(kd.fat, 1)}g으로 꼬리곰탕보다 낮습니다. 식약처 자료의 도가니탕 가정식 값은 100g당 ${dg.kcal}kcal로 이 표와 달라, 자료마다 차이가 있습니다.` },
-    { p: `사골국 인스턴트 제품은 100g당 ${kfic('사골국, 인스턴트').kcal}kcal로 훨씬 낮은데, 인스턴트 제품의 값이라 직접 끓인 국물과 같은 잣대로 비교할 수 없습니다.` },
-    { h2: '적힌 양을 다 먹는다면' },
-    { table: 1, caption: '식약처 자료의 꼬리곰탕 세 가지, 적힌 양을 곱한 값', head: bowlHead('100mL'), rows: [bowlRow('꼬리곰탕 (외식·산출)', kkOut), bowlRow('꼬리곰탕, 당면 (외식·산출)', kkDang), bowlRow('꼬리곰탕 (산업체 급식·산출)', kkIn)], source: MF, note: NOTE_BOWL },
-    { p: `식약처 자료에는 꼬리곰탕이 따로 세 줄 있습니다. 자료와 기준이 달라 앞 표의 ${kk.kcal}kcal와 바로 견줄 수는 없습니다. 100mL로 보면 산업체 급식이 ${kkIn.kcal}kcal로 가장 높고 당면이 없는 외식이 ${kkOut.kcal}kcal로 가장 낮습니다. 그런데 적힌 양은 급식이 ${num(kkIn.weight, 1)}mL, 외식이 ${num(kkOut.weight)}mL입니다. 양을 곱하면 당면이 든 외식 ${num(bowl(kkDang).kcal)}kcal, 당면 없는 외식 ${num(bowl(kkOut).kcal)}kcal, 급식 ${num(bowl(kkIn).kcal)}kcal 순이 됩니다.` },
-    { p: `나트륨도 양을 함께 봐야 합니다. 당면이 없는 외식 꼬리곰탕은 100mL에 ${kkOut.sodium}mg으로 낮아 보여도 ${num(kkOut.weight)}mL를 다 먹으면 ${num(bowl(kkOut).sodium)}mg입니다. 세 줄 모두 재료량으로 계산한 값입니다. 먹을 때 소금을 더 넣으면 그만큼 늘어납니다.` },
+    { table: 1, caption: '꼬리 생것과 꼬리곰탕, 뼈국물의 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [kt, kk, kfic('잡뼈국물'), kfic('우족국물, 중량3배물')].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: KF, note: NOTE_KF },
+    { p: `꼬리곰탕은 꼬리 생것보다 물이 ${num(kk.water - kt.water, 1)}g 많고 지방은 ${num(kt.fat - kk.fat, 1)}g 적습니다. 단백질은 ${num(kt.protein, 1)}g과 ${num(kk.protein, 1)}g으로 차이가 작습니다. 나트륨은 ${kt.sodium}mg과 ${kk.sodium}mg으로 꼬리곰탕이 더 많은데, 소금을 넣고 쟀는지는 자료에 없습니다. 상에서 소금을 더 넣으면 그만큼 늘어납니다. 다만 같은 꼬리를 끓이기 전과 뒤에 잰 값이 아니라, 재료 한 줄과 음식 한 줄을 나란히 놓은 것입니다.` },
+    { p: `식당 1인분에는 단백질 ${S4.kk.protein}g, 지방 ${S4.kk.fat}g이 들어 있습니다. 탄수화물은 ${S4.kk.carb}g뿐이라 밥은 빼고 잰 값으로 보입니다. 다른 탕의 1인분은 [[gomtang-4jong|곰탕류 다섯 가지 비교]]에서 볼 수 있습니다.` },
+    { h2: '물이 많아서 열량이 낮은 걸까요?' },
+    { p: `그것만으로는 다 설명되지 않습니다. 물을 뺀 나머지만 놓고 보면 꼬리 생것은 지방이 ${num(kt.fat / (100 - kt.water) * 100)}%, 꼬리곰탕은 ${num(kk.fat / (100 - kk.water) * 100)}%입니다. 단백질은 거꾸로 ${num(kt.protein / (100 - kt.water) * 100)}%와 ${num(kk.protein / (100 - kk.water) * 100)}%입니다. 물의 차이뿐이라면 이 비율은 같아야 합니다. 기름을 걷어 냈는지, 건더기를 얼마나 담아 쟀는지는 자료에 나오지 않습니다.` },
+    { h2: '식약처 자료의 꼬리곰탕은요?' },
+    { p: `식약처 음식 자료에도 꼬리곰탕이 세 줄 있습니다. 모두 재료량으로 계산한 값이고 100mL에 ${Math.min(...[kkOut, kkIn, kkDang].map(r => r.kcal))}~${Math.max(...[kkOut, kkIn, kkDang].map(r => r.kcal))}kcal로 폭이 큽니다. 직접 분석한 값이 아니어서 위 표에는 넣지 않았습니다.` },
     { h2: '국물만 잰 값도 있습니다' },
-    { p: `식품 영양정보에는 '잡뼈국물'과 '우족국물'이 따로 올라 있습니다. 100g에 잡뼈국물은 ${kfic('잡뼈국물').kcal}kcal, 우족국물은 ${kfic('우족국물, 중량3배물').kcal}kcal입니다. 우족국물에는 '중량 3배 물'이라는 조건이 이름에 적혀 있고, 잡뼈국물에는 물의 양이 적혀 있지 않습니다. 두 줄은 뼈의 종류가 다르고 잡뼈국물은 물의 양도 알 수 없어, 차이가 나는 까닭은 이 자료로 알 수 없습니다.` },
+    { p: `식품 영양정보에는 '잡뼈국물'과 '우족국물'이 따로 올라 있습니다. 100g에 잡뼈국물은 ${kfic('잡뼈국물').kcal}kcal, 우족국물은 ${kfic('우족국물, 중량3배물').kcal}kcal입니다. 뼈의 종류가 다르고 잡뼈국물은 물을 얼마나 넣었는지도 적혀 있지 않아, 어느 뼈가 더 진하다고 견줄 수는 없습니다. 꼬리로 끓인 국물만 따로 잰 값은 이 자료에 없습니다.` },
   ],
   voice: '청효 한우곰탕은 꼬리 하나가 주인공인 국물이 아닙니다. 꼬리 25%에 사골 40%, 도가니 20%, 모둠뼈 15%를 함께 씁니다. 위 표의 꼬리곰탕 숫자를 청효 곰탕에 옮겨 읽으면 안 되는 이유입니다. 끓인 뒤에는 식혀서 굳어진 기름을 직접 걷어 내는 과정을 거칩니다. 이 과정의 순서는 [[@cheonghyo|청효 한우곰탕 소개]]에 손질, 끓이고, 식히고, 기름 제거 네 단계로 적혀 있습니다.',
 },

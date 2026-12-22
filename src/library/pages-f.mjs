@@ -14,7 +14,8 @@ const Y = g => kfic(`소고기, 한우(${g}등급), 양지(양지머리), 생것
 const y1pp = Y('1++'), y1 = Y('1'), y3 = Y('3'), u1pp = U('1++'), u1 = U('1'), u3 = U('3');
 const SUB = ['양지머리', '업진살', '앞치마살', '업진안살', '차돌박이', '치마살', '치마양지'].map(s => ({ s, r: kfic(`소고기, 한우(1등급), 양지(${s}), 생것`) }));
 const subMax = SUB.reduce((a, b) => (b.r.fat > a.r.fat ? b : a)), subMin = SUB.reduce((a, b) => (b.r.fat < a.r.fat ? b : a));
-const ys = kfic('소고기, 한우, 양지, 생것'), yb = kfic('소고기, 한우, 양지, 삶은것'), yg = kfic('소고기, 한우, 양지, 구운것(팬)'), kt = kfic('소 부산물, 꼬리, 생것');
+const ys = kfic('소고기, 한우, 양지, 생것'), yb = kfic('소고기, 한우, 양지, 삶은것'), yg = kfic('소고기, 한우, 양지, 구운것(팬)'), kt = kfic('소 부산물, 꼬리, 생것'), kkt = kfic('꼬리곰탕');
+const YALL = [y1pp, y3, u1pp, u3, ...SUB.map(x => x.r)]; // 등급·세부 부위가 적힌 한우 양지 생것
 const sumNote = rs => `표의 각 줄은 수분·단백질·지방·탄수화물·회분을 더하면 ${num(Math.min(...rs.map(sum)), 1)}~${num(Math.max(...rs.map(sum)), 1)}g이 되어 100g 기준 값으로 읽었습니다`;
 // 물의 몫만(또는 물과 지방의 몫을) 익힌 것에 맞췄을 때 생것의 100g당 값이 어떻게 되는지
 const onlyWater = (raw, ck) => { const k = (100 - ck.water) / (100 - raw.water); return { protein: raw.protein * k, fat: raw.fat * k }; };
@@ -80,15 +81,18 @@ export const pagesF = [
 {
   id: 'cmp-kkori-yangji-nut', type: 'cmp', slug: 'kkori-vs-yangji-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
   title: '꼬리와 양지, 날것 100g의 영양은 얼마나 비슷할까요?',
-  answer: `식품 영양정보에서 날것 100g은 꼬리 ${kt.kcal}kcal, 한우 양지 ${ys.kcal}kcal로 열량이 거의 같습니다. 지방도 꼬리 ${n1(kt.fat)}g, 양지 ${n1(ys.fat)}g으로 비슷하고, 단백질은 양지가 ${n1(ys.protein - kt.protein)}g 많습니다.`,
+  answer: `식품 영양정보에서 날것 100g은 꼬리 ${kt.kcal}kcal, 한우 양지 ${ys.kcal}kcal로 열량이 거의 같습니다. 지방도 꼬리 ${n1(kt.fat)}g, 양지 ${n1(ys.fat)}g으로 비슷하고, 단백질은 양지가 ${n1(ys.protein - kt.protein)}g 많습니다. 다만 같은 무게를 사면 꼬리는 먹는 부분이 절반쯤입니다.`,
   related: ['yangji-vs-kkori', 'kkorigomtang', 'yangji-salmeun-yeongyang', 'kkori'],
   blocks: [
     { g4: 1, label: '꼬리와 한우 양지, 생것 100g당 영양', a: '꼬리', b: '양지', source: KF, rows: [['열량 (kcal)', kt.kcal, ys.kcal, num(kt.kcal), num(ys.kcal)], ['단백질 (g)', kt.protein, ys.protein, n1(kt.protein), n1(ys.protein)], ['지방 (g)', kt.fat, ys.fat, n1(kt.fat), n1(ys.fat)], ['수분 (g)', kt.water, ys.water, n1(kt.water), n1(ys.water)]] },
-    { table: 1, caption: '꼬리와 한우 양지의 생것 100g당 영양 (식품 영양정보)', head: ['항목', '꼬리 생것', '한우 양지 생것', '차이(양지-꼬리)'], rows: [['에너지(kcal)', num(kt.kcal), num(ys.kcal), num(ys.kcal - kt.kcal)], ['수분(g)', n1(kt.water), n1(ys.water), n1(ys.water - kt.water)], ['단백질(g)', n1(kt.protein), n1(ys.protein), n1(ys.protein - kt.protein)], ['지방(g)', n1(kt.fat), n1(ys.fat), n1(ys.fat - kt.fat)], ['회분(g)', n1(kt.ash), n1(ys.ash), n1(ys.ash - kt.ash)]], source: KF, note: sumNote([kt, ys]) },
-    { h2: '값은 다른데 성분표는 닮았다' },
-    { p: `두 부위의 날것 성분표는 놀랄 만큼 가깝습니다. 열량 차이는 ${Math.abs(ys.kcal - kt.kcal)}kcal, 지방 차이는 ${n1(Math.abs(ys.fat - kt.fat))}g입니다. 다른 점은 수분과 단백질로, 꼬리는 수분이 ${n1(kt.water)}g으로 조금 많고 양지는 단백질이 ${n1(ys.protein)}g으로 조금 많습니다. 꼬리는 원자료에서 '소 부산물' 항목으로 분류되어 있고, 뼈를 포함해 쟀는지는 원자료에 따로 적혀 있지 않습니다.` },
-    { p: '경락 시장에서는 두 부위의 kg당 값이 열 배 넘게 차이 납니다. 날것의 성분표가 이렇게 비슷한데 값이 크게 다르다는 것은, 부위의 값이 영양 성분만으로 정해지지 않는다는 것을 보여 줍니다. 값의 차이는 [[yangji-vs-kkori|양지와 꼬리 비교]]에서 볼 수 있습니다.' },
-    { verdict: `날것 100g으로는 꼬리와 양지의 열량과 지방이 거의 같고, 단백질은 양지가 조금 많습니다. 두 부위의 큰 값 차이는 영양으로는 설명되지 않습니다.` },
+    { table: 1, caption: '꼬리와 한우 양지의 생것 100g당 영양 (식품 영양정보)', head: ['항목', '꼬리 생것', '한우 양지 생것', '차이(양지-꼬리)'], rows: [['에너지(kcal)', num(kt.kcal), num(ys.kcal), num(ys.kcal - kt.kcal)], ['수분(g)', n1(kt.water), n1(ys.water), n1(ys.water - kt.water)], ['단백질(g)', n1(kt.protein), n1(ys.protein), n1(ys.protein - kt.protein)], ['지방(g)', n1(kt.fat), n1(ys.fat), n1(ys.fat - kt.fat)], ['나트륨(mg)', num(kt.sodium), num(ys.sodium), num(ys.sodium - kt.sodium)]], source: KF, note: sumNote([kt, ys]) },
+    { p: `여기 쓴 양지는 등급과 세부 부위가 적히지 않은 한 줄입니다. 같은 자료에서 [[yangji-deunggeup-yeongyang|등급]]과 [[yangji-sobuwi-yeongyang|세부 부위]]를 나눈 한우 양지 생것 ${YALL.length}줄은 100g에 ${Math.min(...YALL.map(r => r.kcal))}~${Math.max(...YALL.map(r => r.kcal))}kcal로 폭이 큽니다. 어떤 양지를 고르느냐에 따라 꼬리와의 차이도 달라집니다. 꼬리는 한 줄뿐이고, 한우인지는 적혀 있지 않습니다.` },
+    { h2: '같은 무게를 사면 먹는 양도 같을까요?' },
+    { p: `같은 자료에 꼬리의 폐기율은 ${kt.refuse}, 양지의 폐기율은 ${ys.refuse}으로 적혀 있습니다. 폐기율은 보통 산 무게에서 먹지 않고 버리는 부분이 몇 %인지를 나타냅니다. 이 자료에는 단위가 적혀 있지 않지만 %로 읽으면, 꼬리 1kg에서 먹는 부분은 ${1000 * (1 - kt.refuse / 100)}g쯤이고 양지는 버리는 부분이 없습니다. 꼬리에서 무엇을 버리는 부분으로 보았는지는 적혀 있지 않습니다.` },
+    { p: `위 표를 버리는 부분을 뺀 100g으로 읽으면, 산 무게 100g으로 친 꼬리는 ${Math.round(kt.kcal * (1 - kt.refuse / 100))}kcal쯤입니다. 이 자료에 그 기준이 따로 적혀 있지는 않아 어림으로 보시면 됩니다.` },
+    { h2: '익히면 어떻게 달라질까요?' },
+    { p: `삶은 양지는 100g에 ${yb.kcal}kcal, 단백질 ${n1(yb.protein)}g, 지방 ${n1(yb.fat)}g입니다. 꼬리는 삶은 고기만 잰 값이 같은 자료에 없고, 국물 음식인 꼬리곰탕이 100g에 ${kkt.kcal}kcal로 올라 있습니다. 둘은 고기와 국이라 바로 견줄 수 없습니다. 양지는 [[yangji-salmeun-yeongyang|삶은 양지]] 쪽에, 꼬리는 [[kkorigomtang|꼬리곰탕]] 쪽에 따로 정리했습니다.` },
+    { verdict: `이 두 줄로 보면 날것 100g의 열량과 지방은 꼬리와 양지가 거의 같고, 단백질은 양지가 조금 많습니다. 같은 무게를 사면 먹는 부분은 꼬리가 절반쯤입니다.` },
   ],
   voice: `청효 한우곰탕에서 꼬리는 원재료의 25%로 사골 다음으로 큰 몫이고, 양지는 원재료 목록에 없습니다. 이 표의 성분이 국물에 얼마나 옮겨 가는지 잰 자료가 이 자료실에 없어, 여기서 청효 곰탕의 영양을 말하지 않습니다. 원재료와 끓이는 방식은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
 },

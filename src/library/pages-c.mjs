@@ -11,6 +11,9 @@ const mk100 = mfds('국수_막국수'), mkj = mfds('국수_쟁반막국수'), mk
 const mkOut = mkm.find(r => /외식/.test(r.origin));
 const mg = n => kfic(n);
 const grains = ['메밀, 도정, 생것', '메밀, 도정, 가루', '메밀 국수, 생것', '메밀 국수, 생것, 삶은것', '메밀 국수, 말린것', '메밀 국수, 말린것, 삶은것'].map(mg);
+const GR = { g: grains[0], f: grains[1], n: grains[2], nb: grains[3], d: grains[4], db: grains[5] };
+// 물을 뺀 나머지 100g으로 본 값, 그리고 물의 몫만 삶은 면에 맞췄을 때의 나트륨
+const dryK = r => Math.round(r.kcal / (100 - r.water) * 100), dryP = r => num(r.protein / (100 - r.water) * 100, 1), dryNa = (raw, ck) => num(Math.round(raw.sodium * (100 - ck.water) / (100 - raw.water)));
 const C5 = ['안심', '등심', '설도', '양지', '갈비'].map(p => ({ p, c: cons(p, '1++등급') }));
 // 100g·100mL 값에 자료에 적힌 전체 양을 곱한 한 그릇 줄
 const bowlRow = (label, r) => { const x = bowl(r); return [label, `${num(x.weight, x.weight % 1 ? 1 : 0)}${x.unit}`, `${num(x.kcal)}kcal`, `${num(x.sodium)}mg`]; };
@@ -102,16 +105,19 @@ export const pagesC = [
 {
   id: 'bw-grain', type: 'buckwheat', slug: 'memil-gongjeong', rel: 'direct', sources: [KF, OW], note: NOTE_KF, voiceBrand: 'jiwolli',
   title: '메밀이 가루가 되고 국수가 되고 삶기면, 영양은 어떻게 바뀔까요?',
-  answer: `100g 기준으로 메밀 도정 생것은 ${mg('메밀, 도정, 생것').kcal}kcal이고, 삶은 메밀국수는 ${mg('메밀 국수, 생것, 삶은것').kcal}kcal로 3분의 1 수준입니다. 가장 큰 이유는 삶는 동안 수분이 늘기 때문입니다.`,
-  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'gomtang-beom', 'memil-soba-mukguk'],
+  answer: `100g당 열량은 메밀 알곡(도정) ${GR.g.kcal}kcal, 생면 ${GR.n.kcal}kcal, 삶은 면 ${GR.nb.kcal}kcal입니다. 삶은 면이 낮은 것은 대부분 물이 늘었기 때문입니다. 나트륨은 생면 ${GR.n.sodium}mg, 삶은 면 ${GR.nb.sodium}mg으로 열 배 넘게 차이가 납니다.`,
+  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'memil-soba-mukguk'],
   blocks: [
-    { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '지방(g)'], rows: grains.map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.fat, 1)]), source: KF, note: NOTE_KF },
-    { g5: 1, label: '메밀 형태별 100g당 열량 (kcal)', rows: [...grains].sort((a, b) => b.kcal - a.kcal).map(r => [r.name.replace('메밀 국수', '국수').replace('메밀, 도정', '도정'), r.kcal, num(r.kcal), /삶은것/.test(r.name)]), source: KF, note: '굵은 막대는 삶은 것' },
-    { p: `메밀 도정 생것은 수분이 ${num(mg('메밀, 도정, 생것').water, 1)}g이고 열량이 ${mg('메밀, 도정, 생것').kcal}kcal입니다. 가루로 빻으면 수분이 ${num(mg('메밀, 도정, 가루').water, 1)}g으로 줄어 열량이 ${mg('메밀, 도정, 가루').kcal}kcal로 오릅니다. 이것은 가루가 더 영양가 있다는 뜻이 아니라 같은 100g 안에 물이 덜 들어 있다는 뜻입니다.` },
-    { p: `국수로 만든 생면은 수분이 ${num(mg('메밀 국수, 생것').water, 1)}g, 열량이 ${mg('메밀 국수, 생것').kcal}kcal이고, 이것을 삶으면 수분이 ${num(mg('메밀 국수, 생것, 삶은것').water, 1)}g으로 크게 늘어 열량이 ${mg('메밀 국수, 생것, 삶은것').kcal}kcal로 내려갑니다. 말린 국수는 수분이 ${num(mg('메밀 국수, 말린것').water, 1)}g이라 ${mg('메밀 국수, 말린것').kcal}kcal로 국수 가운데 가장 높고, 삶으면 ${mg('메밀 국수, 말린것, 삶은것').kcal}kcal가 됩니다. 같은 메밀도 형태에 따라 100g의 의미가 이렇게 다릅니다.` },
-    { p: `단백질도 비슷하게 움직입니다. 도정 생것은 ${num(mg('메밀, 도정, 생것').protein, 1)}g, 삶은 생면은 ${num(mg('메밀 국수, 생것, 삶은것').protein, 1)}g입니다. 식당에서 막국수를 먹을 때 접하는 것은 마지막 줄들, 즉 삶은 면입니다. 메밀국수에 메밀 가루가 얼마나 들어가는지는 가게마다 다르고, 자료에도 함량이 구분되어 있지 않다는 점을 알아 두세요.` },
+    { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '나트륨(mg)'], rows: grains.map(r => [r.name.replace('메밀, 도정, 생것', '메밀 알곡(도정)').replace('메밀, 도정, 가루', '메밀가루(도정)').replace('메밀 국수, 생것, 삶은것', '생면을 삶은 것').replace('메밀 국수, 말린것, 삶은것', '말린 면을 삶은 것').replace('메밀 국수, 생것', '메밀 생면').replace('메밀 국수, 말린것', '메밀 말린 면'), num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.sodium)]), source: KF, note: NOTE_KF },
+    { h2: '삶으면 열량이 정말 줄까요?' },
+    { p: `100g으로 재면 낮아지지만, 면에 든 열량이 사라진 것은 아닙니다. 생면은 100g 가운데 물이 ${num(GR.n.water, 1)}g이고 삶은 면은 ${num(GR.nb.water, 1)}g입니다. 물을 뺀 나머지 100g으로 계산하면 여섯 줄 모두 ${Math.min(...grains.map(dryK))}~${Math.max(...grains.map(dryK))}kcal로 비슷합니다. 생면 100g을 삶으면 물을 먹어 무게가 늘기 때문에, 삶은 면 100g에는 면이 그만큼 적게 들어 있습니다.` },
+    { h2: '나트륨은 어디로 갔을까요?' },
+    { p: `생면은 100g에 ${GR.n.sodium}mg인데 삶은 면은 ${GR.nb.sodium}mg이고, 말린 면은 ${GR.d.sodium}mg인데 삶은 면은 ${GR.db.sodium}mg입니다. 물이 늘어난 것만으로는 이만큼 줄지 않습니다. 물의 몫만 맞추면 생면은 ${dryNa(GR.n, GR.nb)}mg, 말린 면은 ${dryNa(GR.d, GR.db)}mg쯤이어야 합니다. 면에 든 소금이 삶는 물로 빠져나간 것으로 보입니다. 메밀 알곡에는 ${GR.g.sodium}mg밖에 없습니다.` },
+    { h2: '단백질도 물 때문에 달라질까요?' },
+    { p: `단백질은 물만으로 설명되지 않습니다. 물을 뺀 100g으로 계산하면 메밀 알곡이 ${dryP(GR.g)}g, 생면이 ${dryP(GR.n)}g, 말린 면이 ${dryP(GR.d)}g으로 서로 다릅니다. 국수에 메밀가루와 다른 가루가 얼마나 들어갔는지는 이 자료에 적혀 있지 않습니다. 그래서 "메밀국수의 단백질은 메밀만큼"이라고 말할 수는 없습니다.` },
+    { p: `식당에서 드시는 막국수의 면은 표에서 삶은 면에 가깝습니다. 여기에 국물과 양념이 더해진 한 그릇의 값은 [[makguksu-ilingbun|막국수 한 그릇의 열량과 나트륨]]에 있습니다.` },
   ],
-  voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표처럼 일반 자료로 설명할 수 있는 것은 메밀이 가루가 되고 면이 되고 삶기는 동안 수분이 얼마나 바뀌는가 하는 사실이고, 그것을 이 매장의 숫자로 오해하지 않도록 구분해 두었습니다. 면을 뽑는 곳 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
+  voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표는 일반 메밀과 메밀국수의 값이며, 이 매장의 면을 잰 값이 아닙니다. 매장 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
 },
 {
   id: 'cmp-trend', type: 'cmp', slug: 'sobija-gagyeok-heureum', rel: 'direct', sources: [CO, OW], refs: ['ref-unit'],
