@@ -105,7 +105,7 @@ export const pagesA = [
     { p: `kg당 값만 보면 꼬리가 비싸지만 한 두당 거래 무게는 사골이 더 나갑니다. 거래 무게를 두수로 나눈 값이고, 소 한 마리에서 나오는 양을 잰 것은 아닙니다. 그래도 한 두당 금액은 꼬리가 ${won(kkori.amount / kkori.heads)}, 사골이 ${won(sagol.amount / sagol.heads)}으로 꼬리가 약 ${(kkori.amount / kkori.heads / (sagol.amount / sagol.heads)).toFixed(1)}배였습니다. kg당 값의 차이(약 ${(kkori.avg / sagol.avg).toFixed(1)}배)보다는 작습니다.` },
     { verdict: '둘 중 하나만 써야 하는 것은 아닙니다. 맛은 견준 자료가 없어 어느 쪽이 낫다고 정하지 않습니다. kg당 경락가는 사골이 더 낮았습니다.' },
   ],
-  voice: '청효 한우곰탕은 이 질문에 둘 다라고 답합니다. 국물에 쓰는 뼈는 사골 40%, 꼬리 25%, 도가니 20%, 모둠뼈 15%입니다. 사골이 가장 큰 몫이고 꼬리가 두 번째입니다. 국물은 조미료와 추출물, 분말 없이 한우 뼈를 오래 끓여 냅니다.',
+  voice: '청효 한우곰탕은 이 질문에 둘 다라고 답합니다. 국물에 쓰는 뼈를 100으로 보면 사골이 40으로 가장 많고, 꼬리가 25로 두 번째입니다. 나머지 35는 도가니와 모둠뼈입니다. 국물은 조미료와 추출물, 분말 없이 한우 뼈를 오래 끓여 냅니다.',
 },
 {
   id: 'cmp-yangji-sagol', type: 'cmp', slug: 'yangji-vs-sagol', rel: 'direct', sources: [AU, OW], refs: ['ref-sagol', 'ref-cuts', 'ref-gomguk', 'ref-matsungbun'],
