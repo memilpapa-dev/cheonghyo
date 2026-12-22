@@ -21,7 +21,11 @@ export function paragraphs(body) {
 }
 // 줄 전체가 우리 사이트 주소면 긴 주소 대신 "자세히 보기 →" 로 보여 준다(폰에서 주소가 화면 밖으로 넘치지 않게).
 const ALONE = /^\s*(?:https:\/\/cheonghyo\.beomihub\.com)?(\/(?:library|cheonghyo|jiwolli|story|news)\/[a-z0-9\-\/]*)\s*$/;
+// "출처: 이름 <https://주소>" 줄은 이름을 누르면 원문이 새 창으로 열리게 한다(주소 글자는 안 보임).
+const SOURCE = /^출처: (.+) <(https:\/\/[^\s<>"']+)>$/;
 function line(l) {
+  const s = l.match(SOURCE);
+  if (s) return `<a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a>`;
   const m = l.match(ALONE);
   return m ? `<a href="${m[1]}">자세히 보기 →</a>` : linkify(esc(l));
 }

@@ -40,3 +40,9 @@ test('key never leaks in logs', () => {
   const u = buildUrl(k, '20261207');
   assert.doesNotMatch(redact('fail ' + u, k), /abc/);
 });
+
+test('출처 줄은 이름만 보이는 바깥 링크가 되고, 그 밖의 바깥 주소와 위험한 주소는 글자로 남는다', () => {
+  assert.equal(paragraphs('출처: 가 & 나 <https://a.kr/x?b=1&c=2>'), '<p><a href="https://a.kr/x?b=1&amp;c=2" target="_blank" rel="noopener">가 &amp; 나</a></p>');
+  assert.ok(!paragraphs('출처: 나쁨 <javascript:alert(1)>').includes('<a'));
+  assert.ok(!paragraphs('https://a.kr/x').includes('<a'));
+});
