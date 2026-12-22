@@ -4,7 +4,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..',
 const J = n => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library', n), 'utf8'));
 const A = J('auction.json'), C = J('consumer.json'), K = J('kfic.json'), M = J('mfds.json'), R = J('recipes.json');
 const SRC = J('../registry/sources.json').sources;
-SRC['cheonghyo-owner'] = { name: '청효 대표 확인 사실 (브랜드 글 3편·표시사항)', checked_at: '2026-12-10', as_of: '대표 직접 확인' };
+SRC['cheonghyo-owner'] = { name: '청효 대표 확인 사실 (브랜드 글 3편·제품 용량과 가격·매장 메뉴)', checked_at: '2026-12-10', as_of: '대표 직접 확인' };
 export const won = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
 export const num = (n, d = 0) => Number(n).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
 export const source = id => SRC[id];

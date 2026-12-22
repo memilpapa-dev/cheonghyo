@@ -25,7 +25,7 @@ const plain = t => t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
 for (const P of PAGES) {
   const p = `/library/${P.slug}/`, description = plain(P.answer);
   const dates = published(p, { record: open }); // 새 쪽은 공개 빌드 때 오늘 날짜가 data/library/published.json 에 남는다
-  const ld = dates ? articleLd(ctx, P, { description, dates, typeLabel: TYPE_LABEL[P.type], sourceNames: [...new Set(P.sources)].map(i => source(i).name) }) : [];
+  const ld = dates ? articleLd(ctx, P, { description, dates, typeLabel: TYPE_LABEL[P.type], sourceNames: [...new Set([...P.sources, ...(P.refs || [])])].map(i => source(i).name) }) : [];
   const html = shell(ctx, { title: P.title, description, path: p, nav: 'library', ogType: 'article', jsonld: ld, mainAttrs: `data-page-type="${P.type === 'cmp' ? 'cmp' : P.type}" data-relation="${P.rel}"`, body: renderPage(base, P, dates) });
   put(p, html);
 }

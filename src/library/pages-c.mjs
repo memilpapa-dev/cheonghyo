@@ -97,13 +97,13 @@ export const pagesC = [
   voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표처럼 일반 자료로 설명할 수 있는 것은 메밀이 가루가 되고 면이 되고 삶기는 동안 수분이 얼마나 바뀌는가 하는 사실이고, 그것을 이 매장의 숫자로 오해하지 않도록 구분해 두었습니다. 면을 뽑는 곳 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
 },
 {
-  id: 'cmp-trend', type: 'cmp', slug: 'sobija-gagyeok-heureum', rel: 'direct', sources: [CO, OW],
+  id: 'cmp-trend', type: 'cmp', slug: 'sobija-gagyeok-heureum', rel: 'direct', sources: [CO, OW], refs: ['ref-unit'],
   title: '1++ 한우, 5월부터 10월까지 소비자가격은 어떻게 움직였을까요?',
   answer: `5개 부위 1++ 소비자가격은 5월부터 10월까지 모두 올랐고, 가장 많이 오른 부위는 ${(() => { const r = C5.map(x => [x.p, x.c.v[5] / x.c.v[0] - 1]).sort((a, b) => b[1] - a[1])[0]; return `${r[0]}(약 ${Math.round(r[1] * 100)}%)`; })()}입니다.`,
   related: ['yangji', 'grade-gap', 'buwi-gyeongrakga', 'sagol'],
   blocks: [
     { g4: 1, label: '1++ 한우 소비자가격, 5월과 10월 (100g당 원)', a: '5월', b: '10월', source: CO, rows: C5.map(x => [x.p, x.c.v[0], x.c.v[5], num(x.c.v[0]), num(x.c.v[5])]) },
-    { table: 1, caption: '1++ 한우 부위별 소비자가격 변화 (2026년 5월 → 10월)', head: ['부위', '5월(원)', '10월(원)', '오른 정도'], rows: C5.map(x => [x.p, num(x.c.v[0]), num(x.c.v[5]), `${Math.round((x.c.v[5] / x.c.v[0] - 1) * 100)}%`]), source: CO, note: '축산물품질평가원 소비자가격, 100g 기준' },
+    { table: 1, caption: '1++ 한우 부위별 소비자가격 변화 (2026년 5월 → 10월)', head: ['부위', '5월(원)', '10월(원)', '오른 정도'], rows: C5.map(x => [x.p, num(x.c.v[0]), num(x.c.v[5]), `${Math.round((x.c.v[5] / x.c.v[0] - 1) * 100)}%`]), source: CO, note: '축산물품질평가원 소비자가격, 단위는 축산유통정보의 원/100g 표기를 따름' },
     { g3: 1, label: '1++ 양지와 설도의 달별 소비자가격', months: C5[0].c.months, series: [{ name: '양지', v: cons('양지', '1++등급').v }, { name: '설도', v: cons('설도', '1++등급').v }], source: CO, unit: '원' },
     { p: `부위마다 오른 폭이 다릅니다. 안심은 ${num(C5[0].c.v[0])}원에서 ${num(C5[0].c.v[5])}원으로, 갈비는 ${num(C5[4].c.v[0])}원에서 ${num(C5[4].c.v[5])}원으로 올랐고, 곰탕에 쓰는 양지는 ${num(C5[3].c.v[0])}원에서 ${num(C5[3].c.v[5])}원이 되었습니다. 이 값은 100g 단위의 소매 가격으로, 도매 경락가와는 별개의 자료입니다.` },
     { p: '무엇 때문에 올랐는지는 이 자료에 나오지 않아, 이 쪽은 방향과 폭만 보여 드립니다. 소비자가격은 가게와 지역, 판매 방식에 따라 달라지므로 실제 구매가는 이 숫자와 다를 수 있습니다.' },

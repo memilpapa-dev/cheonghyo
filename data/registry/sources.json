@@ -42,10 +42,11 @@
       "id_field": "식품코드",
       "license": "이용허락범위 제한 없음",
       "commercial_ok": true,
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-22",
       "updated_at": "2026-10-21",
       "notes": "'-'는 미측정, 'Tr'은 미량. 청효 제품 측정값으로 쓰지 않는다",
-      "as_of": "원천 2026-10판"
+      "as_of": "원천 2026-10판",
+      "check_note": "2026-12-22: 공공데이터포털 수정일 2026-10-21(1회성 자료)로 받은 판본과 같음, 받은 CSV에서 다시 뽑은 27줄이 사이트 값과 모두 같음"
     },
     "nias-hanwoo-100qa": {
       "name": "국립축산과학원 축산 100문100답(한우)",
@@ -98,16 +99,109 @@
       "license": "이용허락범위 제한 없음, 무료 (대표 캡처 2026-12-07; 이용조건 화면과 자료명 화면은 1분 간격 두 장이라 같은 자료로 판단)",
       "commercial_ok": true,
       "checked_at": "2026-12-07",
-      "notes": "단위는 자료 설명에도 없음(품목코드·부위명·기준연월·평균가격). 경락가와 견줘 100g당으로 판단 — 원자료 확인 필요",
+      "notes": "data.go.kr 자료 설명에는 단위가 없고 등급 칸도 없음(2026-12-22 확인). 우리 CSV는 부위 5종·등급별이라 축산유통정보(단위 원/100g) 화면과 구성이 같음. 받은 곳은 대표 확인 필요. 값 대조는 못 해서 확인일은 갱신하지 않음",
       "as_of": "2026년 5~10월"
     },
     "mfds-food-nutrition": {
       "name": "식약처 통합식품영양성분정보(음식) CSV 19,669행",
       "license": "제한 없음 — 대표 확인(owner attestation 2026-12-08). 농진청 출처 97행·프랜차이즈 업체 제공 15,156행은 제외",
       "commercial_ok": true,
-      "checked_at": "2026-12-08",
+      "checked_at": "2026-12-22",
       "notes": "외식 프랜차이즈 업체 제공 15,156행은 쓰지 않음",
-      "as_of": "식약처 공개본(대표 내려받음 2026-12)"
+      "as_of": "식약처 공개본(대표 내려받음 2026-12)",
+      "url": "https://www.data.go.kr/data/15100070/standard.do",
+      "check_note": "2026-12-22: 공공데이터포털 수정일 2026-12-01로 받은 날(12-08) 뒤에 바뀌지 않음, 받은 CSV(데이터기준일자 2026-11-25)에서 다시 뽑은 32줄이 사이트 값과 모두 같음"
+    },
+    "ref-cuts": {
+      "name": "농사로 「쇠고기 부위별 100% 활용법」 (국립축산과학원 협조)",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpNo=505",
+      "as_of": "2009년",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "대분할 10부위의 위치. 문장은 풀어 쓰고 그림·원문은 옮기지 않는다"
+    },
+    "ref-uses": {
+      "name": "농촌진흥청 「알아두면 유익한 쇠고기·돼지고기 상식」",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148677337",
+      "as_of": "2009년 10월 1일",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "국·탕용과 구이용 부위"
+    },
+    "ref-sagol": {
+      "name": "축산물등급판정소 「사골의 영양적 가치와 효율적 이용」",
+      "url": "https://koreascience.kr/article/JAKO200272540185491.pdf",
+      "as_of": "2002년 1월",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "앞사골·뒷사골, 8개, 6시간씩 세 번. 원문의 건강 문장은 쓰지 않는다"
+    },
+    "ref-yangji": {
+      "name": "축산물품질평가원 소식지 (국거리용 쇠고기 부위)",
+      "url": "https://koreascience.kr/article/JAKO201257749416814.pdf",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "양지머리 용도"
+    },
+    "ref-tteokguk": {
+      "name": "한국민족문화대백과사전 「조랭이떡국」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0051699",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "사골 국물"
+    },
+    "ref-tteok": {
+      "name": "한국민족문화대백과사전 「떡국」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017198",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "양지머리 국물"
+    },
+    "ref-gomguk": {
+      "name": "한국민족문화대백과사전 「곰국」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0004201",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "곰탕 재료, 시의전서의 꼬리"
+    },
+    "ref-seolleong": {
+      "name": "한국민족문화대백과사전 「설렁탕」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029016",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "설렁탕 재료"
+    },
+    "ref-oil": {
+      "name": "식품안전나라 식품공전 「식용유지류」",
+      "url": "https://www.foodsafetykorea.go.kr/popup/safefoodlife/food/foodRvlv/foodRvlvDetail.do?rvlv_no=28",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "압착참기름·압착들기름 정의. 볶음은 나오지 않는다"
+    },
+    "ref-unit": {
+      "name": "축산물품질평가원 축산유통정보 「기간별 가격」 (소비자가격 단위)",
+      "url": "https://www.ekapepia.com/v3/price/consumer/periodPrice.do?boardInfoNo=&menuSn=40",
+      "checked_at": "2026-12-22",
+      "recheck_days": 365,
+      "commercial_ok": null,
+      "notes": "단위 원/100g, 부위 5종(안심·등심·양지·갈비·설도)"
+    },
+    "store-info": {
+      "name": "지월리 메밀향 매장 정보 (주소·영업시간·휴무·전화·메뉴 가격)",
+      "license": "자사 자료",
+      "commercial_ok": true,
+      "checked_at": "2026-12-07",
+      "as_of": "네이버 플레이스 캡처 4장 + 대표 확정",
+      "notes": "모든 쪽 머리·바닥과 지월리 쪽에 쓰임. 다시 확인은 대표만 할 수 있음"
     }
   },
   "sources_note": " as_of=자료가 가리키는 시점, checked_at=받아서 확인한 날, 다음 확인일=checked_at+30일(§2.6)."
