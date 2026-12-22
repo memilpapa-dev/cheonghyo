@@ -86,7 +86,7 @@ export const pagesD = [
 {
   id: 'cmp-kkori-ujok', type: 'cmp', slug: 'kkori-vs-ujok', rel: 'direct', sources: [AU, OW],
   title: '꼬리와 우족, 뼈 부위 가운데 어느 쪽이 더 비쌀까요?',
-  answer: `${AUC_MONTH} 경락 평균가는 꼬리 kg당 ${won(kkori.all.avg)}, 우족 ${won(ujok.all.avg)}으로 꼬리가 약 ${x1(kkori.all.avg, ujok.all.avg)}배였습니다. 1++와 1등급의 차이는 꼬리 ${gap(kkori)}%, 우족 ${gap(ujok)}%였습니다.`,
+  answer: `${AUC_MONTH} 경락 평균가는 꼬리 kg당 ${won(kkori.all.avg)}, 우족 ${won(ujok.all.avg)}으로 꼬리가 약 ${x1(kkori.all.avg, ujok.all.avg)}배였습니다. 1++는 1등급보다 꼬리가 ${gap(kkori)}% 높았고, 우족은 ${-gap(ujok)}% 낮았습니다.`,
   related: ['kkori', 'ujok-vs-sagol', 'kkori-vs-sagol', 'kkorigomtang', 'kkori-vs-jappyeo'],
   blocks: [
     { g4: 1, label: `꼬리와 우족의 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '꼬리', b: '우족', source: AU, rows: g4rows(kkori, ujok) },
@@ -95,7 +95,7 @@ export const pagesD = [
     { p: `꼬리 ${num(kkori.all.heads)}두, 우족 ${num(ujok.all.heads)}두로 거래된 소의 수는 거의 같았습니다. 거래 무게도 꼬리 ${num(kkori.all.weight)}kg, 우족 ${num(ujok.all.weight)}kg으로 꼬리가 약 ${x1(kkori.all.weight, ujok.all.weight)}배였습니다. 한 두당으로는 꼬리 ${kgHead(kkori.all)}kg, 우족 ${kgHead(ujok.all)}kg입니다. 값과 무게가 함께 높다 보니 거래 금액은 꼬리가 우족의 약 ${x1(kkori.all.amount, ujok.all.amount)}배였습니다.` },
     { p: `등급이 값에 주는 영향은 반대였습니다. 꼬리는 1++ 등급이 ${won(kkori.g1pp.avg)}, 1등급이 ${won(kkori.g1.avg)}으로 1++가 ${gapWord(kkori)}. 우족은 1++가 ${gapWord(ujok)}. 이 달 우족은 1++와 1등급의 값이 거의 같았습니다.` },
     { p: `최고가로 보면 꼬리는 kg당 ${won(kkori.all.max)}, 우족은 ${won(auc('우족').max)}까지 거래됐습니다. 최저가는 꼬리 ${won(kkori.all.min)}, 우족 ${won(ujok.all.min)}입니다. 최저가가 평균보다 한참 낮아, 평균 한 줄만으로 실제 거래값을 짐작하기는 어렵습니다.` },
-    { verdict: `${AUC_MONTH} 경락가로 꼬리는 우족보다 kg당 약 ${x1(kkori.all.avg, ujok.all.avg)}배 비쌌습니다. 등급에 따른 값 차이는 꼬리에서만 뚜렷했습니다.` },
+    { verdict: `${AUC_MONTH} 경락가로 꼬리는 우족보다 kg당 약 ${x1(kkori.all.avg, ujok.all.avg)}배 비쌌습니다. 1++와 1등급의 값 차이는 꼬리에서만 뚜렷했습니다.` },
   ],
   voice: `청효 한우곰탕에서 꼬리는 원재료의 25%로, 사골 다음으로 큰 몫입니다. 우족은 원재료 표에 없습니다. 꼬리를 포함한 네 가지 뼈는 모두 1++ 한우이고, 7시간씩 세 번 끓이는 동안 국물이 됩니다. 꼬리의 등급별 경락가는 [[kkori|꼬리 쪽]]에 표로 있습니다.`,
 },

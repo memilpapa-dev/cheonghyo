@@ -58,7 +58,7 @@ export const pagesG = [
     { g4: 1, label: `우둔과 설도의 등급별 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '우둔', b: '설도', source: AU, rows: g4rows(udun, seoldo) },
     { table: 1, caption: `우둔과 설도의 경락 거래 요약 (${AUC_MONTH})`, ...sumTable('우둔', udun.all, '설도', seoldo.all), source: AU, note: NOTE },
     { h2: '1++·1+·1등급 값이 거의 같았던 우둔' },
-    { p: `우둔은 1++ 등급 ${won(udun.g1pp.avg)}, 1등급 ${won(udun.g1.avg)}으로 값이 거의 같았습니다. 1+ 등급도 ${won(auc('우둔', '1+').avg)}이어서 세 등급이 kg당 1,000원 안쪽에 모였습니다. 설도는 1++ ${won(seoldo.g1pp.avg)}, 1등급 ${won(seoldo.g1.avg)}으로 차이가 ${won(seoldo.g1pp.avg - seoldo.g1.avg)}이었습니다. 우둔도 2등급은 ${won(udun.g2.avg)}으로 낮았습니다.` },
+    { p: `우둔은 1++ 등급 ${won(udun.g1pp.avg)}, 1등급 ${won(udun.g1.avg)}으로 값이 거의 같았습니다. 1+ 등급도 ${won(auc('우둔', '1+').avg)}이어서 세 등급이 kg당 1,000원 안쪽에 모였습니다. 설도는 1++ ${won(seoldo.g1pp.avg)}, 1등급 ${won(seoldo.g1.avg)}으로 차이가 ${won(seoldo.g1pp.avg - seoldo.g1.avg)}이었습니다. 다만 우둔의 2등급은 ${won(udun.g2.avg)}으로 더 낮았습니다.` },
     { p: `거래 규모는 설도가 컸습니다. 경락 두수는 설도 ${num(seoldo.all.heads)}두, 우둔 ${num(udun.all.heads)}두로 약 ${x1(seoldo.all.heads, udun.all.heads)}배이고, 거래 무게도 설도 ${num(seoldo.all.weight)}kg, 우둔 ${num(udun.all.weight)}kg입니다. 한 두당 거래 무게는 우둔 ${kgHead(udun.all)}kg, 설도 ${kgHead(seoldo.all)}kg이었습니다.` },
     { p: `값의 폭은 둘 다 좁았습니다. 우둔은 kg당 ${won(udun.all.min)}~${won(udun.all.max)}, 설도는 ${won(seoldo.all.min)}~${won(seoldo.all.max)}에서 거래됐습니다. 평균 한 줄로도 실제 거래값을 비교적 잘 짐작할 수 있는 부위들입니다.` },
     { verdict: `${AUC_MONTH} 경락가로 우둔이 설도보다 약 ${pct(udun.all.avg, seoldo.all.avg)}% 비쌌고, 우둔은 1++·1+·1등급의 값이 거의 같았습니다.` },

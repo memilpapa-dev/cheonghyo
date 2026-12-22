@@ -53,14 +53,14 @@ export const pagesB = [
   voice: '청효가 만드는 제품은 한우곰탕입니다. 한 봉은 550g이며 가격은 13,000원입니다. 여러 가지 뼈를 섞어 21시간 끓이는 구성이라, 이 쪽의 설렁탕 숫자를 청효 한우곰탕에 그대로 옮겨 읽어서는 안 됩니다. 이름이 비슷한 국물 음식을 비교할 때는 자료의 기준부터 확인해야 한다는 뜻으로 이 쪽을 만들었습니다. 상세한 제품 정보는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
 },
 {
-  id: 'nut-kkori', type: 'nutrition', slug: 'kkorigomtang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  id: 'nut-kkori', type: 'nutrition', slug: 'kkorigomtang', rel: 'direct', sources: [KF, MF, OW], note: NOTE_KF,
   title: '꼬리곰탕은 꼬리 그대로보다 열량이 왜 훨씬 낮을까요?',
   answer: `100g당 꼬리 생것은 ${kt.kcal}kcal인데 꼬리곰탕은 ${kk.kcal}kcal입니다. 국물이 되면서 수분이 ${num(kt.water, 1)}g에서 ${num(kk.water, 1)}g으로 늘고 지방은 ${num(kt.fat, 1)}g에서 ${num(kk.fat, 1)}g으로 줄기 때문입니다.`,
   related: ['kkori', 'gomtang-4jong', 'gomtang-beom', 'seolleongtang'],
   blocks: [
     { table: 1, caption: '꼬리와 곰탕 계열 국물의 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)'], rows: [kt, kk, kd, kfic('사골국, 인스턴트')].map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.fat, 1)]), source: KF, note: NOTE_KF },
-    { p: `재료와 완성된 국물의 차이는 수분에서 시작합니다. 날것의 꼬리는 수분이 ${num(kt.water, 1)}g이고 지방이 ${num(kt.fat, 1)}g이지만, 꼬리곰탕은 물을 넉넉히 넣어 끓이므로 수분이 ${num(kk.water, 1)}g으로 올라가고 지방은 ${num(kk.fat, 1)}g으로 내려갑니다. 지방이 ${num(kt.fat, 1)}g에서 ${num(kk.fat, 1)}g으로 줄어드는 것은 끓이는 동안 기름이 우러나 국물 위에 뜨는 것을 걷어 내거나 국물에 희석되기 때문으로 해석할 수 있습니다.` },
-    { p: `단백질은 꼬리 생것이 ${num(kt.protein, 1)}g, 꼬리곰탕이 ${num(kk.protein, 1)}g으로 크게 줄지 않았습니다. 고기 건더기가 함께 담긴 값으로 보입니다. 그래서 국물만 마셨을 때와 건더기까지 먹었을 때의 숫자가 다르다는 점도 염두에 둘 필요가 있습니다. 도가니탕은 열량 ${kd.kcal}kcal에 지방 ${num(kd.fat, 1)}g으로 꼬리곰탕보다 낮습니다. 식약처 자료의 도가니탕 가정식 값(100g당 ${dg.kcal}kcal)과도 달라, 자료마다 차이가 있습니다.` },
+    { p: `재료와 완성된 국물의 차이는 수분에서 시작합니다. 날것의 꼬리는 수분이 ${num(kt.water, 1)}g이고 지방이 ${num(kt.fat, 1)}g이지만, 꼬리곰탕은 물을 넉넉히 넣어 끓이므로 수분이 ${num(kk.water, 1)}g으로 올라가고 지방은 ${num(kk.fat, 1)}g으로 내려갑니다. 어떻게 끓였고 건더기를 얼마나 담아 쟀는지는 자료에 나오지 않습니다.` },
+    { p: `단백질은 꼬리 생것이 ${num(kt.protein, 1)}g, 꼬리곰탕이 ${num(kk.protein, 1)}g으로 크게 줄지 않았습니다. 도가니탕은 열량 ${kd.kcal}kcal에 지방 ${num(kd.fat, 1)}g으로 꼬리곰탕보다 낮습니다. 식약처 자료의 도가니탕 가정식 값(100g당 ${dg.kcal}kcal)과도 달라, 자료마다 차이가 있습니다.` },
     { p: `사골국 인스턴트 제품은 100g당 ${kfic('사골국, 인스턴트').kcal}kcal로 훨씬 낮은데, 인스턴트 제품의 값이라 직접 끓인 국물과 같은 잣대로 비교할 수 없습니다.` },
   ],
   voice: '청효 한우곰탕은 꼬리 하나가 주인공인 국물이 아닙니다. 꼬리 25%에 사골 40%, 도가니 20%, 모둠뼈 15%를 함께 씁니다. 위 표의 꼬리곰탕 숫자를 청효 곰탕에 옮겨 읽으면 안 되는 이유입니다. 끓인 뒤에는 식혀서 굳어진 기름을 직접 걷어 내는 과정을 거칩니다. 이 과정의 순서는 [[@cheonghyo|청효 한우곰탕 소개]]에 손질, 끓이고, 식히고, 기름 제거 네 단계로 적혀 있습니다.',

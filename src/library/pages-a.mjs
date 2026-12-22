@@ -27,15 +27,15 @@ export const pagesA = [
   voice: '청효 한우곰탕은 1++ 한우의 사골 40%, 꼬리 25%, 도가니 20%, 모둠뼈 15%로 끓입니다. 이 가운데 사골이 가장 큰 몫입니다. 무쇠 가마솥에서 7시간씩 세 번, 모두 21시간을 끓인 뒤 식혀서 굳은 기름을 걷어 냅니다. 한 봉은 550g이며 [[@cheonghyo|청효 한우곰탕 소개]]에서 만드는 과정을 볼 수 있습니다.',
 },
 {
-  id: 'cut-kkori', type: 'cut', slug: 'kkori', rel: 'direct', sources: [AU, OW], refs: ['ref-gomguk'],
+  id: 'cut-kkori', type: 'cut', slug: 'kkori', rel: 'direct', sources: [AU, OW], refs: ['ref-gomguk', 'ref-sagol'],
   title: '꼬리는 어떤 부위이고, 사골과는 무엇이 다를까요?',
   answer: '꼬리는 소의 맨 뒤쪽 부위이고, 사골은 앞다리와 뒷다리 뼈입니다. 꼬리는 꼬리곰탕의 주재료이며, 청효 한우곰탕에서는 원재료의 25%를 차지합니다.',
   related: ['sagol', 'kkori-vs-sagol', 'kkorigomtang', 'buwi-gyeongrakga', 'kkori-vs-yangji-yeongyang', 'kkori-vs-galbi'],
   blocks: [
     { map: 1, label: '꼬리의 위치', on: [2], names: [[], [], ['꼬리']], cap: '꼬리는 소의 맨 뒤쪽입니다.' },
     { h2: '경락 시장에서 본 꼬리' },
-    { p: `${AUC_MONTH} 경락 시장에서 꼬리는 ${num(kkori.heads)}두가 거래됐고 평균 가격은 kg당 ${won(kkori.avg)}이었습니다. 같은 달 사골 평균 ${won(sagol.avg)}의 약 ${(kkori.avg / sagol.avg).toFixed(1)}배이고, 우족 ${won(ujok.avg)}, 잡뼈 ${won(jabppyeo.avg)}보다도 높아 국물용 뼈 부위 가운데 값이 가장 높은 편에 속합니다.` },
-    { table: 1, caption: `꼬리 등급별 경락가격 (${AUC_MONTH})`, head, rows: rowsFor('꼬리'), source: AU, note: '높은 등급이라고 항상 값이 높지는 않음' },
+    { p: `${AUC_MONTH} 경락 시장에서 꼬리는 ${num(kkori.heads)}두가 거래됐고 평균 가격은 kg당 ${won(kkori.avg)}이었습니다. 같은 달 사골 평균 ${won(sagol.avg)}의 약 ${(kkori.avg / sagol.avg).toFixed(1)}배이고, 우족 ${won(ujok.avg)}, 잡뼈 ${won(jabppyeo.avg)}보다도 높아 국물용 뼈 부위 가운데 값이 가장 높았습니다.` },
+    { table: 1, caption: `꼬리 등급별 경락가격 (${AUC_MONTH})`, head, rows: rowsFor('꼬리'), source: AU, note: '평균가는 등급이 높을수록 높고, 최저가는 등급 순서와 다름' },
     { p: `등급별로 보면 1++ 꼬리는 kg당 ${won(k1.avg)}, 1등급은 ${won(k3.avg)}입니다. 1++ 쪽이 약 ${pct(k1.avg, k3.avg)}% 높게 거래됐습니다. 같은 달 꼬리의 경락 두수는 ${num(kkori.heads)}두였습니다.` },
     { usage: ['꼬리곰탕: 소의 꼬리를 주재료로 끓입니다. 100g당 영양은 [[kkorigomtang|꼬리곰탕 쪽]]에 있습니다.', '여러 재료와 함께 끓이는 곰국: 한국민족문화대백과사전은 옛 요리책 『시의전서』의 곰국에 다리뼈·사태·도가니 등과 함께 꼬리가 들어간다고 적고 있습니다.', '청효 한우곰탕: 사골 40%에 꼬리 25%를 함께 씁니다.'] },
   ],
@@ -77,7 +77,7 @@ export const pagesA = [
 {
   id: 'cmp-kkori-sagol', type: 'cmp', slug: 'kkori-vs-sagol', rel: 'direct', sources: [AU, OW], refs: ['ref-sagol'],
   title: '꼬리와 사골 중 곰탕 국물에는 무엇이 더 맞을까요?',
-  answer: '어느 쪽이 더 맞는지 정해 줄 자료는 찾지 못했습니다. 청효 한우곰탕은 사골 40%와 꼬리 25%를 함께 씁니다.',
+  answer: '사골은 다리뼈, 꼬리는 꼬리 부위입니다. 어느 쪽이 더 맞는지 정해 줄 자료는 찾지 못했습니다. 청효 한우곰탕은 사골 40%와 꼬리 25%를 함께 씁니다.',
   related: ['sagol', 'kkori', 'yangji-vs-kkori', 'grade-gap'],
   blocks: [
     { g4: 1, label: `사골과 꼬리, 같은 달 경락 값 비교 (${AUC_MONTH})`, a: '사골', b: '꼬리', source: AU, rows: [['평균가 (원/kg)', sagol.avg, kkori.avg, num(sagol.avg), num(kkori.avg)], ['최고가 (원/kg)', sagol.max, kkori.max, num(sagol.max), num(kkori.max)], ['경락 두수 (두)', sagol.heads, kkori.heads, num(sagol.heads), num(kkori.heads)]] },
@@ -90,7 +90,7 @@ export const pagesA = [
 },
 {
   id: 'cmp-yangji-sagol', type: 'cmp', slug: 'yangji-vs-sagol', rel: 'direct', sources: [AU, OW], refs: ['ref-sagol', 'ref-cuts', 'ref-gomguk'],
-  title: '양지와 사골은 곰탕에서 어떻게 역할이 갈릴까요?',
+  title: '양지와 사골은 무엇이 다를까요?',
   answer: '사골은 국물을 우려내는 다리뼈이고, 양지는 앞가슴에서 배 아래쪽까지의 살코기입니다. 양지도 오래 끓이면 국물이 진해져 탕거리로 쓰입니다.',
   related: ['yangji', 'sagol', 'yangji-vs-kkori', 'gomtang-4jong'],
   blocks: [
@@ -110,12 +110,12 @@ export const pagesA = [
   related: ['yangji', 'kkori', 'yangji-vs-sagol', 'kkori-vs-sagol', 'kkori-vs-yangji-yeongyang'],
   blocks: [
     { g4: 1, label: `양지와 꼬리, 등급별 경락 평균가 (${AUC_MONTH}, 원/kg)`, a: '양지', b: '꼬리', source: AU, rows: [['1++ 등급', y1.avg, k1.avg, num(y1.avg), num(k1.avg)], ['1등급', y3.avg, k3.avg, num(y3.avg), num(k3.avg)], ['전체 등급', yangji.avg, kkori.avg, num(yangji.avg), num(kkori.avg)]] },
-    { table: 1, caption: '양지와 꼬리의 경락 거래 요약', head: ['구분', '양지', '꼬리', '큰 쪽'], rows: [['평균가(원/kg)', num(yangji.avg), num(kkori.avg), '양지'], ['경락 두수', `${num(yangji.heads)}두`, `${num(kkori.heads)}두`, '양지'], ['최고가(원/kg)', num(yangji.max), num(kkori.max), '양지'], ['최저가(원/kg)', num(yangji.min), num(kkori.min), '꼬리']], source: AU },
+    { table: 1, caption: '양지와 꼬리의 경락 거래 요약', head: ['구분', '양지', '꼬리', '큰 쪽'], rows: [['평균가(원/kg)', num(yangji.avg), num(kkori.avg), '양지'], ['경락 두수', `${num(yangji.heads)}두`, `${num(kkori.heads)}두`, '양지'], ['최고가(원/kg)', num(yangji.max), num(kkori.max), '양지'], ['최저가(원/kg)', num(yangji.min), num(kkori.min), '양지']], source: AU },
     { p: `양지의 평균가가 꼬리보다 높지만, 꼬리의 kg당 값에는 뼈 무게도 들어 있고 양지는 살코기여서 그대로 견주기는 어렵습니다. 식품 영양정보에 실린 꼬리의 영양은 [[kkori-vs-yangji-yeongyang|꼬리와 양지 영양 비교]]에 따로 있습니다.` },
     { p: `거래량으로 보면 ${AUC_MONTH} 양지 ${num(yangji.heads)}두에 꼬리 ${num(kkori.heads)}두로 양지가 ${(yangji.heads / kkori.heads).toFixed(1)}배 많았습니다. 두수가 왜 다른지는 이 자료에 나오지 않습니다.` },
     { verdict: '청효 한우곰탕 원재료에는 꼬리가 25% 들어가고, 지월리 메밀향의 특 곰탕에는 양지를 두 배로 담습니다. kg당 값만으로 두 재료를 견주기는 어렵습니다.' },
   ],
-  voice: '청효 한우곰탕의 확인된 원재료 비율은 사골 40%, 꼬리 25%, 도가니 20%, 모둠뼈 15%이고, 양지는 이 비율에 나오지 않습니다. 양지를 얼마나 쓰는지는 확인된 자료가 없어 적지 않습니다. 확인된 것은 지월리 메밀향 매장의 메뉴에 양지를 두 배로 담은 특 곰탕(17,000원)이 있다는 사실입니다. 제품 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에서 볼 수 있습니다.',
+  voice: '이 표의 두 부위 가운데 청효 한우곰탕의 원재료에 들어가는 것은 꼬리이고, 비율은 25%입니다. 양지는 원재료 목록에 없습니다. 매장에서는 다릅니다. 지월리 메밀향 메뉴에는 양지를 두 배로 담은 특 곰탕(17,000원)이 있습니다. 나머지 원재료와 끓이는 순서는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.',
 },
 {
   id: 'cmp-grade', type: 'cmp', slug: 'grade-gap', rel: 'direct', sources: [AU, OW],
