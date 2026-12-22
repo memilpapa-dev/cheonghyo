@@ -1,0 +1,43 @@
+{
+ "name": "청효 정보 사이트",
+ "serve": "dist",
+ "pages": "auto",
+ "staticLinks": true,
+ "skip": [
+  "^/assets/"
+ ],
+ "always": [
+  "/",
+  "/cheonghyo/store/",
+  "/ingredients/papeurika/",
+  "/food/doenjangjjigae-yeongyang/",
+  "/choose/hanwoo-deungsim-vs-ansim/"
+ ],
+ "gateSample": 40,
+ "viewports": [
+  [
+   360,
+   780
+  ],
+  [
+   390,
+   844
+  ]
+ ],
+ "fontScales": [
+  1,
+  1.3
+ ],
+ "dark": false,
+ "allowHosts": [
+  "mkt.shopping.naver.com",
+  "map.naver.com",
+  "m.map.naver.com"
+ ],
+ "changed": [
+  {
+   "files": "^(src|theme|static)/",
+   "pages": "all"
+  }
+ ]
+}

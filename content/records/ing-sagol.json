@@ -1,0 +1,96 @@
+{
+  "id": "ing-sagol",
+  "type": "ingredient",
+  "section": "ingredients",
+  "slug": "sagol",
+  "title": "사골 — 국물 바탕이 되는 소 다리뼈",
+  "question": "사골은 무엇이고 어떻게 우리나요?",
+  "answer": "사골은 소의 네 다리뼈를 말합니다. 고기가 거의 없어 그 자체로 먹기보다 오래 끓여 뽀얀 국물의 바탕으로 씁니다.",
+  "keywords": [
+    "사골",
+    "사골국",
+    "뼈국물"
+  ],
+  "unique_keys": [
+    "sample:ing:sagol"
+  ],
+  "blocks": [
+    {
+      "kind": "relation",
+      "heading": "이 재료가 들어가는 음식",
+      "nodes": [
+        {
+          "label": "사골",
+          "me": true
+        },
+        {
+          "label": "설렁탕",
+          "id": "dish-seolleongtang"
+        },
+        {
+          "label": "떡국"
+        },
+        {
+          "label": "만둣국"
+        }
+      ]
+    },
+    {
+      "kind": "steps",
+      "heading": "우려내는 순서",
+      "source": "sample",
+      "items": [
+        "찬물에 담가 핏물을 뺍니다(물을 몇 번 갈아 줍니다).",
+        "한 번 끓여 첫 물을 버리고 뼈를 씻습니다.",
+        "새 물로 오래 끓이고 국물을 따라 둡니다.",
+        "같은 뼈에 물을 다시 부어 한두 번 더 우립니다.",
+        "우린 국물을 합쳐 식힌 뒤 굳은 기름을 걷습니다."
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "뼈 종류별 쓰임",
+      "source": "sample",
+      "columns": [
+        "뼈",
+        "주로 쓰는 곳"
+      ],
+      "rows": [
+        [
+          "사골",
+          "뽀얀 국물의 바탕"
+        ],
+        [
+          "도가니",
+          "무릎 연골 부위, 건더기와 진한 맛"
+        ],
+        [
+          "꼬리",
+          "꼬리곰탕, 살이 붙어 있음"
+        ],
+        [
+          "잡뼈",
+          "국물 양을 늘리는 보조"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "heading": "국물을 여러 번 우리는 이유",
+      "paras": [
+        "같은 뼈로 두세 번 우려낸 국물을 합치면 맛과 농도가 고르게 됩니다. 처음 우린 국물만 쓰면 양이 적고, 너무 여러 번 우리면 국물이 묽어집니다. 굳은 기름을 걷어내면 담백해집니다."
+      ]
+    }
+  ],
+  "next_question": "dish-seolleongtang",
+  "related": [
+    "dish-gomtang"
+  ],
+  "brand_relation": "direct",
+  "cta": {
+    "label": "청효 한우곰탕 보기",
+    "why": "뼈를 우려 만든 곰탕 상품의 확인된 정보"
+  },
+  "status": "sample",
+  "published_at": "2026-12-04"
+}

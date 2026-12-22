@@ -1,0 +1,19 @@
+# 품질 관문 + 검수용 빌드 확인 (배포 없음). PR·푸시 때 실패하면 무엇이 얇거나 중복인지 리포트를 남긴다.
+name: Site check
+on:
+  push:
+    paths: ['content/**', 'src/**', 'scripts/**', 'data/source/**', 'data/schedule/**', 'theme/**', 'data/registry/**', 'review/verdicts/**']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node src/compose/cookrcp01.mjs
+      - run: node scripts/plan-launch.mjs
+      - run: node src/build.mjs --mode=staging
+      # 미리보기(dist/)는 올리지 않는다: 공개 저장소의 Actions 산출물은 누구나 받을 수 있어 출시 전 노출이 된다
+      - uses: actions/upload-artifact@v4
+        with: { name: gate-report, path: 'reports/' }

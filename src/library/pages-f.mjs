@@ -1,0 +1,97 @@
+// 4차 공개 묶음(12-14): 양지 영양 3쪽 + 꼬리·양지 영양 비교 1쪽 + 메밀 국물 음식 1쪽.
+// 영양 수치는 식품산업클러스터진흥원 식품 영양정보와 식약처 음식 영양 자료의 일반값이며 청효·지월리 제품 수치가 아니다.
+// 식품 영양정보의 100g 기준: 원자료 설명에 단위가 없어(P-01 U-09) 수분·단백질·지방·탄수화물·회분 합이 100g 안팎인지로 확인해 적는다.
+// "무첨가"는 새로 쓰지 않는다(총괄 기준 12-13).
+import { mfds, kfic, num } from './data.mjs';
+const KF = 'kfic-nutrition', MF = 'mfds-food-nutrition', OW = 'cheonghyo-owner';
+const NOTE_KF = '식품 영양 일반 자료이며 청효·지월리 제품 수치가 아닙니다';
+const NOTE_GEN = '식약처 일반 음식 자료이며 청효·지월리 제품 수치가 아닙니다';
+const sum = r => r.water + r.protein + r.fat + (r.carb || 0) + r.ash;
+const n1 = v => num(v, 1);
+const kHead = ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '지방(g)'];
+const kRow = (label, r) => [label, num(r.kcal), n1(r.water), n1(r.protein), n1(r.fat)];
+const Y = g => kfic(`소고기, 한우(${g}등급), 양지(양지머리), 생것`), U = g => kfic(`소고기, 한우(${g}등급), 양지(업진살), 생것`);
+const y1pp = Y('1++'), y1 = Y('1'), y3 = Y('3'), u1pp = U('1++'), u1 = U('1'), u3 = U('3');
+const SUB = ['양지머리', '업진살', '앞치마살', '업진안살', '차돌박이', '치마살', '치마양지'].map(s => ({ s, r: kfic(`소고기, 한우(1등급), 양지(${s}), 생것`) }));
+const subMax = SUB.reduce((a, b) => (b.r.fat > a.r.fat ? b : a)), subMin = SUB.reduce((a, b) => (b.r.fat < a.r.fat ? b : a));
+const ys = kfic('소고기, 한우, 양지, 생것'), yb = kfic('소고기, 한우, 양지, 삶은것'), yg = kfic('소고기, 한우, 양지, 구운것(팬)'), kt = kfic('소 부산물, 꼬리, 생것');
+const sumNote = rs => `표의 각 줄은 수분·단백질·지방·탄수화물·회분을 더하면 ${num(Math.min(...rs.map(sum)), 1)}~${num(Math.max(...rs.map(sum)), 1)}g이 되어 100g 기준 값으로 읽었습니다`;
+const soba = mfds('메밀소바')[0], mkOut = mfds('막국수').find(r => /외식/.test(r.origin)), mukOut = mfds('메밀묵국').find(r => /외식/.test(r.origin)), onm = mfds('메밀국수_온면')[0];
+
+export const pagesF = [
+{
+  id: 'nut-yangji-grade', type: 'nutrition', slug: 'yangji-deunggeup-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  title: '1++ 양지와 3등급 양지, 100g당 지방은 얼마나 다를까요?',
+  answer: `식품 영양정보에서 양지머리 생것 100g의 지방은 1++ 등급 ${n1(y1pp.fat)}g, 1등급 ${n1(y1.fat)}g, 3등급 ${n1(y3.fat)}g입니다. 열량도 ${y1pp.kcal}kcal, ${y1.kcal}kcal, ${y3.kcal}kcal로 등급이 높을수록 높았습니다.`,
+  related: ['yangji', 'yangji-sobuwi-yeongyang', 'grade-gap', 'yangji-salmeun-yeongyang'],
+  blocks: [
+    { table: 1, caption: '등급별 한우 양지 생것의 100g당 영양 (식품 영양정보)', head: kHead, rows: [kRow('양지머리 1++등급', y1pp), kRow('양지머리 1등급', y1), kRow('양지머리 3등급', y3), kRow('업진살 1++등급', u1pp), kRow('업진살 1등급', u1), kRow('업진살 3등급', u3)], source: KF, note: sumNote([y1pp, y1, y3, u1pp, u1, u3]) },
+    { g5: 1, label: '양지머리·업진살 생것 100g당 지방 (g)', rows: [['업진살 1++', u1pp.fat, n1(u1pp.fat), true], ['업진살 1', u1.fat, n1(u1.fat), false], ['양지머리 1++', y1pp.fat, n1(y1pp.fat), true], ['양지머리 1', y1.fat, n1(y1.fat), false], ['업진살 3', u3.fat, n1(u3.fat), false], ['양지머리 3', y3.fat, n1(y3.fat), false]].sort((a, b) => b[1] - a[1]), source: KF, note: NOTE_KF },
+    { h2: '지방이 늘면 수분이 줄어든다' },
+    { p: `양지머리 1++ 등급은 3등급보다 지방이 ${n1(y1pp.fat - y3.fat)}g 많고, 수분은 ${n1(y3.water - y1pp.water)}g 적습니다. 업진살도 1++ 등급의 지방이 ${n1(u1pp.fat)}g, 3등급이 ${n1(u3.fat)}g으로 같은 방향입니다. 100g이라는 같은 무게 안에서 지방이 차지하는 몫이 커지면 수분의 몫이 줄어드는 모습이 표에서 그대로 보입니다.` },
+    { p: `단백질은 반대로 움직였습니다. 양지머리는 3등급 ${n1(y3.protein)}g, 1등급 ${n1(y1.protein)}g, 1++ 등급 ${n1(y1pp.protein)}g으로 등급이 높을수록 조금씩 낮았습니다. 열량의 차이는 대부분 지방에서 옵니다. 양지머리 1++ 등급의 열량은 3등급의 약 ${(y1pp.kcal / y3.kcal).toFixed(1)}배입니다.` },
+    { p: '이 값은 날것 100g을 잰 일반 자료입니다. 같은 등급이라도 소마다, 부위를 자른 위치마다 숫자는 달라질 수 있고, 국에 넣어 끓이면 지방 일부가 국물로 빠져나갑니다.' },
+  ],
+  voice: `청효 한우곰탕은 1++ 등급 한우를 씁니다. 다만 청효의 원재료는 사골 40%, 꼬리 25%, 도가니 20%, 모둠뼈 15%의 뼈 네 가지이고, 이 쪽에서 본 양지는 그 목록에 없습니다. 그래서 이 표의 숫자를 청효 곰탕의 영양으로 옮겨 읽으면 안 됩니다. 청효의 원재료 이야기는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+},
+{
+  id: 'nut-yangji-sub', type: 'nutrition', slug: 'yangji-sobuwi-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  title: '양지 안의 일곱 부위, 100g당 열량과 지방은 어떻게 다를까요?',
+  answer: `식품 영양정보의 1등급 한우 양지 일곱 부위 가운데 100g당 지방은 ${subMax.s}가 ${n1(subMax.r.fat)}g으로 가장 많고 ${subMin.s}가 ${n1(subMin.r.fat)}g으로 가장 적습니다. 열량은 ${subMin.r.kcal}~${subMax.r.kcal}kcal로 두 배 넘게 차이 납니다.`,
+  related: ['yangji', 'yangji-deunggeup-yeongyang', 'yangji-salmeun-yeongyang', 'satae-vs-yangji'],
+  blocks: [
+    { table: 1, caption: '한우 1등급 양지 일곱 부위 생것의 100g당 영양 (식품 영양정보)', head: kHead, rows: SUB.map(x => kRow(x.s, x.r)), source: KF, note: sumNote(SUB.map(x => x.r)) },
+    { g5: 1, label: '1등급 양지 부위별 생것 100g당 열량 (kcal)', rows: SUB.map(x => [x.s, x.r.kcal, num(x.r.kcal), x === subMax]).sort((a, b) => b[1] - a[1]), source: KF, note: NOTE_KF },
+    { h2: '한 이름 아래 다른 고기' },
+    { p: `'양지'라는 이름으로 묶여도 숫자는 크게 갈립니다. ${subMax.s}는 지방이 ${n1(subMax.r.fat)}g으로 단백질 ${n1(subMax.r.protein)}g보다 많고, ${subMin.s}는 지방 ${n1(subMin.r.fat)}g에 단백질 ${n1(subMin.r.protein)}g입니다. 같은 등급, 같은 '양지' 안에서 지방의 양이 약 ${Math.round(subMax.r.fat / subMin.r.fat)}배 차이가 나는 셈입니다.` },
+    { p: `나머지 다섯 부위는 그 사이에 있습니다. 앞치마살 ${n1(SUB[2].r.fat)}g, 업진살 ${n1(SUB[1].r.fat)}g, 업진안살 ${n1(SUB[3].r.fat)}g, 치마살 ${n1(SUB[5].r.fat)}g, 양지머리 ${n1(SUB[0].r.fat)}g 순으로 지방이 적어집니다. 경락 시장의 양지 값이 kg당 수만 원에서 십만 원대까지 넓게 퍼져 있던 것과 함께 보면, 이름 하나에 성격이 다른 고기가 여럿 들어 있다는 점이 숫자로 드러납니다.` },
+    { p: '표의 값은 모두 날것 100g 기준이고 1등급 한우의 일반 자료입니다. 다른 등급의 같은 부위는 [[yangji-deunggeup-yeongyang|등급별 양지 영양]]에서 따로 볼 수 있습니다.' },
+  ],
+  voice: `청효 한우곰탕의 원재료 네 가지는 모두 뼈 부위이고 양지는 들어 있지 않습니다. 이 쪽의 양지 부위 숫자는 국거리나 수육용 고기를 고를 때 참고할 일반 자료로 읽어 주세요. 청효의 원재료 비율은 [[sagol|사골 쪽]]의 막대 그림에, 제품 소개는 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+},
+{
+  id: 'nut-yangji-cook', type: 'nutrition', slug: 'yangji-salmeun-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  title: '양지를 삶으면 100g당 단백질이 왜 늘어날까요?',
+  answer: `식품 영양정보에서 한우 양지 100g의 단백질은 생것 ${n1(ys.protein)}g, 삶은것 ${n1(yb.protein)}g, 팬에 구운것 ${n1(yg.protein)}g입니다. 익히면서 수분이 ${n1(ys.water)}g에서 ${n1(yb.water)}g으로 빠지고, 남은 성분이 같은 100g 안에 더 많이 담기기 때문입니다.`,
+  related: ['yangji', 'yangji-deunggeup-yeongyang', 'yangji-sobuwi-yeongyang', 'kkorigomtang'],
+  blocks: [
+    { table: 1, caption: '한우 양지의 조리 상태별 100g당 영양 (식품 영양정보)', head: kHead, rows: [kRow('양지 생것', ys), kRow('양지 삶은것', yb), kRow('양지 구운것(팬)', yg)], source: KF, note: sumNote([ys, yb, yg]) },
+    { g5: 1, label: '한우 양지 100g당 단백질 (g)', rows: [['삶은것', yb.protein, n1(yb.protein), true], ['구운것(팬)', yg.protein, n1(yg.protein), false], ['생것', ys.protein, n1(ys.protein), false]], source: KF, note: NOTE_KF },
+    { h2: '무게가 줄면 성분이 진해진다' },
+    { p: `삶은 양지는 생것보다 수분이 ${n1(ys.water - yb.water)}g 적고 단백질은 ${n1(yb.protein - ys.protein)}g 많습니다. 고기를 삶아도 단백질이 새로 생기지는 않습니다. 물이 빠져 같은 100g 안에 고기 성분이 더 많이 들어가니 숫자가 커진 것입니다. 지방은 생것 ${n1(ys.fat)}g에서 삶은것 ${n1(yb.fat)}g으로 오히려 줄었는데, 끓는 물에 지방 일부가 빠져나간 것으로 볼 수 있습니다.` },
+    { p: `팬에 구운 양지는 다릅니다. 수분은 ${n1(yg.water)}g으로 삶은것과 비슷하게 줄었지만 지방이 ${n1(yg.fat)}g으로 생것보다 많아졌고, 열량도 ${yg.kcal}kcal로 셋 가운데 가장 높습니다. 구울 때 빠진 기름이 팬에 남아도 고기 안의 지방은 물에 삶을 때만큼 빠져나가지 않았다는 뜻으로 읽을 수 있습니다.` },
+    { p: '그래서 영양 표를 읽을 때는 그 숫자가 날것 기준인지 익힌 것 기준인지를 먼저 봐야 합니다. 같은 양지라도 상태가 다르면 100g당 단백질이 두 배 가까이 달라집니다.' },
+  ],
+  voice: `표에서 삶은 양지의 지방이 줄어든 만큼, 그 일부는 국물 쪽으로 옮겨 간 것으로 볼 수 있습니다. 청효 한우곰탕은 양지가 아니라 1++ 한우 뼈 네 가지를 무쇠 가마솥에 넣고 7시간씩 세 번 끓이는 국물입니다. 한 봉은 550g에 13,000원이며, 만드는 순서는 [[@cheonghyo|청효 한우곰탕 소개]]에서 볼 수 있습니다.`,
+},
+{
+  id: 'cmp-kkori-yangji-nut', type: 'cmp', slug: 'kkori-vs-yangji-yeongyang', rel: 'direct', sources: [KF, OW], note: NOTE_KF,
+  title: '꼬리와 양지, 날것 100g의 영양은 얼마나 비슷할까요?',
+  answer: `식품 영양정보에서 날것 100g은 꼬리 ${kt.kcal}kcal, 한우 양지 ${ys.kcal}kcal로 열량이 거의 같습니다. 지방도 꼬리 ${n1(kt.fat)}g, 양지 ${n1(ys.fat)}g으로 비슷하고, 단백질은 양지가 ${n1(ys.protein - kt.protein)}g 많습니다.`,
+  related: ['yangji-vs-kkori', 'kkorigomtang', 'yangji-salmeun-yeongyang', 'kkori'],
+  blocks: [
+    { g4: 1, label: '꼬리와 한우 양지, 생것 100g당 영양', a: '꼬리', b: '양지', source: KF, rows: [['열량 (kcal)', kt.kcal, ys.kcal, num(kt.kcal), num(ys.kcal)], ['단백질 (g)', kt.protein, ys.protein, n1(kt.protein), n1(ys.protein)], ['지방 (g)', kt.fat, ys.fat, n1(kt.fat), n1(ys.fat)], ['수분 (g)', kt.water, ys.water, n1(kt.water), n1(ys.water)]] },
+    { table: 1, caption: '꼬리와 한우 양지의 생것 100g당 영양 (식품 영양정보)', head: ['항목', '꼬리 생것', '한우 양지 생것', '차이(양지-꼬리)'], rows: [['에너지(kcal)', num(kt.kcal), num(ys.kcal), num(ys.kcal - kt.kcal)], ['수분(g)', n1(kt.water), n1(ys.water), n1(ys.water - kt.water)], ['단백질(g)', n1(kt.protein), n1(ys.protein), n1(ys.protein - kt.protein)], ['지방(g)', n1(kt.fat), n1(ys.fat), n1(ys.fat - kt.fat)], ['회분(g)', n1(kt.ash), n1(ys.ash), n1(ys.ash - kt.ash)]], source: KF, note: sumNote([kt, ys]) },
+    { h2: '값은 다른데 성분표는 닮았다' },
+    { p: `두 부위의 날것 성분표는 놀랄 만큼 가깝습니다. 열량 차이는 ${Math.abs(ys.kcal - kt.kcal)}kcal, 지방 차이는 ${n1(Math.abs(ys.fat - kt.fat))}g입니다. 다른 점은 수분과 단백질로, 꼬리는 수분이 ${n1(kt.water)}g으로 조금 많고 양지는 단백질이 ${n1(ys.protein)}g으로 조금 많습니다. 꼬리는 원자료에서 '소 부산물' 항목으로 분류되어 있고, 뼈를 포함해 쟀는지는 원자료에 따로 적혀 있지 않습니다.` },
+    { p: '경락 시장에서는 두 부위의 kg당 값이 열 배 넘게 차이 납니다. 날것의 성분표가 이렇게 비슷한데 값이 크게 다르다는 것은, 부위의 값이 영양 성분만으로 정해지지 않는다는 것을 보여 줍니다. 값의 차이는 [[yangji-vs-kkori|양지와 꼬리 비교]]에서 볼 수 있습니다.' },
+    { verdict: `날것 100g으로는 꼬리와 양지의 열량과 지방이 거의 같고, 단백질은 양지가 조금 많습니다. 두 부위의 큰 값 차이는 영양으로는 설명되지 않습니다.` },
+  ],
+  voice: `청효 한우곰탕에서 꼬리는 원재료의 25%로 사골 다음으로 큰 몫이고, 양지는 원재료 목록에 없습니다. 청효는 이 표의 성분이 국물에 얼마나 옮겨 가는지를 따로 재지 않았기 때문에 여기서 청효 곰탕의 영양을 말하지 않습니다. 원재료와 끓이는 방식은 [[@cheonghyo|청효 한우곰탕 소개]]에 있습니다.`,
+},
+{
+  id: 'bw-soba', type: 'buckwheat', slug: 'memil-soba-mukguk', rel: 'direct', sources: [MF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
+  title: '메밀소바·메밀묵국·막국수, 메밀 음식 100mL당 나트륨은 어떻게 다를까요?',
+  answer: `식약처 외식 산출값으로 100mL당 나트륨은 메밀소바 ${soba.sodium}mg, 메밀묵국 ${mukOut.sodium}mg, 막국수 ${mkOut.sodium}mg입니다. 열량은 메밀소바가 ${soba.kcal}kcal로 셋 가운데 가장 높습니다.`,
+  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'memil-gongjeong', 'deulgireum-chamgireum'],
+  blocks: [
+    { table: 1, caption: '메밀로 만든 음식의 100mL·100g당 영양 (식약처 음식 영양 자료)', head: ['음식', '기준', '에너지(kcal)', '단백질(g)', '지방(g)', '탄수화물(g)', '나트륨(mg)'], rows: [soba, mukOut, mkOut, onm].map(r => [r.name.replace('_', ' '), `${r.basis}·${r.origin.replace(/\(.*$/, '')}`, num(r.kcal), n1(r.protein), n1(r.fat), n1(r.carb), num(r.sodium)]), source: MF, note: '외식 3줄은 100mL 재료량 산출값, 메밀국수 온면은 100g 가정식 분석값. 수분 칸은 산출값에서 국물 음식으로 맞지 않는 값이 있어 싣지 않음' },
+    { g5: 1, label: '100mL당 나트륨 (mg, 외식 산출값)', rows: [['메밀소바', soba.sodium, num(soba.sodium), true], ['메밀묵국', mukOut.sodium, num(mukOut.sodium), false], ['막국수', mkOut.sodium, num(mkOut.sodium), false]].sort((a, b) => b[1] - a[1]), source: MF, note: NOTE_GEN },
+    { h2: '열량은 소바, 나트륨은 비슷' },
+    { p: `세 음식의 외식 산출값을 나란히 놓으면 나트륨은 ${Math.min(soba.sodium, mukOut.sodium, mkOut.sodium)}~${Math.max(soba.sodium, mukOut.sodium, mkOut.sodium)}mg 사이로 크게 벌어지지 않습니다. 차이는 열량에서 납니다. 메밀소바 ${soba.kcal}kcal, 메밀묵국 ${mukOut.kcal}kcal, 막국수 ${mkOut.kcal}kcal로, 메밀소바는 탄수화물이 ${n1(soba.carb)}g으로 가장 많습니다.` },
+    { p: `메밀국수 온면은 가정식을 직접 분석한 값이라 기준이 100g입니다. 열량 ${onm.kcal}kcal, 나트륨 ${onm.sodium}mg으로 외식 산출값과 비슷한 범위에 있지만, 무게와 부피는 같은 잣대가 아니어서 한 줄로 순위를 매기지는 않았습니다. 메밀묵국은 급식과 외식 산출값이 거의 같아 외식 줄만 실었습니다.` },
+    { p: '모두 일반 레시피로 계산하거나 분석한 값입니다. 같은 이름이라도 쯔유나 육수의 양, 면과 국물의 비율에 따라 숫자가 달라집니다.' },
+  ],
+  voice: `이 표의 어느 줄도 지월리 메밀향 한 그릇을 잰 숫자가 아닙니다. 지월리가 직접 확인한 영양 값은 아직 없어서, 매장 막국수의 나트륨을 여기서 짐작해 적지 않았습니다. 국물이 담기는 메뉴는 한우 사골 물막국수 하나이고, 메밀소바나 묵국은 차림표에 없습니다. 차림표 전체는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.`,
+},
+];

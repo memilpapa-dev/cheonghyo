@@ -1,0 +1,34 @@
+/* 디자인 토큰 — 범이 패밀리 공통 값(beomi-hq 디자인/tokens.json v1.0, 2026-12-07)을 그대로 옮김.
+   규칙: 노랑(--hl)은 핵심 숫자 바탕에만 · 상승 빨강/하락 파랑은 ▲▼와 함께 · 그림자 없음 · 숫자는 자릿수 맞춤
+   새 색·새 글자 크기는 만들지 않는다(필요하면 범이 전체 총괄에 신청). 청효 대표 색 1개는 아직 정하지 않음. */
+:root{
+  color-scheme:light;
+  /* color */
+  --fg:#25283A;          /* ink */
+  --acc:#25283A;         /* primary (버튼·현재 위치·이 요리 막대) */
+  --accfg:#FFFFFF;
+  --hl:#FFE24D;          /* highlight — 핵심 숫자에만 */
+  --onhl:#25283A;        /* on_highlight */
+  --bg:#F4F6F9;
+  --card:#FFFFFF;
+  --cardline:#E3E7ED;    /* card_border */
+  --sub:#626879;         /* text_secondary */
+  --line:#DCE1E8;        /* divider */
+  --up:#B42318;          /* 상승·많음 ▲ */
+  --down:#175CD3;        /* 하락·적음 ▼ */
+  --err:var(--up);
+  --brand:var(--fg);
+
+  /* type_px */
+  --fs-title:24px; --fs-key:32px; --fs-card:18px; --fs-body:16px; --fs-small:14px; --fs-min:13px;
+  --lh-body:1.6;
+  --font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+
+  /* space_px · control_px · layout_px */
+  --pad:16px; --cardpad:16px; --gap:12px; --section:32px;
+  --r-card:14px; --r-ctl:12px;
+  --btn-h:52px; --btn2-h:44px; --tap:44px; --input-h:48px;
+  --maxw:520px; --btn-max:320px; --nav-h:64px;
+  --motion:150ms;
+}
+@media (prefers-reduced-motion:reduce){:root{--motion:0ms}}

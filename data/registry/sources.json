@@ -1,0 +1,114 @@
+{
+  "_note": "출처 등록부. commercial_ok=true 인 출처만 공개 페이지의 데이터 블록에 쓸 수 있다. 확인일·근거 URL을 반드시 남긴다.",
+  "sources": {
+    "cookrcp01": {
+      "name": "식품의약품안전처 조리식품의 레시피 DB (COOKRCP01)",
+      "url": "https://www.data.go.kr/data/15060073/openapi.do",
+      "id_field": "RCP_SEQ",
+      "license": "공공데이터포털 표기: 이용허락범위 제한 없음",
+      "commercial_ok": true,
+      "images_ok": false,
+      "images_note": "이미지경로 필드가 있으나 사진 재게시 조건은 따로 확인 전까지 쓰지 않는다",
+      "checked_at": "2026-12-07",
+      "row_count": 1156,
+      "row_count_note": "2026-12-07 GitHub Actions 에서 API total_count 확인",
+      "as_of": "식약처 공개 레시피 1,156건"
+    },
+    "rda-ingredients": {
+      "name": "농촌진흥청 한식 재료 정보 (CSV)",
+      "url": "https://www.data.go.kr/data/15137344/fileData.do",
+      "id_field": "음식품목번호+품목번호",
+      "columns": [
+        "음식품목번호",
+        "품목번호",
+        "재료명",
+        "재료무게",
+        "재료단위",
+        "비용",
+        "분류 번호",
+        "사용유무"
+      ],
+      "license": "이용허락범위 제한 없음, 무료 (대표 캡처 2026-12-08)",
+      "commercial_ok": true,
+      "checked_at": "2026-12-08",
+      "updated_at": "2025-08-25",
+      "row_count": 65,
+      "row_count_note": "받은 CSV는 65행·음식 이름 없음(음식품목번호 10개). 음식 이름 대조표가 없어 페이지에는 쓰지 않음",
+      "as_of": "농진청 공개본"
+    },
+    "kfic-nutrition": {
+      "name": "한국식품산업클러스터진흥원 식품 영양정보 (CSV, 약 3,000식품)",
+      "url": "https://www.data.go.kr/data/15173796/fileData.do",
+      "id_field": "식품코드",
+      "license": "이용허락범위 제한 없음",
+      "commercial_ok": true,
+      "checked_at": "2026-12-07",
+      "updated_at": "2026-10-21",
+      "notes": "'-'는 미측정, 'Tr'은 미량. 청효 제품 측정값으로 쓰지 않는다",
+      "as_of": "원천 2026-10판"
+    },
+    "nias-hanwoo-100qa": {
+      "name": "국립축산과학원 축산 100문100답(한우)",
+      "url": "https://www.data.go.kr/data/15115476/openapi.do",
+      "license": "공공누리 제4유형 (출처표시, 상업적 이용금지, 변경금지)",
+      "commercial_ok": false,
+      "checked_at": "2026-12-07",
+      "notes": "판매 연결이 있는 사이트에는 원문 사용 불가. 주제 참고만"
+    },
+    "ekape-cuts": {
+      "name": "축산물품질평가원 쇠고기 부위 구분 (대분할 10 / 소분할 39)",
+      "url": "https://www.ekape.or.kr",
+      "license": "미확인",
+      "commercial_ok": null,
+      "checked_at": null,
+      "notes": "부위 명칭(사실)은 사용 가능하나 설명문·그림 재사용 조건 확인 전에는 직접 쓴 설명만 사용"
+    },
+    "mfds-safety": {
+      "name": "식약처 식품안전나라 보관·해동 안내",
+      "url": "https://www.foodsafetykorea.go.kr",
+      "license": "문서별 확인",
+      "commercial_ok": null,
+      "checked_at": null
+    },
+    "cheonghyo-owner": {
+      "name": "청효 운영자 확인 자료 (최신 라벨·매장 메뉴·사진)",
+      "license": "자사 자료",
+      "commercial_ok": true,
+      "checked_at": null,
+      "notes": "brand_evidence.json 의 증빙 ID가 있는 주장만 공개"
+    },
+    "sample": {
+      "name": "미리보기 샘플 (검증 전 문구)",
+      "license": "없음",
+      "commercial_ok": false,
+      "notes": "샘플은 운영 빌드에서 항상 제외된다"
+    },
+    "ekape-hanwoo-auction-2026-10": {
+      "name": "쇠고기 부분육 경락가격 (2026-10, 품종·성별·등급·부위별)",
+      "url": "data.go.kr 파일데이터(대표가 내려받음, 원 주소·이용허락범위 대표 확인 필요)",
+      "license": "제한 없음 — 대표 확인(owner attestation 2026-12-08), data.go.kr 무료",
+      "commercial_ok": true,
+      "checked_at": "2026-12-08",
+      "notes": "원본 CSV는 저장소 밖(/mnt/project-files/site-content/data). 페이지 표는 값 그대로 또는 사칙연산만.",
+      "as_of": "2026년 10월 거래"
+    },
+    "ekape-hanwoo-consumer-2026": {
+      "name": "축산물품질평가원_소 부위별 월별 소비자가격 정보_20260731 (사용 자료는 2026-05~10)",
+      "url": "data.go.kr 파일데이터(원 주소 확인 필요)",
+      "license": "이용허락범위 제한 없음, 무료 (대표 캡처 2026-12-07; 이용조건 화면과 자료명 화면은 1분 간격 두 장이라 같은 자료로 판단)",
+      "commercial_ok": true,
+      "checked_at": "2026-12-07",
+      "notes": "단위는 자료 설명에도 없음(품목코드·부위명·기준연월·평균가격). 경락가와 견줘 100g당으로 판단 — 원자료 확인 필요",
+      "as_of": "2026년 5~10월"
+    },
+    "mfds-food-nutrition": {
+      "name": "식약처 통합식품영양성분정보(음식) CSV 19,669행",
+      "license": "제한 없음 — 대표 확인(owner attestation 2026-12-08). 농진청 출처 97행·프랜차이즈 업체 제공 15,156행은 제외",
+      "commercial_ok": true,
+      "checked_at": "2026-12-08",
+      "notes": "외식 프랜차이즈 업체 제공 15,156행은 쓰지 않음",
+      "as_of": "식약처 공개본(대표 내려받음 2026-12)"
+    }
+  },
+  "sources_note": " as_of=자료가 가리키는 시점, checked_at=받아서 확인한 날, 다음 확인일=checked_at+30일(§2.6)."
+}

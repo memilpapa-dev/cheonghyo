@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cheonghyo.beomihub.com/sitemap.xml
