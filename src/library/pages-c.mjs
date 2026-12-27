@@ -1,17 +1,23 @@
 // 레시피 3쪽 + 메밀 3쪽 + 소비자가격 비교 1쪽. 레시피 원문(재료·단계)은 식약처 공개 자료를 그대로 쓰고 data-public 으로 표시한다.
-import { mfds, kfic, recipe, cons, num, won } from './data.mjs';
+import { mfds, kfic, serving, bowl, recipe, cons, num, won } from './data.mjs';
 const MF = 'mfds-food-nutrition', KF = 'kfic-nutrition', RC = 'cookrcp01', CO = 'ekape-hanwoo-consumer-2026', OW = 'cheonghyo-owner';
 const NOTE_GEN = '식약처 일반 음식 자료이며 청효·지월리 제품 수치가 아닙니다';
 const NOTE_KF = '식품 영양 일반 자료이며 청효·지월리 제품 수치가 아닙니다';
-const orig = r => r.origin.replace(/\(.*$/, '') + (/분석/.test(r.origin) ? '·분석' : '·산출');
 const steps = r => r.steps.map(x => x.replace(/^\d+\.\s*/, '').replace(/\s*\n\s*/g, ' '));
 const yg = recipe('양지해장국'), ig = recipe('인삼갈비탕'), yk = recipe('맑은육개장');
 const recipeTable = (cap, rows) => ({ table: 1, caption: cap, head: ['재료', '분량'], rows, source: RC, note: '식약처 공개 레시피 원문의 재료' });
-const mk100 = mfds('국수_막국수'), mkj = mfds('국수_쟁반막국수'), mkm = mfds('막국수'), bmk = mfds('비빔막국수'), mul = mfds('물냉면').find(r => /외식/.test(r.origin)), bnm = mfds('비빔냉면').find(r => /외식/.test(r.origin));
-const mkOut = mkm.find(r => /외식/.test(r.origin));
+const mk100 = mfds('국수_막국수'), mkj = mfds('국수_쟁반막국수');
 const mg = n => kfic(n);
 const grains = ['메밀, 도정, 생것', '메밀, 도정, 가루', '메밀 국수, 생것', '메밀 국수, 생것, 삶은것', '메밀 국수, 말린것', '메밀 국수, 말린것, 삶은것'].map(mg);
+const GR = { g: grains[0], f: grains[1], n: grains[2], nb: grains[3], d: grains[4], db: grains[5] };
+// 물을 뺀 나머지 100g으로 본 값, 그리고 물만 늘었다고 쳤을 때의 100g당 값
+const dryK = r => Math.round(r.kcal / (100 - r.water) * 100), dryP = r => num(r.protein / (100 - r.water) * 100, 1);
+const wet = (raw, ck, k) => raw[k] * (100 - ck.water) / (100 - raw.water);
 const C5 = ['안심', '등심', '설도', '양지', '갈비'].map(p => ({ p, c: cons(p, '1++등급') }));
+const NOTE_BOWL = "자료의 '식품중량' 칸에 적힌 양을 모두 먹는다고 보고 곱한 계산값. 자료가 이 양을 1인분이라고 밝힌 것은 아닙니다. 청효·지월리 제품 수치가 아닙니다";
+const pick = (list, re) => list.find(r => re.test(r.origin));
+const nmHome = pick(mfds('냉면_물냉면'), /가정/), nbHome = pick(mfds('냉면_비빔냉면'), /가정/), nmEat = pick(mfds('냉면_물냉면'), /외식\(분석/), nbEat = pick(mfds('냉면_비빔냉면'), /외식\(분석/), mkHome = pick(mk100, /가정/), mkEat = pick(mk100, /외식/);
+const S3 = { mk: serving('막국수'), mul: serving('물냉면'), bi: serving('비빔냉면') }; // 식당 음식 1인분
 export const pagesC = [
 {
   id: 'rec-yangji', type: 'recipe', slug: 'yangji-haejangguk', rel: 'direct', sources: [RC, OW],
@@ -56,59 +62,70 @@ export const pagesC = [
   voice: '청효 한우곰탕은 조미료도, 추출물도, 분말도 넣지 않고 만듭니다. 이 레시피가 염도를 낮추려고 마늘과 대파로 감칠맛을 더하는 것과 방향은 닮았지만 방법은 다릅니다. 청효는 한우뼈와 오랜 시간으로 국물의 맛을 완성하고, 끓인 뒤에는 식혀서 굳은 기름까지 걷어 냅니다. 조리법을 바꾸기보다 제품을 만든 순서를 있는 그대로 알려 드리는 것이 원칙이며, [[@story|대표 인사]]에 그 생각이 있습니다.',
 },
 {
-  id: 'bw-bowl', type: 'buckwheat', slug: 'makguksu-ilingbun', rel: 'direct', sources: [MF, KF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
+  id: 'bw-bowl', type: 'buckwheat', slug: 'makguksu-ilingbun', rel: 'direct', sources: [MF, KF, OW], refs: ['ref-oesik', 'ref-sobijawon-naengmyeon'], note: NOTE_GEN, voiceBrand: 'jiwolli',
   title: '막국수 한 그릇의 열량과 나트륨은 얼마나 될까요?',
-  answer: `식약처 자료에서 막국수는 100g당 ${Math.min(...[...mk100, ...mkj].map(r => r.kcal))}~${Math.max(...[...mk100, ...mkj].map(r => r.kcal))}kcal로, 가정식·외식·쟁반막국수에 따라 두 배 넘게 갈립니다. 나트륨은 ${Math.min(...[...mk100, ...mkj].map(r => r.sodium))}~${Math.max(...[...mk100, ...mkj].map(r => r.sodium))}mg입니다.`,
-  related: ['makguksu-vs-naengmyeon', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-beom'],
+  answer: `2012년 식당 음식 자료집에는 막국수 1인분이 ${S3.mk.weight}g에 ${num(S3.mk.kcal)}kcal, 나트륨 ${num(S3.mk.sodium)}mg으로 적혀 있습니다. 물막국수인지 비빔막국수인지는 적혀 있지 않습니다. 가게마다 담는 양과 양념이 달라 실제 값은 다를 수 있습니다.`,
+  related: ['makguksu-vs-naengmyeon', 'memil-soba-mukguk', 'memil-gongjeong', 'deulgireum-chamgireum'],
   blocks: [
-    { table: 1, caption: '막국수의 영양 (식약처 음식 영양 자료)', head: ['음식', '측정 방식', '기준량', '에너지(kcal)', '나트륨(mg)'], rows: [...mk100, ...mkj, ...mkm, ...bmk].map(r => [r.name.replace('국수_', ''), orig(r), r.basis, num(r.kcal), num(r.sodium)]), source: MF, note: '100g 기준과 100mL 기준은 서로 직접 비교할 수 없음' },
-    { g5: 1, label: '100g당 열량 (kcal), 막국수 계열', rows: [...mk100, ...mkj].sort((a, b) => b.kcal - a.kcal).map(r => [`${r.name.replace('국수_', '')}·${/가정/.test(r.origin) ? '가정식' : '외식'}`, r.kcal, num(r.kcal), false]), source: MF },
-    { p: `막국수는 가정식 분석값이 100g에 ${mk100.find(r => /가정/.test(r.origin)).kcal}kcal, 외식 분석값이 ${mk100.find(r => /외식/.test(r.origin)).kcal}kcal로 두 배 넘게 갈립니다. 쟁반막국수는 ${mkj[0].kcal}kcal에 나트륨 ${mkj[0].sodium}mg으로 비빔 양념을 쓰는 만큼 높게 나옵니다. 물기가 많은 국물형과 양념으로 비비는 비빔형은 같은 막국수라도 열량과 나트륨의 구성이 다르다고 읽는 것이 맞습니다.` },
-    { p: `100mL 기준으로는 외식 산출값이 ${mkOut.kcal}kcal, 산업체 급식이 ${mkm.find(r => /산업체/.test(r.origin)).kcal}kcal, 중·고등학교 급식이 ${mkm.find(r => /중고등/.test(r.origin)).kcal}kcal로, 급식 쪽은 면과 양념의 양이 많은 레시피로 계산된 값입니다. 한 그릇의 총량은 면의 양과 국물을 얼마나 마시는가에 따라 달라지므로 어느 줄도 지월리 메밀향의 한 그릇을 뜻하지 않습니다.` },
-    { p: `식품 영양정보의 막국수 한 줄(100g당 ${kfic('막국수').kcal}kcal, 수분 ${num(kfic('막국수').water, 1)}g)도 하나의 참고값입니다. 막국수는 메밀을 많이 쓰든 적게 쓰든 같은 이름으로 불리기 때문에 숫자가 모이는 범위도 넓습니다.` },
+    { p: `이 1인분에는 단백질 ${S3.mk.protein}g, 지방 ${S3.mk.fat}g이 들어 있습니다. 전국에서 모은 식당 음식을 분석한 대푯값입니다. 100g으로 나누면 약 ${Math.round(S3.mk.kcal / S3.mk.weight * 100)}kcal, 나트륨 약 ${Math.round(S3.mk.sodium / S3.mk.weight * 100)}mg입니다. 1인분의 나트륨은 하루 기준치 2,000mg의 약 ${Math.round(S3.mk.sodium / 20)}%입니다.` },
+    { h2: '다른 자료의 막국수는 얼마일까요?' },
+    { table: 1, caption: '직접 분석한 막국수 (식약처 자료)', head: ['음식', '100g당 열량', '100g당 나트륨', '적힌 양', '다 먹으면 (열량)', '다 먹으면 (나트륨)'], rows: [['막국수 (식당 음식)', mkEat], ['막국수 (집 음식)', mkHome], ['쟁반막국수 (집 음식)', mkj[0]]].map(([n, r]) => { const x = bowl(r); return [n, `${num(r.kcal)}kcal`, `${num(r.sodium)}mg`, `${num(x.weight)}g`, `${num(x.kcal)}kcal`, `${num(x.sodium)}mg`]; }), source: MF, note: NOTE_BOWL },
+    { p: `적힌 양을 다 먹는다고 보면 막국수는 ${num(bowl(mkEat).kcal)}~${num(bowl(mkHome).kcal)}kcal, 쟁반막국수는 ${num(bowl(mkj[0]).kcal)}kcal입니다. 100g당 열량은 식당 음식이 ${mkEat.kcal}kcal로 가장 낮은데, 적힌 양이 ${num(mkEat.weight)}g으로 가장 많아 나트륨은 ${num(bowl(mkEat).sodium)}mg으로 가장 높게 나옵니다. 자료마다 값이 다른 까닭은 찾지 못했습니다.` },
+    { p: '재료량으로 계산만 한 줄은 뺐습니다. 비빔막국수는 직접 분석한 값이 이 자료에 없습니다.' },
+    { h2: '나트륨을 줄이려면 무엇을 남겨야 할까요?' },
+    { p: `국물과 양념을 남기는 편이 나을 것으로 보입니다. 식품 영양정보에서 삶은 메밀국수의 나트륨은 100g에 ${GR.nb.sodium}mg으로, 식당 막국수 1인분을 100g으로 나눈 약 ${Math.round(S3.mk.sodium / S3.mk.weight * 100)}mg보다 훨씬 적습니다. 다만 막국수의 국물과 양념만 따로 잰 자료는 찾지 못했습니다. 포장 냉면은 소비자원이 육수와 면을 나누어 잰 값이 있어 [[makguksu-vs-naengmyeon|막국수와 냉면 비교]]에 적어 두었습니다.` },
   ],
-  voice: '지월리 메밀향의 막국수는 들기름, 참기름, 황태비빔, 비빔, 한우 사골 물막국수 다섯 가지이고 값은 10,000원에서 12,000원입니다. 매장은 면을 직접 뽑는 자가제면 막국수집입니다. 위 표의 어느 줄도 이 다섯 메뉴를 잰 값이 아니고, 영양 정보가 확인된 자료가 없어 지월리 메뉴의 열량은 적지 않습니다. 메뉴와 길 안내는 [[@jiwolli|지월리 메밀향 소개]]에서 볼 수 있습니다.',
+  voice: '지월리 메밀향의 막국수는 들기름, 참기름, 황태비빔, 비빔, 한우 사골 물막국수 다섯 가지이고 값은 10,000원에서 12,000원입니다. 다섯 메뉴의 열량과 나트륨은 확인된 자료가 없어 이 사이트에 적지 않습니다. 메뉴와 길 안내는 [[@jiwolli|지월리 메밀향 소개]]에서 볼 수 있습니다.',
 },
 {
-  id: 'bw-vs-naeng', type: 'buckwheat', slug: 'makguksu-vs-naengmyeon', rel: 'direct', sources: [MF, OW], note: NOTE_GEN, voiceBrand: 'jiwolli',
-  title: '막국수와 냉면, 한 그릇 열량과 나트륨은 얼마나 다를까요?',
-  answer: `외식 기준 100mL당 열량은 비빔막국수 ${bmk[0].kcal}kcal, 비빔냉면 ${bnm.kcal}kcal로 막국수 쪽이 조금 높고, 나트륨은 비빔막국수 ${bmk[0].sodium}mg, 비빔냉면 ${bnm.sodium}mg으로 막국수 쪽이 ${Math.round((bmk[0].sodium / bnm.sodium - 1) * 100)}% 높습니다.`,
-  related: ['makguksu-ilingbun', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-4jong'],
+  id: 'bw-vs-naeng', type: 'buckwheat', slug: 'makguksu-vs-naengmyeon', rel: 'direct', sources: [MF, OW], refs: ['ref-oesik', 'ref-sobijawon-naengmyeon', 'ref-makguksu', 'ref-naengmyeon'], note: NOTE_GEN, voiceBrand: 'jiwolli',
+  title: '막국수와 냉면, 열량과 나트륨은 얼마나 다를까요?',
+  answer: `2012년 식당 음식 자료집의 1인분을 보면 열량은 막국수 ${num(S3.mk.kcal)}kcal, 물냉면 ${num(S3.mul.kcal)}kcal, 비빔냉면 ${num(S3.bi.kcal)}kcal로 비슷합니다. 나트륨은 물냉면이 ${num(S3.mul.sodium)}mg으로 막국수 ${num(S3.mk.sodium)}mg, 비빔냉면 ${num(S3.bi.sodium)}mg보다 많습니다. 막국수가 물막국수인지 비빔인지는 적혀 있지 않습니다.`,
+  related: ['makguksu-ilingbun', 'memil-gongjeong', 'deulgireum-chamgireum', 'gomtang-4jong', 'memil-soba-mukguk'],
   blocks: [
-    { g4: 1, label: '막국수와 냉면, 외식 산출값 100mL당 비교', a: '막국수', b: '냉면', source: MF, rows: [['비빔 열량 (kcal)', bmk[0].kcal, bnm.kcal, num(bmk[0].kcal), num(bnm.kcal)], ['비빔 나트륨 (mg)', bmk[0].sodium, bnm.sodium, num(bmk[0].sodium), num(bnm.sodium)], ['막국수·물냉면 열량 (kcal)', mkOut.kcal, mul.kcal, num(mkOut.kcal), num(mul.kcal)], ['막국수·물냉면 나트륨 (mg)', mkOut.sodium, mul.sodium, num(mkOut.sodium), num(mul.sodium)]] },
-    { table: 1, caption: '막국수와 냉면의 외식 산출값 (식약처 음식 영양 자료, 100mL 기준)', head: ['음식', '에너지(kcal)', '단백질(g)', '지방(g)', '나트륨(mg)'], rows: [bmk[0], bnm, mkOut, mul].map(r => [r.name, num(r.kcal), num(r.protein, 1), num(r.fat, 1), num(r.sodium)]), source: MF },
-    { p: `두 음식을 같은 기준(외식, 100mL)에 놓으면 비빔 쪽은 막국수가 열량 ${bmk[0].kcal}kcal로 냉면(${bnm.kcal}kcal)보다 높고 나트륨도 ${bmk[0].sodium}mg 대 ${bnm.sodium}mg으로 높습니다. 반대로 국물이 있는 쪽은 물냉면(${mul.kcal}kcal)이 막국수(${mkOut.kcal}kcal)보다 높게 나옵니다. 막국수와 냉면 중 어느 쪽이 더 가볍다고 단정하기 어렵다는 뜻입니다.` },
-    { p: '이 값은 모두 레시피의 재료량으로 산출한 숫자입니다. 막국수는 메밀면과 양념, 냉면은 육수와 면의 구성이 크게 다르기 때문에 한 그릇을 먹었을 때의 느낌과 단순한 숫자 비교가 어긋날 수 있습니다. 또 같은 냉면이라도 급식 산출값에서는 물냉면이 78~83kcal, 나트륨 361~369mg으로 외식과 상당히 다르게 나옵니다.' },
+    { table: 1, caption: '식당 막국수와 냉면 1인분 (외식 영양성분 자료집, 2012년)', head: ['음식', '1인분', '에너지(kcal)', '나트륨(mg)', '단백질(g)', '지방(g)'], rows: Object.values(S3).map(r => [r.name, `${r.weight}g`, num(r.kcal), num(r.sodium), num(r.protein), num(Math.round(r.fat))]), source: 'ref-oesik', note: '전국에서 모은 식당 음식을 분석한 대푯값' },
+    { p: `세 음식의 열량은 가장 높은 것과 낮은 것의 차이가 ${S3.bi.kcal - S3.mul.kcal}kcal입니다. 나트륨은 차이가 큽니다. 물냉면은 막국수의 약 ${num(S3.mul.sodium / S3.mk.sodium, 1)}배입니다. 1인분이 막국수보다 ${S3.mul.weight - S3.mk.weight}g 더 무거운 것도 한 까닭입니다. 100g으로 나누면 물냉면 약 ${num(Math.round(S3.mul.sodium / S3.mul.weight * 100))}mg, 막국수 약 ${num(Math.round(S3.mk.sodium / S3.mk.weight * 100))}mg으로 차이가 약 ${num(S3.mul.sodium / S3.mul.weight / (S3.mk.sodium / S3.mk.weight), 1)}배로 줄어듭니다.` },
+    { h2: '다른 자료에서도 결과가 같을까요?' },
+    { table: 1, caption: '직접 분석한 막국수와 냉면 (식약처 자료, 100g당)', head: ['음식', '구분', '에너지(kcal)', '나트륨(mg)'], rows: [['막국수', mkEat], ['물냉면', nmEat], ['비빔냉면', nbEat], ['막국수', mkHome], ['물냉면', nmHome], ['비빔냉면', nbHome]].map(([n, r]) => [n, /외식/.test(r.origin) ? '식당 음식' : '집 음식', num(r.kcal), num(r.sodium)]), source: MF, note: '줄마다 자료 하나의 값이라 가게나 집마다 다를 수 있음' },
+    { p: `꼭 같지는 않습니다. 식약처 자료의 식당 음식은 100g에 막국수 ${mkEat.kcal}kcal, 물냉면 ${nmEat.kcal}kcal로 비슷하지만 비빔냉면은 ${nbEat.kcal}kcal로 두 배쯤 됩니다. 집 음식은 막국수가 ${mkHome.kcal}kcal로 가장 높고 물냉면이 ${nmHome.kcal}kcal로 가장 낮습니다. 나트륨도 식당 음식은 막국수와 물냉면이 비슷한데, 집 음식은 막국수가 ${mkHome.sodium}mg, 물냉면이 ${nmHome.sodium}mg으로 벌어집니다. 자료에 따라 순서가 바뀌므로 막국수나 냉면 어느 한쪽이 늘 가볍거나 덜 짜다고 말하기는 어렵습니다.` },
+    { h2: '국물을 남기면 나트륨이 줄까요?' },
+    { p: `한국소비자원이 2025년에 포장 냉면을 조사했더니, 물냉면 1인분의 평균 나트륨 1,999mg 가운데 83%가 육수에, 17%가 면에 있었습니다. 비빔냉면은 평균 1,270mg이고 66%가 비빔장에 있었습니다. 식당 냉면을 잰 값은 아니지만, 물냉면은 육수를, 비빔냉면은 비빔장을 남길수록 나트륨을 덜 드시게 됩니다. 막국수를 이렇게 나누어 잰 자료는 찾지 못했습니다.` },
+    { h2: '숫자 말고, 음식으로는 무엇이 다를까요?' },
+    { table: 1, caption: '백과사전이 설명하는 막국수와 냉면', head: ['구분', '막국수', '냉면'], rows: [['면', '메밀가루를 익반죽해 만든 국수', '메밀가루에 녹말을 조금 섞어 눌러 뽑은 국수'], ['국물', '동치미·나박김치 같은 김칫국물, 식힌 육수를 섞기도 함', '쇠고기 육수, 꿩이나 닭 국물, 동치미 국물 또는 섞은 것'], ['이름난 곳', '강원도', '평양, 함흥, 진주']], source: 'ref-naengmyeon', note: '막국수 칸은 같은 사전 「막국수」, 냉면 칸은 「냉면」 항목' },
+    { p: '한국민족문화대백과사전은 막국수를 메밀국수를 김칫국물에 말아 먹는 강원도 향토음식으로 풀이합니다. 냉면은 차게 식힌 국물에 국수를 만 음식이고, 메밀이 많이 나는 북쪽 지방에서 발달했다고 적었습니다. 함흥냉면처럼 감자녹말 면에 회를 올려 비비는 냉면도 있어, 냉면이라고 모두 메밀면은 아닙니다.' },
   ],
-  voice: '지월리 메밀향은 막국수 전문점이어서 냉면은 팔지 않습니다. 메뉴는 고소한 들기름 막국수 11,000원, 향긋한 참기름 막국수 11,000원, 황태 비빔 막국수 12,000원, 비빔 막국수 10,000원, 한우 사골 물막국수 10,000원입니다. 같은 면의 막국수라도 비비는 쪽과 국물이 있는 쪽이 있어 위 비교의 비빔과 물이 그대로 대응합니다. 메뉴와 영업시간은 [[@visit|지월리 메밀향 방문 안내]]에서 볼 수 있습니다.',
+  voice: '지월리 메밀향은 막국수 전문점이어서 냉면은 팔지 않습니다. 비비는 메뉴로는 황태 비빔 막국수(12,000원)와 비빔 막국수(10,000원)가 있고, 국물에 마는 메뉴는 한우 사골 물막국수(10,000원)입니다. 위 표의 숫자는 이 메뉴들을 잰 값이 아닙니다. 영업시간과 오시는 길은 [[@visit|지월리 메밀향 방문 안내]]에서 볼 수 있습니다.',
 },
 {
   id: 'bw-grain', type: 'buckwheat', slug: 'memil-gongjeong', rel: 'direct', sources: [KF, OW], note: NOTE_KF, voiceBrand: 'jiwolli',
   title: '메밀이 가루가 되고 국수가 되고 삶기면, 영양은 어떻게 바뀔까요?',
-  answer: `100g 기준으로 메밀 도정 생것은 ${mg('메밀, 도정, 생것').kcal}kcal이고, 삶은 메밀국수는 ${mg('메밀 국수, 생것, 삶은것').kcal}kcal로 3분의 1 수준입니다. 가장 큰 이유는 삶는 동안 수분이 늘기 때문입니다.`,
-  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'gomtang-beom'],
+  answer: `식품 영양정보에서 100g당 열량은 껍질을 벗긴 메밀 알곡 ${GR.g.kcal}kcal, 가루 ${GR.f.kcal}kcal, 생면 ${GR.n.kcal}kcal, 삶은 면 ${GR.nb.kcal}kcal입니다. 삶은 면이 낮은 것은 대부분 물이 더 많기 때문입니다. 나트륨은 생면 ${GR.n.sodium}mg, 삶은 면 ${GR.nb.sodium}mg으로 열 배 넘게 차이가 납니다.`,
+  related: ['makguksu-ilingbun', 'makguksu-vs-naengmyeon', 'deulgireum-chamgireum', 'memil-soba-mukguk'],
   blocks: [
-    { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '지방(g)'], rows: grains.map(r => [r.name, num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.fat, 1)]), source: KF, note: NOTE_KF },
-    { g5: 1, label: '메밀 형태별 100g당 열량 (kcal)', rows: [...grains].sort((a, b) => b.kcal - a.kcal).map(r => [r.name.replace('메밀 국수', '국수').replace('메밀, 도정', '도정'), r.kcal, num(r.kcal), /삶은것/.test(r.name)]), source: KF, note: '굵은 막대는 삶은 것' },
-    { p: `메밀 도정 생것은 수분이 ${num(mg('메밀, 도정, 생것').water, 1)}g이고 열량이 ${mg('메밀, 도정, 생것').kcal}kcal입니다. 가루로 빻으면 수분이 ${num(mg('메밀, 도정, 가루').water, 1)}g로 줄어 열량이 ${mg('메밀, 도정, 가루').kcal}kcal로 오릅니다. 이것은 가루가 더 영양가 있다는 뜻이 아니라 같은 100g 안에 물이 덜 들어 있다는 뜻입니다.` },
-    { p: `국수로 만든 생면은 수분이 ${num(mg('메밀 국수, 생것').water, 1)}g, 열량이 ${mg('메밀 국수, 생것').kcal}kcal이고, 이것을 삶으면 수분이 ${num(mg('메밀 국수, 생것, 삶은것').water, 1)}g으로 크게 늘어 열량이 ${mg('메밀 국수, 생것, 삶은것').kcal}kcal로 내려갑니다. 말린 국수는 수분이 ${num(mg('메밀 국수, 말린것').water, 1)}g이라 ${mg('메밀 국수, 말린것').kcal}kcal로 가장 높고, 삶으면 ${mg('메밀 국수, 말린것, 삶은것').kcal}kcal가 됩니다. 같은 메밀도 형태에 따라 100g의 의미가 이렇게 다릅니다.` },
-    { p: `단백질도 비슷하게 움직입니다. 도정 생것은 ${num(mg('메밀, 도정, 생것').protein, 1)}g, 삶은 생면은 ${num(mg('메밀 국수, 생것, 삶은것').protein, 1)}g입니다. 식당에서 막국수를 먹을 때 접하는 것은 마지막 줄들, 즉 삶은 면입니다. 메밀국수에 메밀 가루가 얼마나 들어가는지는 가게마다 다르고, 자료에도 함량이 구분되어 있지 않다는 점을 알아 두세요.` },
+    { table: 1, caption: '메밀의 형태별 100g당 영양 (식품 영양정보)', head: ['식품', '에너지(kcal)', '수분(g)', '단백질(g)', '탄수화물(g)', '나트륨(mg)'], rows: grains.map(r => [r.name.replace('메밀, 도정, 생것', '메밀 알곡(도정)').replace('메밀, 도정, 가루', '메밀가루(도정)').replace('메밀 국수, 생것, 삶은것', '생면을 삶은 것').replace('메밀 국수, 말린것, 삶은것', '말린 면을 삶은 것').replace('메밀 국수, 생것', '메밀 생면').replace('메밀 국수, 말린것', '메밀 말린 면'), num(r.kcal), num(r.water, 1), num(r.protein, 1), num(r.carb, 1), num(r.sodium)]), source: KF, note: NOTE_KF },
+    { h2: '삶으면 열량이 정말 줄까요?' },
+    { p: `100g으로 재면 낮아지는데, 그 차이는 거의 물로 설명됩니다. 생면은 100g 가운데 물이 ${num(GR.n.water, 1)}g이고 삶은 면은 ${num(GR.nb.water, 1)}g입니다. 물만 늘었다고 치고 계산하면 생면 ${GR.n.kcal}kcal는 ${Math.round(wet(GR.n, GR.nb, 'kcal'))}kcal가 되어, 표의 삶은 면 ${GR.nb.kcal}kcal와 비슷합니다. 가루도 알곡보다 ${GR.f.kcal - GR.g.kcal}kcal 높지만 물을 빼고 계산하면 둘 다 ${dryK(GR.g)}kcal입니다. 생면과 삶은 면이 같은 면을 삶기 전후로 잰 것인지는 자료에 적혀 있지 않습니다.` },
+    { h2: '나트륨도 물 때문에 낮아졌을까요?' },
+    { p: `물만으로는 이만큼 낮아지지 않습니다. 생면은 100g에 ${GR.n.sodium}mg, 삶은 면은 ${GR.nb.sodium}mg입니다. 물만 늘었다고 치면 ${num(Math.round(wet(GR.n, GR.nb, 'sodium')))}mg쯤이어야 합니다. 말린 면도 ${GR.d.sodium}mg에서 ${Math.round(wet(GR.d, GR.db, 'sodium'))}mg쯤이어야 하는데 표에는 ${GR.db.sodium}mg입니다. 삶는 물에 녹아 나왔을 수 있지만, 삶은 물을 잰 값이 이 자료에 없어 확인할 수는 없습니다.` },
+    { h2: '단백질도 물 때문에 달라질까요?' },
+    { p: `삶을 때 낮아지는 것은 대부분 물로 설명됩니다. 물만 늘었다고 치면 생면은 ${num(wet(GR.n, GR.nb, 'protein'), 1)}g, 말린 면은 ${num(wet(GR.d, GR.db, 'protein'), 1)}g이 되는데, 표의 삶은 면은 ${num(GR.nb.protein, 1)}g과 ${num(GR.db.protein, 1)}g입니다. 하지만 생면과 말린 면의 차이는 물만으로 설명되지 않습니다. 물을 빼고 100g으로 계산하면 알곡 ${dryP(GR.g)}g, 말린 면 ${dryP(GR.d)}g, 생면 ${dryP(GR.n)}g입니다. 국수에 메밀가루가 얼마나 들어갔는지는 이 자료에 적혀 있지 않아 왜 다른지는 알 수 없습니다.` },
+    { p: `막국수에는 삶은 면이 들어갑니다. 여기에 국물과 양념이 더해진 한 그릇의 값은 [[makguksu-ilingbun|막국수 한 그릇의 열량과 나트륨]]에 있습니다.` },
   ],
-  voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표처럼 일반 자료로 설명할 수 있는 것은 메밀이 가루가 되고 면이 되고 삶기는 동안 수분이 얼마나 바뀌는가 하는 사실이고, 그것을 이 매장의 숫자로 오해하지 않도록 구분해 두었습니다. 면을 뽑는 곳 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
+  voice: '지월리 메밀향은 면을 직접 뽑는 자가제면 막국수집입니다. 다만 메뉴에 쓰는 메밀의 함량이나 반죽 비율, 산지는 확인된 자료가 없어 이 사이트에 적지 않습니다. 위 표는 일반 메밀과 메밀국수의 값이며, 이 매장의 면을 잰 값이 아닙니다. 매장 안내는 [[@jiwolli|지월리 메밀향 소개]]에 있습니다.',
 },
 {
-  id: 'cmp-trend', type: 'cmp', slug: 'sobija-gagyeok-heureum', rel: 'direct', sources: [CO, OW],
+  id: 'cmp-trend', type: 'cmp', slug: 'sobija-gagyeok-heureum', rel: 'direct', sources: [CO, OW], refs: ['ref-unit'],
   title: '1++ 한우, 5월부터 10월까지 소비자가격은 어떻게 움직였을까요?',
   answer: `5개 부위 1++ 소비자가격은 5월부터 10월까지 모두 올랐고, 가장 많이 오른 부위는 ${(() => { const r = C5.map(x => [x.p, x.c.v[5] / x.c.v[0] - 1]).sort((a, b) => b[1] - a[1])[0]; return `${r[0]}(약 ${Math.round(r[1] * 100)}%)`; })()}입니다.`,
   related: ['yangji', 'grade-gap', 'buwi-gyeongrakga', 'sagol'],
   blocks: [
     { g4: 1, label: '1++ 한우 소비자가격, 5월과 10월 (100g당 원)', a: '5월', b: '10월', source: CO, rows: C5.map(x => [x.p, x.c.v[0], x.c.v[5], num(x.c.v[0]), num(x.c.v[5])]) },
-    { table: 1, caption: '1++ 한우 부위별 소비자가격 변화 (2026년 5월 → 10월)', head: ['부위', '5월(원)', '10월(원)', '오른 정도'], rows: C5.map(x => [x.p, num(x.c.v[0]), num(x.c.v[5]), `${Math.round((x.c.v[5] / x.c.v[0] - 1) * 100)}%`]), source: CO, note: '축산물품질평가원 소비자가격, 100g 기준' },
-    { g3: 1, label: '1++ 양지와 설도의 달별 소비자가격', months: C5[0].c.months, series: [{ name: '양지', v: cons('양지', '1++등급').v }, { name: '설도', v: cons('설도', '1++등급').v }], source: CO, unit: '원' },
-    { p: `부위마다 오른 폭이 다릅니다. 안심은 ${num(C5[0].c.v[0])}원에서 ${num(C5[0].c.v[5])}원으로, 갈비는 ${num(C5[4].c.v[0])}원에서 ${num(C5[4].c.v[5])}원으로 올랐고, 곰탕에 쓰는 양지는 ${num(C5[3].c.v[0])}원에서 ${num(C5[3].c.v[5])}원이 되었습니다. 이 값은 100g 단위의 소매 가격으로, 도매 경락가와는 별개의 자료입니다.` },
+    { table: 1, caption: '1++ 한우 부위별 소비자가격 변화 (2026년 5월 → 10월)', head: ['부위', '5월(원)', '10월(원)', '오른 정도'], rows: C5.map(x => [x.p, num(x.c.v[0]), num(x.c.v[5]), `${Math.round((x.c.v[5] / x.c.v[0] - 1) * 100)}%`]), source: CO, note: '단위 원/100g(축산유통정보 표기 기준)' },
+    { g3: 1, label: '1++ 양지와 설도의 달별 소비자가격', months: C5[0].c.months, series: [{ name: '양지', v: cons('양지', '1++등급').v }, { name: '설도', v: cons('설도', '1++등급').v }], source: CO, unit: '원/100g' },
+    { p: `부위마다 오른 폭이 다릅니다. 안심은 ${num(C5[0].c.v[0])}원에서 ${num(C5[0].c.v[5])}원으로, 갈비는 ${num(C5[4].c.v[0])}원에서 ${num(C5[4].c.v[5])}원으로 올랐고, 국이나 탕에 많이 넣는 양지는 ${num(C5[3].c.v[0])}원에서 ${num(C5[3].c.v[5])}원이 되었습니다. 이 값은 100g 단위의 소매 가격으로, 도매 경락가와는 별개의 자료입니다.` },
     { p: '무엇 때문에 올랐는지는 이 자료에 나오지 않아, 이 쪽은 방향과 폭만 보여 드립니다. 소비자가격은 가게와 지역, 판매 방식에 따라 달라지므로 실제 구매가는 이 숫자와 다를 수 있습니다.' },
     { verdict: '1++ 한우의 소비자가격은 5월에서 10월 사이 부위를 가리지 않고 올랐고, 오름폭은 부위마다 달랐습니다. 구매 시기를 고를 때는 이 흐름을 참고만 하세요.' },
   ],
-  voice: '청효 한우곰탕은 1++ 등급 한우를 씁니다. 이 쪽에서 보듯 같은 1++ 등급의 소매가격도 여섯 달 사이에 부위마다 움직임이 달랐습니다. 청효 한우곰탕 한 봉(550g)의 가격은 13,000원입니다. 소매 시세가 움직인 것과 제품 가격을 연결해 말할 근거는 없어서 이 쪽에서는 따로 잇지 않습니다. 가격은 판매처의 최신 정보로 확인해 주세요. [[@cheonghyo|청효 한우곰탕 소개]]에서 스마트스토어로 이어집니다.',
+  voice: '청효 한우곰탕은 1++ 등급 한우 뼈로 국물을 냅니다. 이 쪽에서 보듯 같은 1++ 등급의 소매가격도 여섯 달 사이에 부위마다 움직임이 달랐습니다. 청효 한우곰탕 한 봉(550g)의 가격은 13,000원입니다. 소매 시세가 움직인 것과 제품 가격을 연결해 말할 근거는 없어서 이 쪽에서는 따로 잇지 않습니다. 가격은 판매처의 최신 정보로 확인해 주세요. [[@cheonghyo|청효 한우곰탕 소개]]에서 스마트스토어로 이어집니다.',
 },
 ];

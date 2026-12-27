@@ -53,7 +53,12 @@ ${body}
 </body></html>`;
 }
 
-const fill = (ctx, name) => frag(name).replaceAll('{{b}}', ctx.base).replaceAll('{{shop}}', SITE.shopUrl).replaceAll('{{news}}', ctx.news || '/news/').replaceAll('{{map}}', MAP(BRAND.store.address));
+// 메뉴·가격표: config 값 그대로 (가격은 대표 확인 2026-12-22)
+const menuTables = () => BRAND.store.menu.map(g => `<div class="tbl"><table><caption>${esc(g.group)}</caption><tbody>${g.items.map(([n, v]) => `<tr><th scope="row">${esc(n)}</th><td class="num">${v.toLocaleString('ko-KR')}원</td></tr>`).join('')}</tbody></table>${g.note ? `<p class="src">${esc(g.note)}</p>` : ''}</div>`).join('');
+const labelTable = () => { const P = BRAND.product; return `<div class="tbl"><table><caption>표시사항</caption><tbody>${P.label.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div><ul class="notes">${P.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`; };
+const clips = b => `<div class="photos">${BRAND.product.clips.map(([f, t, d, alt]) => `<figure><video class="sq" muted loop playsinline controls preload="none" poster="${b}/assets/media/gomtang-${f}.webp" src="${b}/assets/media/gomtang-${f}.mp4" aria-label="${esc(alt)}"></video><figcaption>${esc(t)} · ${esc(d)}</figcaption></figure>`).join('')}</div>`;
+
+const fill = (ctx, name) => frag(name).replace('{{menu}}', menuTables).replace('{{label}}', labelTable).replace('{{clips}}', () => clips(ctx.base)).replaceAll('{{b}}', ctx.base).replaceAll('{{shop}}', SITE.shopUrl).replaceAll('{{news}}', ctx.news || '/news/').replaceAll('{{map}}', MAP(BRAND.store.address));
 
 export function brandPages(ctx, { libraryLinks = '' } = {}) {
   const IMG = { '/jiwolli/': '/assets/photos/hwangtae-bibim-makguksu.webp' };

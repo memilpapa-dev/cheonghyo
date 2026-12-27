@@ -25,7 +25,7 @@ const plain = t => t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
 for (const P of PAGES) {
   const p = `/library/${P.slug}/`, description = plain(P.answer);
   const dates = published(p, { record: open }); // 새 쪽은 공개 빌드 때 오늘 날짜가 data/library/published.json 에 남는다
-  const ld = dates ? articleLd(ctx, P, { description, dates, typeLabel: TYPE_LABEL[P.type], sourceNames: [...new Set(P.sources)].map(i => source(i).name) }) : [];
+  const ld = dates ? articleLd(ctx, P, { description, dates, typeLabel: TYPE_LABEL[P.type], sourceNames: [...new Set([...P.sources, ...(P.refs || [])])].map(i => source(i).name) }) : [];
   const html = shell(ctx, { title: P.title, description, path: p, nav: 'library', ogType: 'article', jsonld: ld, mainAttrs: `data-page-type="${P.type === 'cmp' ? 'cmp' : P.type}" data-relation="${P.rel}"`, body: renderPage(base, P, dates) });
   put(p, html);
 }
@@ -36,6 +36,7 @@ fs.mkdirSync(path.join(OUT, 'assets/brand'), { recursive: true });
 for (const f of ['tokens.css', 'brand.css']) fs.copyFileSync(path.join(ROOT, 'theme/brand', f), path.join(OUT, 'assets/brand', f));
 fs.copyFileSync(path.join(ROOT, 'static/brand.js'), path.join(OUT, 'assets/brand/brand.js'));
 fs.cpSync(path.join(ROOT, 'static/photos'), path.join(OUT, 'assets/photos'), { recursive: true });
+fs.cpSync(path.join(ROOT, 'static/media'), path.join(OUT, 'assets/media'), { recursive: true });
 write(path.join(OUT, 'robots.txt'), open ? `User-agent: *\nAllow: /\n\nSitemap: ${process.env.SITE_URL.replace(/\/$/, '')}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 if (open) {
   const u = process.env.SITE_URL.replace(/\/$/, '');
